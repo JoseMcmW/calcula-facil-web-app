@@ -1,0 +1,179 @@
+"use client"
+
+/**
+ * Calculadora de Porcentaje
+ * Permite calcular diferentes tipos de porcentajes:
+ * - ¿Qué porcentaje es X de Y?
+ * - ¿Cuánto es el X% de Y?
+ * - Aumentar/disminuir Y en X%
+ */
+
+import { useState } from "react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+export function CalculadoraPorcentaje() {
+  // Estado para cada tipo de cálculo
+  const [calc1, setCalc1] = useState({ x: "", y: "", resultado: "" })
+  const [calc2, setCalc2] = useState({ porcentaje: "", de: "", resultado: "" })
+  const [calc3, setCalc3] = useState({ valor: "", porcentaje: "", aumento: "", disminucion: "" })
+
+  // Cálculo 1: ¿Qué porcentaje es X de Y?
+  const calcularPorcentajeDe = () => {
+    const x = Number.parseFloat(calc1.x)
+    const y = Number.parseFloat(calc1.y)
+    if (!isNaN(x) && !isNaN(y) && y !== 0) {
+      const resultado = ((x / y) * 100).toFixed(2)
+      setCalc1({ ...calc1, resultado: `${resultado}%` })
+    } else {
+      setCalc1({ ...calc1, resultado: "Error" })
+    }
+  }
+
+  // Cálculo 2: ¿Cuánto es el X% de Y?
+  const calcularXPorcentoDe = () => {
+    const porcentaje = Number.parseFloat(calc2.porcentaje)
+    const de = Number.parseFloat(calc2.de)
+    if (!isNaN(porcentaje) && !isNaN(de)) {
+      const resultado = ((porcentaje / 100) * de).toFixed(2)
+      setCalc2({ ...calc2, resultado })
+    } else {
+      setCalc2({ ...calc2, resultado: "Error" })
+    }
+  }
+
+  // Cálculo 3: Aumentar/Disminuir en X%
+  const calcularAumentoDisminucion = () => {
+    const valor = Number.parseFloat(calc3.valor)
+    const porcentaje = Number.parseFloat(calc3.porcentaje)
+    if (!isNaN(valor) && !isNaN(porcentaje)) {
+      const aumento = (valor * (1 + porcentaje / 100)).toFixed(2)
+      const disminucion = (valor * (1 - porcentaje / 100)).toFixed(2)
+      setCalc3({ ...calc3, aumento, disminucion })
+    } else {
+      setCalc3({ ...calc3, aumento: "Error", disminucion: "Error" })
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Calculadora de Porcentaje</CardTitle>
+        <CardDescription>Realiza diferentes tipos de cálculos con porcentajes</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Tabs defaultValue="tipo1" className="w-full">
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="tipo1">X de Y</TabsTrigger>
+            <TabsTrigger value="tipo2">X% de Y</TabsTrigger>
+            <TabsTrigger value="tipo3">Aumento/Desc.</TabsTrigger>
+          </TabsList>
+
+          {/* TAB 1: ¿Qué porcentaje es X de Y? */}
+          <TabsContent value="tipo1" className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="x">¿Qué porcentaje es</Label>
+              <Input
+                id="x"
+                type="number"
+                placeholder="Ingresa un número"
+                value={calc1.x}
+                onChange={(e) => setCalc1({ ...calc1, x: e.target.value })}
+                onBlur={calcularPorcentajeDe}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="y">de</Label>
+              <Input
+                id="y"
+                type="number"
+                placeholder="Ingresa un número"
+                value={calc1.y}
+                onChange={(e) => setCalc1({ ...calc1, y: e.target.value })}
+                onBlur={calcularPorcentajeDe}
+              />
+            </div>
+            {calc1.resultado && (
+              <div className="rounded-lg bg-primary/10 p-4 text-center">
+                <p className="text-sm text-muted-foreground">Resultado:</p>
+                <p className="text-3xl font-bold text-primary">{calc1.resultado}</p>
+              </div>
+            )}
+          </TabsContent>
+
+          {/* TAB 2: ¿Cuánto es el X% de Y? */}
+          <TabsContent value="tipo2" className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="porcentaje">¿Cuánto es el</Label>
+              <Input
+                id="porcentaje"
+                type="number"
+                placeholder="Porcentaje"
+                value={calc2.porcentaje}
+                onChange={(e) => setCalc2({ ...calc2, porcentaje: e.target.value })}
+                onBlur={calcularXPorcentoDe}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="de">% de</Label>
+              <Input
+                id="de"
+                type="number"
+                placeholder="Cantidad"
+                value={calc2.de}
+                onChange={(e) => setCalc2({ ...calc2, de: e.target.value })}
+                onBlur={calcularXPorcentoDe}
+              />
+            </div>
+            {calc2.resultado && (
+              <div className="rounded-lg bg-primary/10 p-4 text-center">
+                <p className="text-sm text-muted-foreground">Resultado:</p>
+                <p className="text-3xl font-bold text-primary">{calc2.resultado}</p>
+              </div>
+            )}
+          </TabsContent>
+
+          {/* TAB 3: Aumentar/Disminuir en X% */}
+          <TabsContent value="tipo3" className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="valor">Valor inicial</Label>
+              <Input
+                id="valor"
+                type="number"
+                placeholder="Ingresa el valor"
+                value={calc3.valor}
+                onChange={(e) => setCalc3({ ...calc3, valor: e.target.value })}
+                onBlur={calcularAumentoDisminucion}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="porcentaje3">Porcentaje (%)</Label>
+              <Input
+                id="porcentaje3"
+                type="number"
+                placeholder="Porcentaje de cambio"
+                value={calc3.porcentaje}
+                onChange={(e) => setCalc3({ ...calc3, porcentaje: e.target.value })}
+                onBlur={calcularAumentoDisminucion}
+              />
+            </div>
+            {calc3.aumento && (
+              <div className="space-y-3">
+                <div className="rounded-lg bg-green-500/10 p-4">
+                  <p className="text-sm text-muted-foreground">Aumento:</p>
+                  <p className="text-2xl font-bold text-green-600 dark:text-green-400">{calc3.aumento}</p>
+                </div>
+                <div className="rounded-lg bg-red-500/10 p-4">
+                  <p className="text-sm text-muted-foreground">Disminución:</p>
+                  <p className="text-2xl font-bold text-red-600 dark:text-red-400">{calc3.disminucion}</p>
+                </div>
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
+  )
+}
