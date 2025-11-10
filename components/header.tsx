@@ -8,6 +8,7 @@
 import Link from "next/link"
 import { Calculator } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { MobileNav } from "@/components/mobile-nav"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
@@ -43,6 +44,7 @@ export function Header() {
         {/* Acciones */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <MobileNav />
           <Button asChild variant="default" size="sm" className="hidden md:inline-flex">
             <Link href="/calculadoras">Ver Calculadoras</Link>
           </Button>
