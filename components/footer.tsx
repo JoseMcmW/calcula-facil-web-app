@@ -91,18 +91,8 @@ export function Footer() {
             <h3 className="mb-4 text-sm font-semibold text-foreground">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/privacidad" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Política de Privacidad
-                </Link>
-              </li>
-              <li>
                 <Link href="/terminos" className="text-muted-foreground hover:text-foreground transition-colors">
                   Términos de Uso
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookies" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Política de Cookies
                 </Link>
               </li>
             </ul>
