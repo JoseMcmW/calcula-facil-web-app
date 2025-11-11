@@ -8,6 +8,7 @@ import { notFound } from "next/navigation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { AdSenseSpace } from "@/components/adsense-space"
+import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { CalculadoraPorcentaje } from "@/components/calculadoras/calculadora-porcentaje"
 import { CalculadoraIMC } from "@/components/calculadoras/calculadora-imc"
 import { CalculadoraInteresCompuesto } from "@/components/calculadoras/calculadora-interes-compuesto"
@@ -140,8 +141,10 @@ export default async function CalculadoraPage({ params }: Props) {
         <section className="container mx-auto px-4 py-8">
           <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
             {/* Calculadora */}
-            <div>
+            <div className="space-y-6">
               <ComponenteCalculadora />
+              {/* Legal Disclaimer */}
+              <LegalDisclaimer />
             </div>
 
             {/* Sidebar con AdSense */}
