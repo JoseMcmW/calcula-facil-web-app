@@ -14,19 +14,26 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
 // Popular currencies for better UX
-const POPULAR_CURRENCIES = ["USD", "EUR", "MXN", "ARS", "COP", "CLP", "GBP", "JPY", "CAD", "BRL"]
+const POPULAR_CURRENCIES = ["ARS", "AUD", "BRL", "CAD", "CHF", "CLP", "CNY", "COP", "EUR", "GBP",  "JPY", "MXN", "NZD", "PEN", "UYU", "USD"];
+
 
 const CURRENCY_NAMES: Record<string, string> = {
-  USD: "Dólar Estadounidense",
-  EUR: "Euro",
-  MXN: "Peso Mexicano",
   ARS: "Peso Argentino",
-  COP: "Peso Colombiano",
+  AUD: "Dólar Australiano",
+  BRL: "Real Brasileño",
+  CAD: "Dólar Canadiense",
+  CHF: "Franco Suizo",
   CLP: "Peso Chileno",
+  CNY: "Yuan Chino",
+  COP: "Peso Colombiano",
+  EUR: "Euro",
   GBP: "Libra Esterlina",
   JPY: "Yen Japonés",
-  CAD: "Dólar Canadiense",
-  BRL: "Real Brasileño",
+  MXN: "Peso Mexicano",
+  NZD: "Dólar Neozelandés",
+  PEN: "Sol Peruano",
+  UYU: "Peso Uruguayo",
+  USD: "Dólar Estadounidense",
 }
 
 export function CalculadoraConversorDivisas() {
