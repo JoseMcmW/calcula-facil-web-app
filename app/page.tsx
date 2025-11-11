@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { AdSenseSpace } from "@/components/adsense-space"
+import { LegalDisclaimer } from "@/components/legal-disclaimer"
 
 export default function HomePage() {
   return (
@@ -254,6 +255,13 @@ export default function HomePage() {
         {/* Espacio para AdSense - Rectangle */}
         <section className="container mx-auto px-4 py-8">
           <AdSenseSpace size="rectangle" className="mx-auto" />
+        </section>
+
+        {/* Legal Disclaimer */}
+        <section className="container mx-auto px-4 pb-8">
+          <div className="mx-auto max-w-4xl">
+            <LegalDisclaimer />
+          </div>
         </section>
       </main>
 
