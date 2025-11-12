@@ -35,9 +35,13 @@ describe("CalculadoraPropina Component", () => {
 
     fireEvent.change(montoInput, { target: { value: "100" } })
     fireEvent.change(propinaInput, { target: { value: "15" } })
+    
+    // Trigger calculation by blurring
+    fireEvent.blur(propinaInput)
 
-    // Debe mostrar resultados
-    expect(screen.getByText(/Propina:/i)).toBeInTheDocument()
+    // Debe mostrar resultados - "Propina:" text exists in component
+    expect(screen.getByText("Propina:")).toBeInTheDocument()
+    expect(screen.getByText(/Total con propina:/i)).toBeInTheDocument()
   })
 
   it("debe calcular división por persona", () => {
@@ -49,9 +53,12 @@ describe("CalculadoraPropina Component", () => {
     fireEvent.change(montoInput, { target: { value: "100" } })
     fireEvent.change(propinaInput, { target: { value: "15" } })
     fireEvent.change(personasInput, { target: { value: "4" } })
+    
+    // Trigger calculation by blurring
+    fireEvent.blur(personasInput)
 
-    // Debe mostrar división por persona
-    expect(screen.getByText(/Por persona:/i)).toBeInTheDocument()
+    // Debe mostrar división por persona - text exact match
+    expect(screen.getByText("Por persona:")).toBeInTheDocument()
   })
 })
 

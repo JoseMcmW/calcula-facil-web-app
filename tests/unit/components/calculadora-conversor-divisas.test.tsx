@@ -1,8 +1,38 @@
-import { describe, it, expect } from "vitest"
-import { render, screen, fireEvent } from "@/tests/utils/test-utils"
+import { describe, it, expect, vi, beforeEach } from "vitest"
+import { render, screen, fireEvent, waitFor } from "@/tests/utils/test-utils"
 import { CalculadoraConversorDivisas } from "@/components/calculadoras/calculadora-conversor-divisas"
 
+// Mock fetch globally
+global.fetch = vi.fn()
+
 describe("CalculadoraConversorDivisas Component", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    // Mock successful API responses
+    ;(global.fetch as any).mockImplementation((url: string) => {
+      if (url.includes("/api/currencies")) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              currencies: ["USD", "EUR", "MXN", "ARS", "GBP", "JPY"],
+            }),
+        })
+      }
+      if (url.includes("/api/convert")) {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              result: 92.0,
+              rate: 0.92,
+            }),
+        })
+      }
+      return Promise.reject(new Error("Unknown URL"))
+    })
+  })
+
   it("debe renderizar correctamente", () => {
     render(<CalculadoraConversorDivisas />)
     expect(screen.getByText("Conversor de Divisas")).toBeInTheDocument()
@@ -35,7 +65,7 @@ describe("CalculadoraConversorDivisas Component", () => {
     expect(intercambioButton).toBeInTheDocument()
   })
 
-  it("debe mostrar resultado después de convertir", () => {
+  it("debe mostrar resultado después de convertir", async () => {
     render(<CalculadoraConversorDivisas />)
     const cantidadInput = screen.getByLabelText(/Cantidad/i)
     const convertirButton = screen.getByRole("button", { name: /Convertir/i })
@@ -43,8 +73,16 @@ describe("CalculadoraConversorDivisas Component", () => {
     fireEvent.change(cantidadInput, { target: { value: "100" } })
     fireEvent.click(convertirButton)
 
-    // Debe mostrar el resultado
-    expect(screen.getByText(/Resultado:/i)).toBeInTheDocument()
+    // Wait for the async conversion to complete
+    await waitFor(
+      () => {
+        expect(screen.getByText(/Resultado:/i)).toBeInTheDocument()
+      },
+      { timeout: 3000 },
+    )
+
+    // Verify the result is displayed
+    expect(screen.getByText(/92/)).toBeInTheDocument()
   })
 })
 
