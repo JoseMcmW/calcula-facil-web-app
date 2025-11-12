@@ -40,8 +40,8 @@ test.describe("Accesibilidad", () => {
   test("los inputs deben tener labels asociados", async ({ page }) => {
     await page.goto("/calculadoras/imc")
 
-    const pesoInput = page.getByLabel(/Peso $$kg$$/i)
-    const alturaInput = page.getByLabel(/Altura $$cm$$/i)
+    const pesoInput = page.getByLabel(/Peso \(kg\)/i)
+    const alturaInput = page.getByLabel(/Altura \(cm\)/i)
 
     await expect(pesoInput).toBeVisible()
     await expect(alturaInput).toBeVisible()

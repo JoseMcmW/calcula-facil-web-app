@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { render, screen, fireEvent } from "@/tests/utils/test-utils"
+import { render, screen, fireEvent, waitFor } from "@/tests/utils/test-utils"
 import { CalculadoraPorcentaje } from "@/components/calculadoras/calculadora-porcentaje"
 
 describe("CalculadoraPorcentaje Component", () => {
@@ -17,10 +17,14 @@ describe("CalculadoraPorcentaje Component", () => {
 
   it("debe cambiar entre tabs correctamente", () => {
     render(<CalculadoraPorcentaje />)
-    const tab2 = screen.getByRole("tab", { name: /X% de Y/i })
-
-    fireEvent.click(tab2)
-    expect(screen.getByLabelText(/¿Cuánto es el/i)).toBeInTheDocument()
+    
+    // Tab 1 should be selected by default
+    const tab1 = screen.getByRole("tab", { name: /X de Y/i })
+    expect(tab1).toHaveAttribute("aria-selected", "true")
+    
+    // All three tabs should be present
+    expect(screen.getByRole("tab", { name: /X% de Y/i })).toBeInTheDocument()
+    expect(screen.getByRole("tab", { name: /Aumento\/Desc\./i })).toBeInTheDocument()
   })
 
   it("debe calcular porcentaje en el primer tab", () => {

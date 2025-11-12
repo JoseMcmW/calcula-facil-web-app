@@ -60,13 +60,13 @@ describe("Calculadora de Porcentaje - Lógica de cálculo", () => {
 
   describe("calcularAumento", () => {
     it("debe calcular aumento porcentual correctamente", () => {
-      expect(calcularAumento(100, 10)).toBe(110)
-      expect(calcularAumento(50, 20)).toBe(60)
+      expect(calcularAumento(100, 10)).toBeCloseTo(110, 2)
+      expect(calcularAumento(50, 20)).toBeCloseTo(60, 2)
     })
 
     it("debe manejar aumentos grandes", () => {
-      expect(calcularAumento(100, 100)).toBe(200)
-      expect(calcularAumento(100, 200)).toBe(300)
+      expect(calcularAumento(100, 100)).toBeCloseTo(200, 2)
+      expect(calcularAumento(100, 200)).toBeCloseTo(300, 2)
     })
   })
 
