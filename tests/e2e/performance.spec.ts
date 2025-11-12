@@ -17,8 +17,8 @@ test.describe("Performance", () => {
   test("las calculadoras deben responder instantáneamente", async ({ page }) => {
     await page.goto("/calculadoras/imc")
 
-    await page.getByLabel(/Peso $$kg$$/i).fill("70")
-    await page.getByLabel(/Altura $$cm$$/i).fill("170")
+    await page.getByLabel(/Peso \(kg\)/i).fill("70")
+    await page.getByLabel(/Altura \(cm\)/i).fill("170")
 
     const startTime = Date.now()
     await page.getByRole("button", { name: /Calcular IMC/i }).click()
@@ -34,8 +34,8 @@ test.describe("Performance", () => {
 
     // Realizar múltiples cálculos
     for (let i = 0; i < 10; i++) {
-      await page.getByLabel(/Peso $$kg$$/i).fill(String(60 + i))
-      await page.getByLabel(/Altura $$cm$$/i).fill(String(160 + i))
+      await page.getByLabel(/Peso \(kg\)/i).fill(String(60 + i))
+      await page.getByLabel(/Altura \(cm\)/i).fill(String(160 + i))
       await page.getByRole("button", { name: /Calcular IMC/i }).click()
       await page.getByRole("button", { name: /Limpiar/i }).click()
     }
