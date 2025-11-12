@@ -10,11 +10,12 @@ describe("CalculadoraCalorias Component", () => {
 
   it("debe tener selector de género", () => {
     render(<CalculadoraCalorias />)
-    // Buscar los botones de género
-    const masculinoButton = screen.getByRole("button", { name: /Masculino/i })
-    const femeninoButton = screen.getByRole("button", { name: /Femenino/i })
-    expect(masculinoButton).toBeInTheDocument()
-    expect(femeninoButton).toBeInTheDocument()
+    // Buscar los radio buttons de género
+    const hombreRadio = screen.getByLabelText(/Hombre/i)
+    const mujerRadio = screen.getByLabelText(/Mujer/i)
+    expect(hombreRadio).toBeInTheDocument()
+    expect(mujerRadio).toBeInTheDocument()
+    expect(hombreRadio).toHaveAttribute("type", "button") // RadioGroupItem renders as button
   })
 
   it("debe tener inputs de datos personales", () => {

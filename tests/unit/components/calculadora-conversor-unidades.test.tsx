@@ -10,8 +10,16 @@ describe("CalculadoraConversorUnidades Component", () => {
 
   it("debe tener selector de categoría", () => {
     render(<CalculadoraConversorUnidades />)
-    const categoriaSelect = screen.getByLabelText(/Categoría/i)
-    expect(categoriaSelect).toBeInTheDocument()
+    // Component uses tabs for categories, not a select
+    const longitudTab = screen.getByRole("tab", { name: /Longitud/i })
+    const pesoTab = screen.getByRole("tab", { name: /Peso/i })
+    const temperaturaTab = screen.getByRole("tab", { name: /Temp\./i })
+    const volumenTab = screen.getByRole("tab", { name: /Volumen/i })
+    
+    expect(longitudTab).toBeInTheDocument()
+    expect(pesoTab).toBeInTheDocument()
+    expect(temperaturaTab).toBeInTheDocument()
+    expect(volumenTab).toBeInTheDocument()
   })
 
   it("debe tener input de valor", () => {

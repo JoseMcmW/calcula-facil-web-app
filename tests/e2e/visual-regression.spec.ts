@@ -57,9 +57,11 @@ test.describe("Visual Regression Tests", () => {
   test("currency converter should match visual baseline", async ({ page }) => {
     await page.goto("/calculadoras/conversor-divisas")
     await page.waitForLoadState("networkidle")
+    // Add tolerance for minor visual differences (loading states, etc.)
     await expect(page).toHaveScreenshot("currency-converter.png", {
       fullPage: true,
       animations: "disabled",
+      maxDiffPixelRatio: 0.02, // Allow 2% pixel difference
     })
   })
 

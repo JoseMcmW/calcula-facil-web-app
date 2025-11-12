@@ -33,8 +33,8 @@ test.describe("Calculadora de IMC", () => {
     await page.getByLabel(/Altura \(cm\)/i).fill("170")
     await page.getByRole("button", { name: /Calcular IMC/i }).click()
 
-    // Verificar que se muestra una categoría
-    await expect(page.getByText(/Peso normal|Sobrepeso|Bajo peso|Obesidad/i)).toBeVisible()
+    // Verificar que se muestra una categoría (usar first() para evitar strict mode)
+    await expect(page.getByText(/Peso normal|Sobrepeso|Bajo peso|Obesidad/i).first()).toBeVisible()
   })
 
   test("debe mostrar tabla de referencia", async ({ page }) => {

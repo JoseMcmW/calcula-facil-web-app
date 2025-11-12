@@ -34,11 +34,13 @@ test.describe("Navegación del Sitio", () => {
   test("debe navegar desde lista de calculadoras", async ({ page }) => {
     await page.goto("/calculadoras")
 
-    // Buscar y hacer click en una calculadora
-    const calculatorLink = page.getByRole("link", { name: /Conversor de Divisas/i }).first()
-    await calculatorLink.click()
+    // Wait for page to load completely
+    await page.waitForLoadState("networkidle")
 
-    await expect(page).toHaveURL(/\/calculadoras\/conversor-divisas/)
+    // Buscar y hacer click en una calculadora usando más específico selector
+    await page.locator('a[href*="/calculadoras/conversor-divisas"]').first().click()
+
+    await expect(page).toHaveURL(/\/calculadoras\/conversor-divisas/, { timeout: 10000 })
   })
 
   test("debe mantener la navegación en mobile", async ({ page }) => {
