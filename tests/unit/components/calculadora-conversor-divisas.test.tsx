@@ -81,8 +81,8 @@ describe("CalculadoraConversorDivisas Component", () => {
       { timeout: 3000 },
     )
 
-    // Verify the result is displayed
-    expect(screen.getByText(/92/)).toBeInTheDocument()
+    // Verify the result is displayed (more specific selector to avoid multiple matches)
+    expect(screen.getByText(/92,00\s+EUR/)).toBeInTheDocument()
   })
 })
 
