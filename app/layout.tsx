@@ -20,37 +20,66 @@ const jetbrainsMono = JetBrains_Mono({
 
 // Metadata optimizada para SEO
 export const metadata: Metadata = {
+  metadataBase: new URL("https://calculadorafacilonline.com"),
   title: {
-    default: "CalculaFácil - Herramientas de Cálculo Gratuitas",
+    default: "CalculaFácil - Calculadoras Online Gratuitas | 11 Herramientas Precisas",
     template: "%s | CalculaFácil",
   },
-  description: "Calculadoras online gratuitas para matemáticas, finanzas, conversiones y más. Rápido, fácil y preciso.",
-  keywords: ["calculadora", "calculadora online", "herramientas de cálculo", "matemáticas", "finanzas", "conversiones"],
+  description:
+    "🔢 Calculadoras online 100% gratuitas: IMC, Porcentaje, Préstamos, Divisas y más. ⚡ Resultados precisos al instante. Sin registro ni instalación. ¡Pruébala ahora!",
+  keywords: [
+    "calculadora online gratis",
+    "calculadora de porcentaje",
+    "calculadora IMC",
+    "calculadora cientifica online",
+    "conversor de divisas",
+    "calculadora de prestamos",
+    "calculadora de interes compuesto",
+    "conversor de unidades",
+    "calculadora de calorias",
+    "calculadora de propina",
+    "herramientas matematicas gratis",
+  ],
   authors: [{ name: "CalculaFácil" }],
   creator: "CalculaFácil",
   publisher: "CalculaFácil",
-  robots: "index, follow",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "https://calculadorafacilonline.com",
+  },
   openGraph: {
     type: "website",
     locale: "es_ES",
-    url: "https://calculafacil.com",
+    url: "https://calculadorafacilonline.com",
     siteName: "CalculaFácil",
-    title: "CalculaFácil - Herramientas de Cálculo Gratuitas",
-    description: "Calculadoras online gratuitas para matemáticas, finanzas, conversiones y más.",
+    title: "CalculaFácil - Calculadoras Online Gratuitas | 11 Herramientas Precisas",
+    description:
+      "🔢 Calculadoras online 100% gratuitas: IMC, Porcentaje, Préstamos, Divisas y más. ⚡ Resultados precisos al instante.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/api/og?type=home",
         width: 1200,
         height: 630,
-        alt: "CalculaFácil",
+        alt: "CalculaFácil - Calculadoras Online Gratuitas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CalculaFácil - Herramientas de Cálculo Gratuitas",
-    description: "Calculadoras online gratuitas para matemáticas, finanzas, conversiones y más.",
-    images: ["/og-image.png"],
+    title: "CalculaFácil - Calculadoras Online Gratuitas",
+    description:
+      "🔢 Calculadoras online 100% gratuitas: IMC, Porcentaje, Préstamos, Divisas y más. ⚡ Resultados precisos al instante.",
+    images: ["/api/og?type=home"],
   },
   icons: {
     icon: [
@@ -69,7 +98,12 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-icon.png",
   },
-    generator: 'v0.app'
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION, // Replace with actual verification code
+  },
+  other: {
+    "google-site-verification": "process.env.GOOGLE_SITE_VERIFICATION", // Replace with actual
+  },
 }
 
 // Configuración del viewport

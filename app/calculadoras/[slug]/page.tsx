@@ -20,6 +20,7 @@ import { CalculadoraCalorias } from "@/components/calculadoras/calculadora-calor
 import { CalculadoraPropina } from "@/components/calculadoras/calculadora-propina"
 import { CalculadoraVelocidad } from "@/components/calculadoras/calculadora-velocidad"
 import { CalculadoraPrestamo } from "@/components/calculadoras/calculadora-prestamo"
+import { CalculatorSchema, BreadcrumbSchema } from "@/components/structured-data"
 import type { Metadata } from "next"
 
 // Definición de calculadoras disponibles
@@ -96,12 +97,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  const canonicalUrl = `https://calculadorafacilonline.com/calculadoras/${slug}`
+
   return {
     title: calc.titulo,
     description: calc.descripcion,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
       title: `${calc.titulo} | CalculaFácil`,
       description: calc.descripcion,
+      url: canonicalUrl,
+      type: "website",
+      images: [
+        {
+          url: `/api/og?type=calculator&slug=${slug}`,
+          width: 1200,
+          height: 630,
+          alt: calc.titulo,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${calc.titulo} | CalculaFácil`,
+      description: calc.descripcion,
+      images: [`/api/og?type=calculator&slug=${slug}`],
     },
   }
 }
@@ -123,9 +145,20 @@ export default async function CalculadoraPage({ params }: Props) {
   }
 
   const ComponenteCalculadora = calc.componente
+  const canonicalUrl = `https://calculadorafacilonline.com/calculadoras/${slug}`
 
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Structured Data for SEO */}
+      <CalculatorSchema name={calc.titulo} description={calc.descripcion} url={canonicalUrl} />
+      <BreadcrumbSchema
+        items={[
+          { name: "Inicio", url: "https://calculadorafacilonline.com" },
+          { name: "Calculadoras", url: "https://calculadorafacilonline.com/calculadoras" },
+          { name: calc.titulo, url: canonicalUrl },
+        ]}
+      />
+
       <Header />
 
       <main className="flex-1">
