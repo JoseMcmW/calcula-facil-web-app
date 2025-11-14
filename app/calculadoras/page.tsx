@@ -25,11 +25,33 @@ import { AdSenseSpace } from "@/components/adsense-space"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Todas las Calculadoras",
-  description: "Catálogo completo de calculadoras gratuitas para matemáticas, finanzas, salud, conversiones y más.",
+  title: "Todas las Calculadoras - 11 Herramientas Gratuitas",
+  description:
+    "Explora nuestro catálogo completo de 11 calculadoras gratuitas: Porcentaje, IMC, Préstamos, Divisas, Científica y más. Herramientas precisas y fáciles de usar.",
+  alternates: {
+    canonical: "https://calculadorafacilonline.com/calculadoras",
+  },
   openGraph: {
     title: "Todas las Calculadoras | CalculaFácil",
-    description: "Catálogo completo de calculadoras gratuitas para matemáticas, finanzas, salud, conversiones y más.",
+    description:
+      "Explora nuestro catálogo completo de 11 calculadoras gratuitas: Porcentaje, IMC, Préstamos, Divisas, Científica y más.",
+    url: "https://calculadorafacilonline.com/calculadoras",
+    type: "website",
+    images: [
+      {
+        url: "/api/og?type=home&title=Todas%20las%20Calculadoras&description=11%20herramientas%20gratuitas",
+        width: 1200,
+        height: 630,
+        alt: "Todas las Calculadoras - CalculaFácil",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Todas las Calculadoras | CalculaFácil",
+    description:
+      "Explora nuestro catálogo completo de 11 calculadoras gratuitas: Porcentaje, IMC, Préstamos, Divisas y más.",
+    images: ["/api/og?type=home&title=Todas%20las%20Calculadoras&description=11%20herramientas%20gratuitas"],
   },
 }
 
