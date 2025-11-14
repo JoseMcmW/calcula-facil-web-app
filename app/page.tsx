@@ -12,10 +12,15 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { AdSenseSpace } from "@/components/adsense-space"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
+import { OrganizationSchema, WebSiteSchema } from "@/components/structured-data"
 
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Structured Data for SEO */}
+      <OrganizationSchema />
+      <WebSiteSchema />
+      
       <Header />
 
       <main className="flex-1">
