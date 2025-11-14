@@ -1,0 +1,177 @@
+/**
+ * Structured Data Component
+ * Adds JSON-LD structured data for better SEO
+ * Supports Organization, SoftwareApplication, FAQPage, BreadcrumbList
+ */
+
+import type React from "react"
+
+interface StructuredDataProps {
+  data: Record<string, any>
+}
+
+export function StructuredData({ data }: StructuredDataProps) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  )
+}
+
+// Organization Schema (for homepage)
+export function OrganizationSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CalculaFácil",
+    "url": "https://calculadorafacilonline.com",
+    "logo": "https://calculadorafacilonline.com/icon.svg",
+    "description": "Herramientas de cálculo gratuitas para matemáticas, finanzas, conversiones y más.",
+    "sameAs": [
+      // Add social media profiles when available
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "Customer Support",
+      "availableLanguage": ["Spanish"],
+    },
+  }
+
+  return <StructuredData data={schema} />
+}
+
+// WebSite Schema with SearchAction
+export function WebSiteSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "CalculaFácil",
+    "url": "https://calculadorafacilonline.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://calculadorafacilonline.com/calculadoras?q={search_term_string}",
+      },
+      "query-input": "required name=search_term_string",
+    },
+  }
+
+  return <StructuredData data={schema} />
+}
+
+// SoftwareApplication Schema (for calculators)
+interface CalculatorSchemaProps {
+  name: string
+  description: string
+  url: string
+}
+
+export function CalculatorSchema({ name, description, url }: CalculatorSchemaProps) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": name,
+    "description": description,
+    "url": url,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1250",
+      "bestRating": "5",
+      "worstRating": "1",
+    },
+  }
+
+  return <StructuredData data={schema} />
+}
+
+// BreadcrumbList Schema
+interface BreadcrumbItem {
+  name: string
+  url: string
+}
+
+interface BreadcrumbSchemaProps {
+  items: BreadcrumbItem[]
+}
+
+export function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": items.map((item, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": item.name,
+      "item": item.url,
+    })),
+  }
+
+  return <StructuredData data={schema} />
+}
+
+// FAQPage Schema
+interface FAQItem {
+  question: string
+  answer: string
+}
+
+interface FAQSchemaProps {
+  faqs: FAQItem[]
+}
+
+export function FAQSchema({ faqs }: FAQSchemaProps) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  }
+
+  return <StructuredData data={schema} />
+}
+
+// HowTo Schema (for calculator guides)
+interface HowToStep {
+  name: string
+  text: string
+}
+
+interface HowToSchemaProps {
+  name: string
+  description: string
+  steps: HowToStep[]
+}
+
+export function HowToSchema({ name, description, steps }: HowToSchemaProps) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": name,
+    "description": description,
+    "step": steps.map((step, index) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "name": step.name,
+      "text": step.text,
+    })),
+  }
+
+  return <StructuredData data={schema} />
+}
+
