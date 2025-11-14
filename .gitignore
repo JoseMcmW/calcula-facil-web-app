@@ -31,3 +31,7 @@ next-env.d.ts
 /test-results
 /playwright-report
 /.playwright
+
+# documentation (local reference only)
+NEXT_STEPS.md
+SEO_IMPLEMENTATION_SUMMARY.md
