@@ -49,13 +49,19 @@ export function CalculadoraConversorDivisas() {
   useEffect(() => {
     const fetchCurrencies = async () => {
       try {
+        console.log("Fetching currencies from /api/currencies...")
         const response = await fetch("/api/currencies")
 
+        console.log("Currencies response status:", response.status)
+
         if (!response.ok) {
-          throw new Error("Error al cargar las divisas")
+          const errorText = await response.text()
+          console.error("Currencies API error:", response.status, errorText)
+          throw new Error(`Error al cargar las divisas: ${response.status}`)
         }
 
         const data = await response.json()
+        console.log("Currencies data:", data)
 
         if (data.currencies && Array.isArray(data.currencies)) {
           // Filter to show only popular currencies for better UX

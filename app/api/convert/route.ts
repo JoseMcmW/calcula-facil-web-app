@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 
 const API_KEY = process.env.UNIRATE_API_KEY
-const BASE_URL = "https://api.unirateapi.com"
+const BASE_URL = "https://api.unirateapi.com/api/convert"
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
@@ -18,13 +18,29 @@ export async function GET(request: Request) {
   }
 
   try {
-    const response = await fetch(
-      `${BASE_URL}/api/convert?api_key=${API_KEY}&amount=${amount}&from=${from}&to=${to}&format=json`,
-      { next: { revalidate: 60 } }, // Cache for 1 minute
-    )
+    const url = new URL(BASE_URL)
+    url.searchParams.append("api_key", API_KEY)
+    url.searchParams.append("amount", amount)
+    url.searchParams.append("from", from)
+    url.searchParams.append("to", to)
+    url.searchParams.append("format", "json")
+
+    console.log("Fetching from:", url.toString())
+
+    const response = await fetch(url.toString(), {
+      method: "GET",
+      headers: {
+        "Accept": "application/json",
+      },
+      next: { revalidate: 60 },
+    })
+
+    console.log("Response status:", response.status)
 
     if (!response.ok) {
-      throw new Error("Error al convertir divisa")
+      const errorText = await response.text()
+      console.error("API Error:", response.status, errorText)
+      throw new Error(`Error al convertir divisa: ${response.status}`)
     }
 
     const data = await response.json()

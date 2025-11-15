@@ -24,11 +24,18 @@ export function CalculadoraPorcentaje() {
   const calcularPorcentajeDe = () => {
     const x = Number.parseFloat(calc1.x)
     const y = Number.parseFloat(calc1.y)
-    if (!isNaN(x) && !isNaN(y) && y !== 0) {
-      const resultado = ((x / y) * 100).toFixed(2)
-      setCalc1({ ...calc1, resultado: `${resultado}%` })
+
+    // Solo mostrar error si hay valores pero son inválidos
+    if (calc1.x && calc1.y) {
+      if (!isNaN(x) && !isNaN(y) && y !== 0) {
+        const resultado = ((x / y) * 100).toFixed(2)
+        setCalc1({ ...calc1, resultado: `${resultado}%` })
+      } else {
+        setCalc1({ ...calc1, resultado: "Error" })
+      }
     } else {
-      setCalc1({ ...calc1, resultado: "Error" })
+      // Limpiar resultado si algún campo está vacío
+      setCalc1({ ...calc1, resultado: "" })
     }
   }
 
@@ -36,11 +43,18 @@ export function CalculadoraPorcentaje() {
   const calcularXPorcentoDe = () => {
     const porcentaje = Number.parseFloat(calc2.porcentaje)
     const de = Number.parseFloat(calc2.de)
-    if (!isNaN(porcentaje) && !isNaN(de)) {
-      const resultado = ((porcentaje / 100) * de).toFixed(2)
-      setCalc2({ ...calc2, resultado })
+
+    // Solo mostrar error si hay valores pero son inválidos
+    if (calc2.porcentaje && calc2.de) {
+      if (!isNaN(porcentaje) && !isNaN(de)) {
+        const resultado = ((porcentaje / 100) * de).toFixed(2)
+        setCalc2({ ...calc2, resultado })
+      } else {
+        setCalc2({ ...calc2, resultado: "Error" })
+      }
     } else {
-      setCalc2({ ...calc2, resultado: "Error" })
+      // Limpiar resultado si algún campo está vacío
+      setCalc2({ ...calc2, resultado: "" })
     }
   }
 
@@ -48,12 +62,19 @@ export function CalculadoraPorcentaje() {
   const calcularAumentoDisminucion = () => {
     const valor = Number.parseFloat(calc3.valor)
     const porcentaje = Number.parseFloat(calc3.porcentaje)
-    if (!isNaN(valor) && !isNaN(porcentaje)) {
-      const aumento = (valor * (1 + porcentaje / 100)).toFixed(2)
-      const disminucion = (valor * (1 - porcentaje / 100)).toFixed(2)
-      setCalc3({ ...calc3, aumento, disminucion })
+
+    // Solo mostrar error si hay valores pero son inválidos
+    if (calc3.valor && calc3.porcentaje) {
+      if (!isNaN(valor) && !isNaN(porcentaje)) {
+        const aumento = (valor * (1 + porcentaje / 100)).toFixed(2)
+        const disminucion = (valor * (1 - porcentaje / 100)).toFixed(2)
+        setCalc3({ ...calc3, aumento, disminucion })
+      } else {
+        setCalc3({ ...calc3, aumento: "Error", disminucion: "Error" })
+      }
     } else {
-      setCalc3({ ...calc3, aumento: "Error", disminucion: "Error" })
+      // Limpiar resultado si algún campo está vacío
+      setCalc3({ ...calc3, aumento: "", disminucion: "" })
     }
   }
 
