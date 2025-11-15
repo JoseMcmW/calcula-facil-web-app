@@ -70,9 +70,10 @@ export const config = {
      * Hacer match de todas las rutas de requests EXCEPTO:
      * - _next/static (archivos estáticos)
      * - _next/image (archivos de optimización de imagen)
+     * - api/* (rutas de API)
      * - favicon.ico (archivo favicon)
      * - public folder
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg).*)",
+    "/((?!_next/static|_next/image|api|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg).*)",
   ],
 }
