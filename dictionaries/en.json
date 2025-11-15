@@ -1,0 +1,69 @@
+{
+  "nav": {
+    "calculadoras": "Calculators",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "title": "Fast and Accurate",
+    "titleHighlight": "Calculators",
+    "subtitle": "For Everyone",
+    "description": "Free calculation tools for mathematics, finance, health and more. No installation, no registration. Simply calculate.",
+    "buttonPrimary": "View All Calculators",
+    "buttonSecondary": "Explore Popular"
+  },
+  "calculators": {
+    "popular": "Most Used Calculators",
+    "popularDescription": "The favorite tools of our community",
+    "allCalculators": "All Calculators",
+    "allCalculatorsDescription": "Complete catalog of free tools",
+    "viewAll": "View all calculators",
+    "percentage": "Percentage Calculator",
+    "percentageDescription": "Calculate percentages, increases, discounts and proportions easily",
+    "bmi": "BMI Calculator",
+    "bmiDescription": "Calculate your Body Mass Index and know your health status",
+    "compoundInterest": "Compound Interest",
+    "compoundInterestDescription": "Calculate the growth of your investments with compound interest",
+    "currencyConverter": "Currency Converter",
+    "currencyConverterDescription": "Convert between different currencies with updated rates",
+    "scientific": "Scientific Calculator",
+    "scientificDescription": "Advanced calculator with trigonometric and logarithmic functions",
+    "unitConverter": "Unit Converter",
+    "unitConverterDescription": "Convert length, weight, temperature and more units",
+    "age": "Age Calculator",
+    "ageDescription": "Calculate your exact age in years, months and days",
+    "calories": "Calorie Calculator",
+    "caloriesDescription": "Calculate your daily calorie intake",
+    "tip": "Tip Calculator",
+    "tipDescription": "Calculate tips and split bills",
+    "speed": "Speed Converter",
+    "speedDescription": "Convert km/h, mph, m/s and more",
+    "loan": "Loan Calculator",
+    "loanDescription": "Calculate payments and amortization",
+    "useCalculator": "Use Calculator",
+    "categories": {
+      "mathematics": "Mathematics",
+      "health": "Health",
+      "finance": "Finance",
+      "conversions": "Conversions",
+      "utilities": "Utilities"
+    }
+  },
+  "features": {
+    "title": "Why Choose CalculaFácil?",
+    "description": "Designed to be fast, accurate and easy to use",
+    "free": "100% Free",
+    "freeDescription": "All our calculators are completely free, with no limits or restrictions",
+    "accurate": "Accurate Results",
+    "accurateDescription": "Tested and validated algorithms to guarantee exact calculations",
+    "easy": "Easy to Use",
+    "easyDescription": "Intuitive and responsive interface that works on any device"
+  },
+  "footer": {
+    "about": "About",
+    "contact": "Contact",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "copyright": "© 2024 CalculaFácil. All rights reserved."
+  }
+}

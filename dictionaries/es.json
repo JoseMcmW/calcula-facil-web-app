@@ -1,0 +1,69 @@
+{
+  "nav": {
+    "calculadoras": "Calculadoras",
+    "blog": "Blog",
+    "faq": "Preguntas Frecuentes"
+  },
+  "hero": {
+    "title": "Calculadoras",
+    "titleHighlight": "rápidas y precisas",
+    "subtitle": "para todos",
+    "description": "Herramientas gratuitas de cálculo para matemáticas, finanzas, salud y más. Sin instalación, sin registro. Simplemente calcula.",
+    "buttonPrimary": "Ver Todas las Calculadoras",
+    "buttonSecondary": "Explorar Populares"
+  },
+  "calculators": {
+    "popular": "Calculadoras más utilizadas",
+    "popularDescription": "Las herramientas favoritas de nuestra comunidad",
+    "allCalculators": "Todas las Calculadoras",
+    "allCalculatorsDescription": "Catálogo completo de herramientas gratuitas",
+    "viewAll": "Ver todas las calculadoras",
+    "percentage": "Calculadora de Porcentaje",
+    "percentageDescription": "Calcula porcentajes, aumentos, descuentos y proporciones fácilmente",
+    "bmi": "Calculadora de IMC",
+    "bmiDescription": "Calcula tu Índice de Masa Corporal y conoce tu estado de salud",
+    "compoundInterest": "Interés Compuesto",
+    "compoundInterestDescription": "Calcula el crecimiento de tus inversiones con interés compuesto",
+    "currencyConverter": "Conversor de Divisas",
+    "currencyConverterDescription": "Convierte entre diferentes monedas con tasas actualizadas",
+    "scientific": "Calculadora Científica",
+    "scientificDescription": "Calculadora avanzada con funciones trigonométricas y logarítmicas",
+    "unitConverter": "Conversor de Unidades",
+    "unitConverterDescription": "Convierte longitud, peso, temperatura y más unidades",
+    "age": "Calculadora de Edad",
+    "ageDescription": "Calcula tu edad exacta en años, meses y días",
+    "calories": "Calculadora de Calorías",
+    "caloriesDescription": "Calcula tu ingesta calórica diaria",
+    "tip": "Calculadora de Propina",
+    "tipDescription": "Calcula propinas y división de cuenta",
+    "speed": "Conversor de Velocidad",
+    "speedDescription": "Convierte km/h, mph, m/s y más",
+    "loan": "Calculadora de Préstamo",
+    "loanDescription": "Calcula cuotas y amortización",
+    "useCalculator": "Usar calculadora",
+    "categories": {
+      "mathematics": "Matemáticas",
+      "health": "Salud",
+      "finance": "Finanzas",
+      "conversions": "Conversiones",
+      "utilities": "Utilidades"
+    }
+  },
+  "features": {
+    "title": "¿Por qué elegir CalculaFácil?",
+    "description": "Diseñado para ser rápido, preciso y fácil de usar",
+    "free": "100% Gratuito",
+    "freeDescription": "Todas nuestras calculadoras son completamente gratuitas, sin límites ni restricciones",
+    "accurate": "Resultados Precisos",
+    "accurateDescription": "Algoritmos probados y validados para garantizar cálculos exactos",
+    "easy": "Fácil de Usar",
+    "easyDescription": "Interfaz intuitiva y responsive que funciona en cualquier dispositivo"
+  },
+  "footer": {
+    "about": "Acerca de",
+    "contact": "Contacto",
+    "terms": "Términos",
+    "privacy": "Privacidad",
+    "copyright": "© 2024 CalculaFácil. Todos los derechos reservados."
+  }
+}
