@@ -6,9 +6,14 @@ import { Menu, Calculator, Home, BookOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import type { Locale } from "@/config/i18n.config"
 
-// Lista de calculadoras para el menú móvil
-const calculadoras = [
+interface MobileNavProps {
+  locale?: Locale
+}
+
+// Lista de calculadoras para el menú móvil con soporte multiidioma
+const calculadorasEs = [
   { id: "porcentaje", nombre: "Calculadora de Porcentaje" },
   { id: "imc", nombre: "Calculadora de IMC" },
   { id: "interes-compuesto", nombre: "Interés Compuesto" },
@@ -22,15 +27,94 @@ const calculadoras = [
   { id: "prestamo", nombre: "Calculadora de Préstamo" },
 ]
 
-export function MobileNav() {
+const calculadorasEn = [
+  { id: "porcentaje", nombre: "Percentage Calculator" },
+  { id: "imc", nombre: "BMI Calculator" },
+  { id: "interes-compuesto", nombre: "Compound Interest" },
+  { id: "conversor-divisas", nombre: "Currency Converter" },
+  { id: "cientifica", nombre: "Scientific Calculator" },
+  { id: "conversor-unidades", nombre: "Unit Converter" },
+  { id: "edad", nombre: "Age Calculator" },
+  { id: "calorias", nombre: "Calorie Calculator" },
+  { id: "propina", nombre: "Tip Calculator" },
+  { id: "velocidad", nombre: "Speed Converter" },
+  { id: "prestamo", nombre: "Loan Calculator" },
+]
+
+const calculadorasPt = [
+  { id: "porcentaje", nombre: "Calculadora de Porcentagem" },
+  { id: "imc", nombre: "Calculadora de IMC" },
+  { id: "interes-compuesto", nombre: "Juros Compostos" },
+  { id: "conversor-divisas", nombre: "Conversor de Moedas" },
+  { id: "cientifica", nombre: "Calculadora Científica" },
+  { id: "conversor-unidades", nombre: "Conversor de Unidades" },
+  { id: "edad", nombre: "Calculadora de Idade" },
+  { id: "calorias", nombre: "Calculadora de Calorias" },
+  { id: "propina", nombre: "Calculadora de Gorjeta" },
+  { id: "velocidad", nombre: "Conversor de Velocidade" },
+  { id: "prestamo", nombre: "Calculadora de Empréstimo" },
+]
+
+const calculadorasFr = [
+  { id: "porcentaje", nombre: "Calculatrice de Pourcentage" },
+  { id: "imc", nombre: "Calculatrice IMC" },
+  { id: "interes-compuesto", nombre: "Intérêt Composé" },
+  { id: "conversor-divisas", nombre: "Convertisseur de Devises" },
+  { id: "cientifica", nombre: "Calculatrice Scientifique" },
+  { id: "conversor-unidades", nombre: "Convertisseur d'Unités" },
+  { id: "edad", nombre: "Calculatrice d'Âge" },
+  { id: "calorias", nombre: "Calculatrice de Calories" },
+  { id: "propina", nombre: "Calculatrice de Pourboire" },
+  { id: "velocidad", nombre: "Convertisseur de Vitesse" },
+  { id: "prestamo", nombre: "Calculatrice de Prêt" },
+]
+
+const calculadorasIt = [
+  { id: "porcentaje", nombre: "Calcolatore di Percentuale" },
+  { id: "imc", nombre: "Calcolatore di IMC" },
+  { id: "interes-compuesto", nombre: "Interesse Composto" },
+  { id: "conversor-divisas", nombre: "Convertitore di Valute" },
+  { id: "cientifica", nombre: "Calcolatore Scientifico" },
+  { id: "conversor-unidades", nombre: "Convertitore di Unità" },
+  { id: "edad", nombre: "Calcolatore di Età" },
+  { id: "calorias", nombre: "Calcolatore di Calorie" },
+  { id: "propina", nombre: "Calcolatore di Mancia" },
+  { id: "velocidad", nombre: "Convertitore di Velocità" },
+  { id: "prestamo", nombre: "Calcolatore di Prestito" },
+]
+
+const calculadorasByLocale: Record<Locale, typeof calculadorasEs> = {
+  es: calculadorasEs,
+  en: calculadorasEn,
+  pt: calculadorasPt,
+  fr: calculadorasFr,
+  it: calculadorasIt,
+}
+
+const navLabelsByLocale: Record<
+  Locale,
+  { menu: string; navigation: string; allCalculators: string; calculators: string; blog: string; home: string }
+> = {
+  es: { menu: "Abrir menú", navigation: "Navegación", allCalculators: "Todas las Calculadoras", calculators: "Calculadoras", blog: "Blog", home: "Inicio" },
+  en: { menu: "Open menu", navigation: "Navigation", allCalculators: "All Calculators", calculators: "Calculators", blog: "Blog", home: "Home" },
+  pt: { menu: "Abrir menu", navigation: "Navegação", allCalculators: "Todas as Calculadoras", calculators: "Calculadoras", blog: "Blog", home: "Início" },
+  fr: { menu: "Ouvrir le menu", navigation: "Navigation", allCalculators: "Toutes les Calculatrices", calculators: "Calculatrices", blog: "Blog", home: "Accueil" },
+  it: { menu: "Apri menu", navigation: "Navigazione", allCalculators: "Tutte le Calcolatrici", calculators: "Calcolatrici", blog: "Blog", home: "Home" },
+}
+
+export function MobileNav({ locale = "es" }: MobileNavProps) {
   const [open, setOpen] = useState(false)
+  const currentLocale = locale
+  const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
+  const calculadoras = calculadorasByLocale[currentLocale]
+  const labels = navLabelsByLocale[currentLocale]
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menú de navegación">
+        <Button variant="ghost" size="icon" className="md:hidden" aria-label={labels.menu}>
           <Menu className="h-5 w-5" />
-          <span className="sr-only">Abrir menú</span>
+          <span className="sr-only">{labels.menu}</span>
         </Button>
       </SheetTrigger>
       <SheetContent side="right" className="w-[300px] sm:w-[350px]">
@@ -49,30 +133,30 @@ export function MobileNav() {
           <div className="flex flex-col gap-6">
             {/* Navegación principal */}
             <nav className="flex flex-col gap-2">
-              <h3 className="mb-2 text-sm font-semibold text-muted-foreground">Navegación</h3>
+              <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{labels.navigation}</h3>
               <Link
-                href="/"
+                href={baseUrl || "/"}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
               >
                 <Home className="h-4 w-4" />
-                Inicio
+                {labels.home}
               </Link>
               <Link
-                href="/calculadoras"
+                href={`${baseUrl}/calculadoras`}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
               >
                 <Calculator className="h-4 w-4" />
-                Todas las Calculadoras
+                {labels.allCalculators}
               </Link>
               <Link
-                href="/blog"
+                href={`${baseUrl}/blog`}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
               >
                 <BookOpen className="h-4 w-4" />
-                Blog
+                {labels.blog}
               </Link>
             </nav>
 
@@ -81,11 +165,11 @@ export function MobileNav() {
 
             {/* Lista de calculadoras */}
             <div className="flex flex-col gap-2">
-              <h3 className="mb-2 text-sm font-semibold text-muted-foreground">Calculadoras</h3>
+              <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{labels.calculators}</h3>
               {calculadoras.map((calc) => (
                 <Link
                   key={calc.id}
-                  href={`/calculadoras/${calc.id}`}
+                  href={`${baseUrl}/calculadoras/${calc.id}`}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
                 >
