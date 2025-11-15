@@ -1,13 +1,130 @@
 /**
- * Footer Component
- * Pie de página con enlaces, información de copyright y espacio para AdSense
+ * Footer Component with i18n support
+ * Pie de página con enlaces, información de copyright y soporte multiidioma
  */
 
-import Link from "next/link"
-import { Calculator } from "lucide-react"
+"use client"
 
-export function Footer() {
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { Calculator } from "lucide-react"
+import type { Locale } from "@/config/i18n.config"
+
+interface FooterProps {
+  locale?: Locale
+}
+
+export function Footer({ locale = "es" }: FooterProps) {
+  const pathname = usePathname()
   const currentYear = new Date().getFullYear()
+
+  // Obtener el locale del pathname si no se proporciona
+  const currentLocale = locale || (pathname?.split("/")[1] as Locale) || "es"
+  const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
+
+  // Textos por idioma
+  const footerTexts: Record<
+    Locale,
+    {
+      description: string
+      calculators: string
+      resources: string
+      legal: string
+      seeAll: string
+      blog: string
+      guides: string
+      faq: string
+      terms: string
+      copyright: string
+      adsSpace: string
+      percent: string
+      bmi: string
+      interest: string
+    }
+  > = {
+    es: {
+      description: "Herramientas de cálculo gratuitas para simplificar tu vida diaria.",
+      calculators: "Calculadoras",
+      resources: "Recursos",
+      legal: "Legal",
+      seeAll: "Ver todas →",
+      blog: "Blog",
+      guides: "Guías",
+      faq: "Preguntas Frecuentes",
+      terms: "Términos de Uso",
+      copyright: "Todos los derechos reservados.",
+      adsSpace: "Espacio para Google AdSense (728x90)",
+      percent: "Calculadora de Porcentaje",
+      bmi: "Calculadora de IMC",
+      interest: "Interés Compuesto",
+    },
+    en: {
+      description: "Free calculation tools to simplify your daily life.",
+      calculators: "Calculators",
+      resources: "Resources",
+      legal: "Legal",
+      seeAll: "View all →",
+      blog: "Blog",
+      guides: "Guides",
+      faq: "Frequently Asked Questions",
+      terms: "Terms of Use",
+      copyright: "All rights reserved.",
+      adsSpace: "Space for Google AdSense (728x90)",
+      percent: "Percentage Calculator",
+      bmi: "BMI Calculator",
+      interest: "Compound Interest",
+    },
+    pt: {
+      description: "Ferramentas de cálculo gratuitas para simplificar sua vida diária.",
+      calculators: "Calculadoras",
+      resources: "Recursos",
+      legal: "Legal",
+      seeAll: "Ver todas →",
+      blog: "Blog",
+      guides: "Guias",
+      faq: "Perguntas Frequentes",
+      terms: "Termos de Uso",
+      copyright: "Todos os direitos reservados.",
+      adsSpace: "Espaço para Google AdSense (728x90)",
+      percent: "Calculadora de Porcentagem",
+      bmi: "Calculadora de IMC",
+      interest: "Juros Compostos",
+    },
+    fr: {
+      description: "Outils de calcul gratuits pour simplifier votre vie quotidienne.",
+      calculators: "Calculatrices",
+      resources: "Ressources",
+      legal: "Légal",
+      seeAll: "Voir tout →",
+      blog: "Blog",
+      guides: "Guides",
+      faq: "Questions Fréquemment Posées",
+      terms: "Conditions d'Utilisation",
+      copyright: "Tous droits réservés.",
+      adsSpace: "Espace pour Google AdSense (728x90)",
+      percent: "Calculatrice de Pourcentage",
+      bmi: "Calculatrice IMC",
+      interest: "Intérêt Composé",
+    },
+    it: {
+      description: "Strumenti di calcolo gratuiti per semplificare la tua vita quotidiana.",
+      calculators: "Calcolatrici",
+      resources: "Risorse",
+      legal: "Legale",
+      seeAll: "Visualizza tutto →",
+      blog: "Blog",
+      guides: "Guide",
+      faq: "Domande Frequenti",
+      terms: "Termini di Utilizzo",
+      copyright: "Tutti i diritti riservati.",
+      adsSpace: "Spazio per Google AdSense (728x90)",
+      percent: "Calcolatore di Percentuale",
+      bmi: "Calcolatore di IMC",
+      interest: "Interesse Composto",
+    },
+  }
+
+  const texts = footerTexts[currentLocale]
 
   return (
     <footer className="border-t border-border bg-card">
@@ -15,7 +132,7 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-4">
           {/* Branding */}
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
+            <Link href={baseUrl || "/"} className="flex items-center gap-2 mb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
                 <Calculator className="h-6 w-6 text-primary-foreground" />
               </div>
@@ -23,42 +140,43 @@ export function Footer() {
                 Calcula<span className="text-primary">Fácil</span>
               </span>
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Herramientas de cálculo gratuitas para simplificar tu vida diaria.
-            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{texts.description}</p>
           </div>
 
           {/* Enlaces Calculadoras */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-foreground">Calculadoras</h3>
+            <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.calculators}</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/calculadoras/porcentaje"
+                  href={`${baseUrl}/calculadoras/porcentaje`}
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Calculadora de Porcentaje
+                  {texts.percent}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/calculadoras/imc"
+                  href={`${baseUrl}/calculadoras/imc`}
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Calculadora de IMC
+                  {texts.bmi}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/calculadoras/interes-compuesto"
+                  href={`${baseUrl}/calculadoras/interes-compuesto`}
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Interés Compuesto
+                  {texts.interest}
                 </Link>
               </li>
               <li>
-                <Link href="/calculadoras" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Ver todas →
+                <Link
+                  href={`${baseUrl}/calculadoras`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {texts.seeAll}
                 </Link>
               </li>
             </ul>
@@ -66,21 +184,22 @@ export function Footer() {
 
           {/* Enlaces Recursos */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-foreground">Recursos</h3>
+            <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.resources}</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/blog" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Blog
+                <Link
+                  href={`${baseUrl}/blog`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {texts.blog}
                 </Link>
               </li>
               <li>
-                <Link href="/guias" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Guías
-                </Link>
-              </li>
-              <li>
-                <Link href="/faq" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Preguntas Frecuentes
+                <Link
+                  href={`${baseUrl}/faq`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {texts.faq}
                 </Link>
               </li>
             </ul>
@@ -88,11 +207,14 @@ export function Footer() {
 
           {/* Enlaces Legal */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-foreground">Legal</h3>
+            <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.legal}</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/terminos" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Términos de Uso
+                <Link
+                  href={`${baseUrl}/terminos`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {texts.terms}
                 </Link>
               </li>
             </ul>
@@ -102,13 +224,15 @@ export function Footer() {
         {/* Espacio para Google AdSense */}
         <div className="mt-8 border-t border-border pt-8">
           <div className="flex min-h-[90px] items-center justify-center rounded-lg border border-dashed border-border bg-muted/50">
-            <p className="text-xs text-muted-foreground">Espacio para Google AdSense (728x90)</p>
+            <p className="text-xs text-muted-foreground">{texts.adsSpace}</p>
           </div>
         </div>
 
         {/* Copyright */}
         <div className="mt-8 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          <p>© {currentYear} CalculaFácil. Todos los derechos reservados.</p>
+          <p>
+            © {currentYear} CalculaFácil. {texts.copyright}
+          </p>
         </div>
       </div>
     </footer>
