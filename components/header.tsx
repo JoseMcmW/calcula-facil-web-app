@@ -1,22 +1,75 @@
 /**
- * Header Component
- * Navegación principal de la aplicación
- * Incluye logo, navegación y botón de cambio de tema
+ * Header Component with i18n support
+ * Navegación principal de la aplicación con soporte multiidioma
+ * Incluye logo, navegación, selector de idioma y botón de cambio de tema
  * Responsive con menú móvil
  */
 
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Calculator } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MobileNav } from "@/components/mobile-nav"
+import { LanguageSwitcher } from "@/components/language-switcher"
 import { Button } from "@/components/ui/button"
+import type { Locale } from "@/config/i18n.config"
 
-export function Header() {
+interface HeaderProps {
+  locale?: Locale
+}
+
+export function Header({ locale = "es" }: HeaderProps) {
+  const pathname = usePathname()
+
+  // Obtener el locale del pathname si no se proporciona
+  const currentLocale = locale || (pathname?.split("/")[1] as Locale) || "es"
+
+  // Base URLs para navegación
+  const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
+
+  // Textos por idioma
+  const navLabels: Record<Locale, { home: string; calculators: string; blog: string; seeCalculators: string }> = {
+    es: {
+      home: "Inicio",
+      calculators: "Calculadoras",
+      blog: "Blog",
+      seeCalculators: "Ver Calculadoras",
+    },
+    en: {
+      home: "Home",
+      calculators: "Calculators",
+      blog: "Blog",
+      seeCalculators: "View Calculators",
+    },
+    pt: {
+      home: "Início",
+      calculators: "Calculadoras",
+      blog: "Blog",
+      seeCalculators: "Ver Calculadoras",
+    },
+    fr: {
+      home: "Accueil",
+      calculators: "Calculatrices",
+      blog: "Blog",
+      seeCalculators: "Voir les Calculatrices",
+    },
+    it: {
+      home: "Home",
+      calculators: "Calcolatrici",
+      blog: "Blog",
+      seeCalculators: "Visualizza Calcolatrici",
+    },
+  }
+
+  const labels = navLabels[currentLocale]
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         {/* Logo y nombre */}
-        <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
+        <Link href={baseUrl || "/"} className="flex items-center gap-2 transition-opacity hover:opacity-80">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
             <Calculator className="h-6 w-6 text-primary-foreground" />
           </div>
@@ -26,27 +79,34 @@ export function Header() {
         </Link>
 
         {/* Navegación */}
-        <nav className="hidden items-center gap-6 md:flex" role="navigation" aria-label="Navegación principal">
-          <Link href="/" className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">
-            Inicio
-          </Link>
+        <nav className="hidden items-center gap-6 md:flex" role="navigation" aria-label={`${currentLocale === "es" ? "Navegación" : "Navigation"} principal`}>
           <Link
-            href="/calculadoras"
+            href={baseUrl || "/"}
             className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
           >
-            Calculadoras
+            {labels.home}
           </Link>
-          <Link href="/blog" className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground">
-            Blog
+          <Link
+            href={`${baseUrl}/calculadoras`}
+            className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+          >
+            {labels.calculators}
+          </Link>
+          <Link
+            href={`${baseUrl}/blog`}
+            className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+          >
+            {labels.blog}
           </Link>
         </nav>
 
         {/* Acciones */}
         <div className="flex items-center gap-2">
+          <LanguageSwitcher currentLocale={currentLocale} />
           <ThemeToggle />
-          <MobileNav />
+          <MobileNav locale={currentLocale} />
           <Button asChild variant="default" size="sm" className="hidden md:inline-flex">
-            <Link href="/calculadoras">Ver Calculadoras</Link>
+            <Link href={`${baseUrl}/calculadoras`}>{labels.seeCalculators}</Link>
           </Button>
         </div>
       </div>

@@ -1,0 +1,69 @@
+{
+  "nav": {
+    "calculadoras": "Calculatrices",
+    "blog": "Blog",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "title": "Calculatrices",
+    "titleHighlight": "rapides et précises",
+    "subtitle": "pour tous",
+    "description": "Outils de calcul gratuits pour les mathématiques, les finances, la santé et plus. Pas d'installation, pas d'inscription. Calculez simplement.",
+    "buttonPrimary": "Voir Toutes les Calculatrices",
+    "buttonSecondary": "Explorer les Populaires"
+  },
+  "calculators": {
+    "popular": "Calculatrices les Plus Utilisées",
+    "popularDescription": "Les outils préférés de notre communauté",
+    "allCalculators": "Toutes les Calculatrices",
+    "allCalculatorsDescription": "Catalogue complet d'outils gratuits",
+    "viewAll": "Voir toutes les calculatrices",
+    "percentage": "Calculatrice de Pourcentage",
+    "percentageDescription": "Calculez les pourcentages, les augmentations, les réductions et les proportions facilement",
+    "bmi": "Calculatrice IMC",
+    "bmiDescription": "Calculez votre Indice de Masse Corporelle et connaissez votre état de santé",
+    "compoundInterest": "Intérêt Composé",
+    "compoundInterestDescription": "Calculez la croissance de vos investissements avec intérêt composé",
+    "currencyConverter": "Convertisseur de Devises",
+    "currencyConverterDescription": "Convertissez entre différentes devises avec des taux à jour",
+    "scientific": "Calculatrice Scientifique",
+    "scientificDescription": "Calculatrice avancée avec fonctions trigonométriques et logarithmiques",
+    "unitConverter": "Convertisseur d'Unités",
+    "unitConverterDescription": "Convertissez la longueur, le poids, la température et plus d'unités",
+    "age": "Calculatrice d'Âge",
+    "ageDescription": "Calculez votre âge exact en années, mois et jours",
+    "calories": "Calculatrice de Calories",
+    "caloriesDescription": "Calculez votre apport calorique quotidien",
+    "tip": "Calculatrice de Pourboire",
+    "tipDescription": "Calculez les pourboires et divisez les factures",
+    "speed": "Convertisseur de Vitesse",
+    "speedDescription": "Convertissez km/h, mph, m/s et plus",
+    "loan": "Calculatrice de Prêt",
+    "loanDescription": "Calculez les paiements et l'amortissement",
+    "useCalculator": "Utiliser la Calculatrice",
+    "categories": {
+      "mathematics": "Mathématiques",
+      "health": "Santé",
+      "finance": "Finance",
+      "conversions": "Conversions",
+      "utilities": "Utilitaires"
+    }
+  },
+  "features": {
+    "title": "Pourquoi Choisir CalculaFácil?",
+    "description": "Conçu pour être rapide, précis et facile à utiliser",
+    "free": "100% Gratuit",
+    "freeDescription": "Toutes nos calculatrices sont complètement gratuites, sans limites ni restrictions",
+    "accurate": "Résultats Précis",
+    "accurateDescription": "Algorithmes testés et validés pour garantir des calculs exacts",
+    "easy": "Facile à Utiliser",
+    "easyDescription": "Interface intuitive et réactive qui fonctionne sur n'importe quel appareil"
+  },
+  "footer": {
+    "about": "À Propos",
+    "contact": "Contact",
+    "terms": "Conditions",
+    "privacy": "Confidentialité",
+    "copyright": "© 2024 CalculaFácil. Tous droits réservés."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "nav": {
+    "calculadoras": "Calcolatrici",
+    "blog": "Blog",
+    "faq": "Domande Frequenti"
+  },
+  "hero": {
+    "title": "Calcolatrici",
+    "titleHighlight": "veloci e precise",
+    "subtitle": "per tutti",
+    "description": "Strumenti di calcolo gratuiti per matematica, finanza, salute e altro. Nessuna installazione, nessuna registrazione. Semplicemente calcola.",
+    "buttonPrimary": "Visualizza Tutte le Calcolatrici",
+    "buttonSecondary": "Esplora Popolari"
+  },
+  "calculators": {
+    "popular": "Calcolatrici più utilizzate",
+    "popularDescription": "Gli strumenti preferiti dalla nostra comunità",
+    "allCalculators": "Tutte le Calcolatrici",
+    "allCalculatorsDescription": "Catalogo completo di strumenti gratuiti",
+    "viewAll": "Visualizza tutte le calcolatrici",
+    "percentage": "Calcolatore di Percentuale",
+    "percentageDescription": "Calcola percentuali, aumenti, sconti e proporzioni facilmente",
+    "bmi": "Calcolatore di IMC",
+    "bmiDescription": "Calcola il tuo Indice di Massa Corporea e scopri il tuo stato di salute",
+    "compoundInterest": "Interesse Composto",
+    "compoundInterestDescription": "Calcola la crescita dei tuoi investimenti con interesse composto",
+    "currencyConverter": "Convertitore di Valute",
+    "currencyConverterDescription": "Converti tra diverse valute con tassi aggiornati",
+    "scientific": "Calcolatore Scientifico",
+    "scientificDescription": "Calcolatore avanzato con funzioni trigonometriche e logaritmiche",
+    "unitConverter": "Convertitore di Unità",
+    "unitConverterDescription": "Converti lunghezza, peso, temperatura e altre unità",
+    "age": "Calcolatore di Età",
+    "ageDescription": "Calcola la tua età esatta in anni, mesi e giorni",
+    "calories": "Calcolatore di Calorie",
+    "caloriesDescription": "Calcola il tuo fabbisogno calorico giornaliero",
+    "tip": "Calcolatore di Mancia",
+    "tipDescription": "Calcola mance e divisione del conto",
+    "speed": "Convertitore di Velocità",
+    "speedDescription": "Converti km/h, mph, m/s e altro",
+    "loan": "Calcolatore di Prestito",
+    "loanDescription": "Calcola rate e ammortamento",
+    "useCalculator": "Usa il calcolatore",
+    "categories": {
+      "mathematics": "Matematica",
+      "health": "Salute",
+      "finance": "Finanza",
+      "conversions": "Conversioni",
+      "utilities": "Utilità"
+    }
+  },
+  "features": {
+    "title": "Perché scegliere CalculaFácil?",
+    "description": "Progettato per essere veloce, preciso e facile da usare",
+    "free": "100% Gratuito",
+    "freeDescription": "Tutte le nostre calcolatrici sono completamente gratuite, senza limiti o restrizioni",
+    "accurate": "Risultati Precisi",
+    "accurateDescription": "Algoritmi provati e validati per garantire calcoli esatti",
+    "easy": "Facile da Usare",
+    "easyDescription": "Interfaccia intuitiva e reattiva che funziona su qualsiasi dispositivo"
+  },
+  "footer": {
+    "about": "Chi Siamo",
+    "contact": "Contatti",
+    "terms": "Termini",
+    "privacy": "Privacy",
+    "copyright": "© 2024 CalculaFácil. Tutti i diritti riservati."
+  }
+}
