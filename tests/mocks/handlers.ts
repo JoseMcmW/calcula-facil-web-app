@@ -16,7 +16,7 @@ export const handlers = [
   }),
 
   http.post("/api/convert", async ({ request }) => {
-    const body = await request.json()
+    const body = (await request.json()) as { from: string; to: string; amount: number }
     return HttpResponse.json({
       from: body.from,
       to: body.to,

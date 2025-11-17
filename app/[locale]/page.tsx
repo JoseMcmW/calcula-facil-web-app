@@ -147,10 +147,10 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
                       <IconComponent className="h-6 w-6" />
                     </div>
                     <CardTitle className="text-xl">
-                      {dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators]}
+                      {String(dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators])}
                     </CardTitle>
                     <CardDescription>
-                      {dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators]}
+                      {String(dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators])}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -197,10 +197,10 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
                       <IconComponent className="h-8 w-8 text-primary" />
                     </div>
                     <h3 className="mb-2 text-xl font-semibold">
-                      {dictionary.features[feature.titleKey as keyof typeof dictionary.features]}
+                      {String(dictionary.features[feature.titleKey as keyof typeof dictionary.features])}
                     </h3>
                     <p className="text-muted-foreground text-pretty">
-                      {dictionary.features[feature.descriptionKey as keyof typeof dictionary.features]}
+                      {String(dictionary.features[feature.descriptionKey as keyof typeof dictionary.features])}
                     </p>
                   </div>
                 )

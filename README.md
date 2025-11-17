@@ -2,7 +2,7 @@
 
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://calculadorafacilonline.com)
 [![Built with Next.js](https://img.shields.io/badge/Built%20with-Next.js%2016-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.1+-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 ## 🎯 Descripción
@@ -96,14 +96,27 @@ npm run dev
 
 ### Variables de Entorno
 
-Crear `.env.local`:
+Crear `.env.local` basado en `.env.example`:
+```bash
+cp .env.example .env.local
+```
+
+Luego configura tus propias claves de API:
 ```env
 # Google Analytics
-NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=G-SV441J37Z9
+NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=your_ga_id_here
 
 # Google AdSense
-NEXT_PUBLIC_GOOGLE_ADSENSE_ID=ca-pub-3030077595594237
+NEXT_PUBLIC_GOOGLE_ADSENSE_ID=your_adsense_id_here
+
+# Unirate API (para conversión de divisas)
+UNIRATE_API_KEY=your_unirate_api_key_here
+
+# Google Site Verification
+GOOGLE_SITE_VERIFICATION=your_verification_code_here
 ```
+
+**⚠️ IMPORTANTE:** Nunca commits archivos `.env` o `.env.local`. Estos contienen datos sensibles.
 
 ---
 
@@ -170,13 +183,12 @@ Conecta tu repositorio de GitHub a Vercel. Se deploya automáticamente en cada p
 - **Robots:** https://calculadorafacilonline.com/robots.txt
 
 ### Google Analytics
-- **ID:** G-SV441J37Z9
 - **Dashboard:** https://analytics.google.com
+- **Configurar en:** Variables de entorno `.env.local`
 
 ### Google AdSense
-- **Código:** ca-pub-3030077595594237
 - **Dashboard:** https://adsense.google.com
-- **Status:** Esperando aprobación de Ad Units
+- **Configurar en:** Variables de entorno `.env.local`
 
 ---
 

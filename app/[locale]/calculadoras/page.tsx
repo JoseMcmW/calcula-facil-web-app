@@ -183,10 +183,10 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
                           <IconComponent className="h-6 w-6" />
                         </div>
                         <CardTitle className="text-xl">
-                          {dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators]}
+                          {String(dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators])}
                         </CardTitle>
                         <CardDescription>
-                          {dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators]}
+                          {String(dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators])}
                         </CardDescription>
                       </CardHeader>
                       <CardContent>
