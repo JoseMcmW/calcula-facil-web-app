@@ -59,11 +59,335 @@
     "easy": "Fácil de Usar",
     "easyDescription": "Interfaz intuitiva y responsive que funciona en cualquier dispositivo"
   },
+  "calculadoraPorcentaje": {
+    "title": "Calculadora de Porcentaje",
+    "description": "Realiza diferentes tipos de cálculos con porcentajes",
+    "tab1": "X de Y",
+    "tab2": "X% de Y",
+    "tab3": "Aumento/Desc.",
+    "whatPercentageIs": "¿Qué porcentaje es",
+    "of": "de",
+    "result": "Resultado:",
+    "howMuchIs": "¿Cuánto es el",
+    "percentOf": "% de",
+    "initialValue": "Valor inicial",
+    "percentage": "Porcentaje (%)",
+    "percentageChange": "Porcentaje de cambio",
+    "increase": "Aumento:",
+    "decrease": "Disminución:",
+    "enterNumber": "Ingresa un número",
+    "enterQuantity": "Ingresa la cantidad"
+  },
+  "conversorDivisas": {
+    "title": "Conversor de Divisas",
+    "description": "Convierte entre diferentes monedas con tasas de cambio en tiempo real",
+    "amount": "Cantidad",
+    "from": "De",
+    "to": "A",
+    "convert": "Convertir",
+    "converting": "Convirtiendo...",
+    "validAmount": "Por favor ingresa una cantidad válida",
+    "conversionError": "Error al convertir la divisa",
+    "exchangeRate": "Tasa de cambio:",
+    "enterAmount": "Ingresa la cantidad",
+    "disclaimer": "* Las tasas de cambio son proporcionadas por UniRateAPI en tiempo real. Los valores pueden variar según las condiciones del mercado."
+  },
+  "legalDisclaimer": {
+    "text": "Los resultados son estimaciones informativas y no sustituyen la evaluación de un profesional calificado."
+  },
   "footer": {
     "about": "Acerca de",
     "contact": "Contacto",
     "terms": "Términos",
     "privacy": "Privacidad",
     "copyright": "© 2024 CalculaFácil. Todos los derechos reservados."
+  },
+  "imc": {
+    "title": "Calculadora de IMC",
+    "description": "Calcula tu Índice de Masa Corporal y conoce tu estado de salud",
+    "inputs": {
+      "weight": "Peso (kg)",
+      "weightPlaceholder": "Ej: 70",
+      "height": "Altura (cm)",
+      "heightPlaceholder": "Ej: 170"
+    },
+    "buttons": {
+      "calculate": "Calcular IMC",
+      "clear": "Limpiar"
+    },
+    "results": {
+      "yourImc": "Tu IMC es:",
+      "referenceTable": "Tabla de referencia:"
+    },
+    "categories": {
+      "underweight": "Bajo peso",
+      "underweightDesc": "Tu IMC indica que tienes un peso inferior al normal",
+      "normal": "Peso normal",
+      "normalDesc": "Tu IMC indica que tienes un peso saludable",
+      "overweight": "Sobrepeso",
+      "overweightDesc": "Tu IMC indica que tienes sobrepeso",
+      "obese": "Obesidad",
+      "obeseDesc": "Tu IMC indica obesidad. Consulta con un profesional"
+    },
+    "ranges": {
+      "underweight": "< 18.5",
+      "normal": "18.5 - 24.9",
+      "overweight": "25 - 29.9",
+      "obese": "≥ 30"
+    }
+  },
+  "compoundInterest": {
+    "title": "Calculadora de Interés Compuesto",
+    "description": "Calcula el crecimiento de tus inversiones a lo largo del tiempo",
+    "inputs": {
+      "initialCapital": "Capital inicial ($)",
+      "initialCapitalPlaceholder": "Ej: 10000",
+      "annualRate": "Tasa de interés anual (%)",
+      "annualRatePlaceholder": "Ej: 5",
+      "time": "Tiempo (años)",
+      "timePlaceholder": "Ej: 10"
+    },
+    "buttons": {
+      "calculate": "Calcular",
+      "clear": "Limpiar"
+    },
+    "results": {
+      "finalAmount": "Monto final:",
+      "totalGain": "Ganancia total:",
+      "initialCapital": "Capital inicial:",
+      "yearByYearGrowth": "Crecimiento año por año:",
+      "year": "Año"
+    }
+  },
+  "scientific": {
+    "title": "Calculadora Científica",
+    "description": "Funciones trigonométricas, logarítmicas y más",
+    "functions": {
+      "sin": "sin",
+      "cos": "cos",
+      "tan": "tan",
+      "log": "log",
+      "ln": "ln",
+      "sqrt": "√",
+      "squared": "x²",
+      "cubed": "x³",
+      "inverse": "1/x",
+      "pi": "π"
+    },
+    "buttons": {
+      "clear": "C",
+      "toggleSign": "+/-",
+      "decimal": ".",
+      "divide": "÷",
+      "multiply": "×",
+      "subtract": "-",
+      "add": "+",
+      "equals": "="
+    }
+  },
+  "unitConverter": {
+    "title": "Conversor de Unidades",
+    "description": "Convierte entre diferentes unidades de medida",
+    "tabs": {
+      "length": "Longitud",
+      "weight": "Peso",
+      "temperature": "Temp.",
+      "volume": "Volumen"
+    },
+    "inputs": {
+      "value": "Valor",
+      "valuePlaceholder": "Ingresa el valor",
+      "from": "De",
+      "to": "A"
+    },
+    "results": {
+      "result": "Resultado:"
+    },
+    "units": {
+      "length": {
+        "meters": "Metros",
+        "kilometers": "Kilómetros",
+        "centimeters": "Centímetros",
+        "millimeters": "Milímetros",
+        "miles": "Millas",
+        "feet": "Pies",
+        "inches": "Pulgadas"
+      },
+      "weight": {
+        "kilograms": "Kilogramos",
+        "grams": "Gramos",
+        "milligrams": "Miligramos",
+        "tons": "Toneladas",
+        "pounds": "Libras",
+        "ounces": "Onzas"
+      },
+      "temperature": {
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)",
+        "kelvin": "Kelvin (K)"
+      },
+      "volume": {
+        "liters": "Litros",
+        "milliliters": "Mililitros",
+        "gallons": "Galones",
+        "cubicMeters": "Metros cúbicos",
+        "fluidOunces": "Onzas fluidas"
+      }
+    }
+  },
+  "ageCalculator": {
+    "title": "Calculadora de Edad",
+    "description": "Calcula tu edad exacta y obtén estadísticas interesantes",
+    "inputs": {
+      "dateOfBirth": "Fecha de nacimiento"
+    },
+    "buttons": {
+      "calculate": "Calcular Edad"
+    },
+    "results": {
+      "yourAgeIs": "Tu edad es:",
+      "years": "años",
+      "monthsAnd": "meses y",
+      "days": "días",
+      "youHaveLived": "Has vivido",
+      "orAlso": "O también",
+      "hours": "horas",
+      "equivalentTo": "Equivale a",
+      "minutes": "minutos",
+      "nextBirthdayIn": "Próximo cumpleaños en"
+    }
+  },
+  "caloriesCalculator": {
+    "title": "Calculadora de Calorías",
+    "description": "Calcula tu requerimiento calórico diario y macronutrientes",
+    "inputs": {
+      "gender": "Sexo",
+      "male": "Hombre",
+      "female": "Mujer",
+      "age": "Edad (años)",
+      "agePlaceholder": "Ej: 30",
+      "weight": "Peso (kg)",
+      "weightPlaceholder": "Ej: 70",
+      "height": "Altura (cm)",
+      "heightPlaceholder": "Ej: 170",
+      "activityLevel": "Nivel de actividad",
+      "goal": "Objetivo"
+    },
+    "activityLevels": {
+      "sedentary": "Sedentario (poco o ningún ejercicio)",
+      "light": "Actividad ligera (1-3 días/semana)",
+      "moderate": "Actividad moderada (3-5 días/semana)",
+      "active": "Muy activo (6-7 días/semana)",
+      "extreme": "Extremadamente activo (atleta)"
+    },
+    "goals": {
+      "maintain": "Mantener peso",
+      "lose": "Perder peso (-0.5 kg/semana)",
+      "gain": "Ganar peso (+0.5 kg/semana)"
+    },
+    "buttons": {
+      "calculate": "Calcular Calorías"
+    },
+    "results": {
+      "dailyCalories": "Calorías diarias recomendadas:",
+      "kcalPerDay": "kcal/día",
+      "bmr": "Tu TMB (Tasa Metabólica Basal):",
+      "kcal": "kcal",
+      "macronutrients": "Distribución de macronutrientes:",
+      "proteins": "Proteínas:",
+      "carbs": "Carbohidratos:",
+      "fats": "Grasas:"
+    },
+    "disclaimer": "* Estos valores son aproximados. Consulta con un nutricionista para un plan personalizado."
+  },
+  "tipCalculator": {
+    "title": "Calculadora de Propina",
+    "description": "Calcula propina y divide la cuenta entre personas",
+    "inputs": {
+      "billAmount": "Monto de la cuenta ($)",
+      "billAmountPlaceholder": "Ej: 100",
+      "tipPercentage": "Propina (%)",
+      "tipPercentagePlaceholder": "Ej: 15",
+      "numberOfPeople": "Número de personas",
+      "numberOfPeoplePlaceholder": "Ej: 1"
+    },
+    "quickTips": {
+      "ten": "10%",
+      "fifteen": "15%",
+      "eighteen": "18%",
+      "twenty": "20%",
+      "twentyFive": "25%"
+    },
+    "buttons": {
+      "calculate": "Calcular"
+    },
+    "results": {
+      "totalWithTip": "Total con propina:",
+      "tip": "Propina:",
+      "originalBill": "Cuenta original:",
+      "perPerson": "Por persona:",
+      "total": "Total:",
+      "tipPerPerson": "Propina:"
+    }
+  },
+  "speedConverter": {
+    "title": "Conversor de Velocidad",
+    "description": "Convierte entre diferentes unidades de velocidad",
+    "inputs": {
+      "speed": "Velocidad",
+      "speedPlaceholder": "Ingresa la velocidad",
+      "unit": "Unidad"
+    },
+    "units": {
+      "metersPerSecond": "Metros por segundo (m/s)",
+      "kilometersPerHour": "Kilómetros por hora (km/h)",
+      "milesPerHour": "Millas por hora (mph)",
+      "feetPerSecond": "Pies por segundo (ft/s)",
+      "knots": "Nudos (kt)",
+      "mach": "Mach (velocidad del sonido)"
+    },
+    "results": {
+      "conversions": "Conversiones:",
+      "context": "Contexto:",
+      "soundVelocity": "Velocidad del sonido: ~343 m/s (1 Mach)",
+      "highwayLimit": "Límite autopista: ~100-120 km/h",
+      "walkingSpeed": "Velocidad típica caminando: ~5 km/h",
+      "runningSpeed": "Velocidad típica corriendo: ~12-15 km/h"
+    }
+  },
+  "loanCalculator": {
+    "title": "Calculadora de Préstamo",
+    "description": "Calcula cuotas y tabla de amortización de tu préstamo",
+    "inputs": {
+      "loanAmount": "Monto del préstamo ($)",
+      "loanAmountPlaceholder": "Ej: 10000",
+      "annualRate": "Tasa de interés anual (%)",
+      "annualRatePlaceholder": "Ej: 12",
+      "term": "Plazo (meses)",
+      "termPlaceholder": "Ej: 36"
+    },
+    "buttons": {
+      "calculate": "Calcular Préstamo"
+    },
+    "results": {
+      "monthlyPayment": "Cuota mensual:",
+      "totalToPay": "Total a pagar:",
+      "totalInterest": "Total en intereses:",
+      "amortizationTable": "Tabla de amortización (primeros 12 meses):",
+      "showing": "Mostrando 12 de",
+      "months": "meses"
+    },
+    "tableHeaders": {
+      "month": "Mes",
+      "payment": "Cuota",
+      "interest": "Interés",
+      "principal": "Capital",
+      "balance": "Saldo"
+    },
+    "pagination": {
+      "showing": "Mostrando",
+      "of": "de",
+      "months": "meses"
+    }
   }
 }

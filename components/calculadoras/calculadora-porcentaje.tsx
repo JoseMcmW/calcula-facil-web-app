@@ -14,7 +14,31 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-export function CalculadoraPorcentaje() {
+interface CalculadoraPorcentajeProps {
+  dictionary?: Record<string, any>
+}
+
+export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps) {
+  // Usar el diccionario si está disponible, sino usar español por defecto
+  const t = dictionary?.calculadoraPorcentaje || {
+    title: "Calculadora de Porcentaje",
+    description: "Realiza diferentes tipos de cálculos con porcentajes",
+    tab1: "X de Y",
+    tab2: "X% de Y",
+    tab3: "Aumento/Desc.",
+    whatPercentageIs: "¿Qué porcentaje es",
+    of: "de",
+    result: "Resultado:",
+    howMuchIs: "¿Cuánto es el",
+    percentOf: "% de",
+    initialValue: "Valor inicial",
+    percentage: "Porcentaje (%)",
+    percentageChange: "Porcentaje de cambio",
+    increase: "Aumento:",
+    decrease: "Disminución:",
+    enterNumber: "Ingresa un número",
+    enterQuantity: "Ingresa la cantidad"
+  }
   // Estado para cada tipo de cálculo
   const [calc1, setCalc1] = useState({ x: "", y: "", resultado: "" })
   const [calc2, setCalc2] = useState({ porcentaje: "", de: "", resultado: "" })
@@ -81,36 +105,36 @@ export function CalculadoraPorcentaje() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Calculadora de Porcentaje</CardTitle>
-        <CardDescription>Realiza diferentes tipos de cálculos con porcentajes</CardDescription>
+        <CardTitle>{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="tipo1" className="w-full">
           <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="tipo1">X de Y</TabsTrigger>
-            <TabsTrigger value="tipo2">X% de Y</TabsTrigger>
-            <TabsTrigger value="tipo3">Aumento/Desc.</TabsTrigger>
+            <TabsTrigger value="tipo1">{t.tab1}</TabsTrigger>
+            <TabsTrigger value="tipo2">{t.tab2}</TabsTrigger>
+            <TabsTrigger value="tipo3">{t.tab3}</TabsTrigger>
           </TabsList>
 
           {/* TAB 1: ¿Qué porcentaje es X de Y? */}
           <TabsContent value="tipo1" className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="x">¿Qué porcentaje es</Label>
+              <Label htmlFor="x">{t.whatPercentageIs}</Label>
               <Input
                 id="x"
                 type="number"
-                placeholder="Ingresa un número"
+                placeholder={t.enterNumber}
                 value={calc1.x}
                 onChange={(e) => setCalc1({ ...calc1, x: e.target.value })}
                 onBlur={calcularPorcentajeDe}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="y">de</Label>
+              <Label htmlFor="y">{t.of}</Label>
               <Input
                 id="y"
                 type="number"
-                placeholder="Ingresa un número"
+                placeholder={t.enterNumber}
                 value={calc1.y}
                 onChange={(e) => setCalc1({ ...calc1, y: e.target.value })}
                 onBlur={calcularPorcentajeDe}
@@ -118,7 +142,7 @@ export function CalculadoraPorcentaje() {
             </div>
             {calc1.resultado && (
               <div className="rounded-lg bg-primary/10 p-4 text-center">
-                <p className="text-sm text-muted-foreground">Resultado:</p>
+                <p className="text-sm text-muted-foreground">{t.result}</p>
                 <p className="text-3xl font-bold text-primary">{calc1.resultado}</p>
               </div>
             )}
@@ -127,22 +151,22 @@ export function CalculadoraPorcentaje() {
           {/* TAB 2: ¿Cuánto es el X% de Y? */}
           <TabsContent value="tipo2" className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="porcentaje">¿Cuánto es el</Label>
+              <Label htmlFor="porcentaje">{t.howMuchIs}</Label>
               <Input
                 id="porcentaje"
                 type="number"
-                placeholder="Porcentaje"
+                placeholder={t.enterNumber}
                 value={calc2.porcentaje}
                 onChange={(e) => setCalc2({ ...calc2, porcentaje: e.target.value })}
                 onBlur={calcularXPorcentoDe}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="de">% de</Label>
+              <Label htmlFor="de">{t.percentOf}</Label>
               <Input
                 id="de"
                 type="number"
-                placeholder="Cantidad"
+                placeholder={t.enterQuantity}
                 value={calc2.de}
                 onChange={(e) => setCalc2({ ...calc2, de: e.target.value })}
                 onBlur={calcularXPorcentoDe}
@@ -150,7 +174,7 @@ export function CalculadoraPorcentaje() {
             </div>
             {calc2.resultado && (
               <div className="rounded-lg bg-primary/10 p-4 text-center">
-                <p className="text-sm text-muted-foreground">Resultado:</p>
+                <p className="text-sm text-muted-foreground">{t.result}</p>
                 <p className="text-3xl font-bold text-primary">{calc2.resultado}</p>
               </div>
             )}
@@ -159,22 +183,22 @@ export function CalculadoraPorcentaje() {
           {/* TAB 3: Aumentar/Disminuir en X% */}
           <TabsContent value="tipo3" className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="valor">Valor inicial</Label>
+              <Label htmlFor="valor">{t.initialValue}</Label>
               <Input
                 id="valor"
                 type="number"
-                placeholder="Ingresa el valor"
+                placeholder={t.enterNumber}
                 value={calc3.valor}
                 onChange={(e) => setCalc3({ ...calc3, valor: e.target.value })}
                 onBlur={calcularAumentoDisminucion}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="porcentaje3">Porcentaje (%)</Label>
+              <Label htmlFor="porcentaje3">{t.percentage}</Label>
               <Input
                 id="porcentaje3"
                 type="number"
-                placeholder="Porcentaje de cambio"
+                placeholder={t.percentageChange}
                 value={calc3.porcentaje}
                 onChange={(e) => setCalc3({ ...calc3, porcentaje: e.target.value })}
                 onBlur={calcularAumentoDisminucion}
@@ -183,11 +207,11 @@ export function CalculadoraPorcentaje() {
             {calc3.aumento && (
               <div className="space-y-3">
                 <div className="rounded-lg bg-green-500/10 p-4">
-                  <p className="text-sm text-muted-foreground">Aumento:</p>
+                  <p className="text-sm text-muted-foreground">{t.increase}</p>
                   <p className="text-2xl font-bold text-green-600 dark:text-green-400">{calc3.aumento}</p>
                 </div>
                 <div className="rounded-lg bg-red-500/10 p-4">
-                  <p className="text-sm text-muted-foreground">Disminución:</p>
+                  <p className="text-sm text-muted-foreground">{t.decrease}</p>
                   <p className="text-2xl font-bold text-red-600 dark:text-red-400">{calc3.disminucion}</p>
                 </div>
               </div>

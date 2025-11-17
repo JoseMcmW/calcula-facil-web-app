@@ -59,11 +59,335 @@
     "easy": "Easy to Use",
     "easyDescription": "Intuitive and responsive interface that works on any device"
   },
+  "calculadoraPorcentaje": {
+    "title": "Percentage Calculator",
+    "description": "Perform different types of percentage calculations",
+    "tab1": "X of Y",
+    "tab2": "X% of Y",
+    "tab3": "Increase/Dec.",
+    "whatPercentageIs": "What percentage is",
+    "of": "of",
+    "result": "Result:",
+    "howMuchIs": "How much is",
+    "percentOf": "% of",
+    "initialValue": "Initial value",
+    "percentage": "Percentage (%)",
+    "percentageChange": "Percentage change",
+    "increase": "Increase:",
+    "decrease": "Decrease:",
+    "enterNumber": "Enter a number",
+    "enterQuantity": "Enter the quantity"
+  },
+  "conversorDivisas": {
+    "title": "Currency Converter",
+    "description": "Convert between different currencies with real-time exchange rates",
+    "amount": "Amount",
+    "from": "From",
+    "to": "To",
+    "convert": "Convert",
+    "converting": "Converting...",
+    "validAmount": "Please enter a valid amount",
+    "conversionError": "Error converting currency",
+    "exchangeRate": "Exchange rate:",
+    "enterAmount": "Enter the amount",
+    "disclaimer": "* Exchange rates are provided by UniRateAPI in real time. Values may vary depending on market conditions."
+  },
+  "legalDisclaimer": {
+    "text": "Results are informative estimates and do not replace the evaluation of a qualified professional."
+  },
   "footer": {
     "about": "About",
     "contact": "Contact",
     "terms": "Terms",
     "privacy": "Privacy",
     "copyright": "© 2024 CalculaFácil. All rights reserved."
+  },
+  "imc": {
+    "title": "BMI Calculator",
+    "description": "Calculate your Body Mass Index and know your health status",
+    "inputs": {
+      "weight": "Weight (kg)",
+      "weightPlaceholder": "Ex: 70",
+      "height": "Height (cm)",
+      "heightPlaceholder": "Ex: 170"
+    },
+    "buttons": {
+      "calculate": "Calculate BMI",
+      "clear": "Clear"
+    },
+    "results": {
+      "yourImc": "Your BMI is:",
+      "referenceTable": "Reference table:"
+    },
+    "categories": {
+      "underweight": "Underweight",
+      "underweightDesc": "Your BMI indicates you have below normal weight",
+      "normal": "Normal weight",
+      "normalDesc": "Your BMI indicates you have a healthy weight",
+      "overweight": "Overweight",
+      "overweightDesc": "Your BMI indicates you are overweight",
+      "obese": "Obesity",
+      "obeseDesc": "Your BMI indicates obesity. Consult a professional"
+    },
+    "ranges": {
+      "underweight": "< 18.5",
+      "normal": "18.5 - 24.9",
+      "overweight": "25 - 29.9",
+      "obese": "≥ 30"
+    }
+  },
+  "compoundInterest": {
+    "title": "Compound Interest Calculator",
+    "description": "Calculate the growth of your investments over time",
+    "inputs": {
+      "initialCapital": "Initial capital ($)",
+      "initialCapitalPlaceholder": "Ex: 10000",
+      "annualRate": "Annual interest rate (%)",
+      "annualRatePlaceholder": "Ex: 5",
+      "time": "Time (years)",
+      "timePlaceholder": "Ex: 10"
+    },
+    "buttons": {
+      "calculate": "Calculate",
+      "clear": "Clear"
+    },
+    "results": {
+      "finalAmount": "Final amount:",
+      "totalGain": "Total gain:",
+      "initialCapital": "Initial capital:",
+      "yearByYearGrowth": "Year by year growth:",
+      "year": "Year"
+    }
+  },
+  "scientific": {
+    "title": "Scientific Calculator",
+    "description": "Trigonometric, logarithmic and more functions",
+    "functions": {
+      "sin": "sin",
+      "cos": "cos",
+      "tan": "tan",
+      "log": "log",
+      "ln": "ln",
+      "sqrt": "√",
+      "squared": "x²",
+      "cubed": "x³",
+      "inverse": "1/x",
+      "pi": "π"
+    },
+    "buttons": {
+      "clear": "C",
+      "toggleSign": "+/-",
+      "decimal": ".",
+      "divide": "÷",
+      "multiply": "×",
+      "subtract": "-",
+      "add": "+",
+      "equals": "="
+    }
+  },
+  "unitConverter": {
+    "title": "Unit Converter",
+    "description": "Convert between different units of measure",
+    "tabs": {
+      "length": "Length",
+      "weight": "Weight",
+      "temperature": "Temp.",
+      "volume": "Volume"
+    },
+    "inputs": {
+      "value": "Value",
+      "valuePlaceholder": "Enter the value",
+      "from": "From",
+      "to": "To"
+    },
+    "results": {
+      "result": "Result:"
+    },
+    "units": {
+      "length": {
+        "meters": "Meters",
+        "kilometers": "Kilometers",
+        "centimeters": "Centimeters",
+        "millimeters": "Millimeters",
+        "miles": "Miles",
+        "feet": "Feet",
+        "inches": "Inches"
+      },
+      "weight": {
+        "kilograms": "Kilograms",
+        "grams": "Grams",
+        "milligrams": "Milligrams",
+        "tons": "Tons",
+        "pounds": "Pounds",
+        "ounces": "Ounces"
+      },
+      "temperature": {
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)",
+        "kelvin": "Kelvin (K)"
+      },
+      "volume": {
+        "liters": "Liters",
+        "milliliters": "Milliliters",
+        "gallons": "Gallons",
+        "cubicMeters": "Cubic meters",
+        "fluidOunces": "Fluid ounces"
+      }
+    }
+  },
+  "ageCalculator": {
+    "title": "Age Calculator",
+    "description": "Calculate your exact age and get interesting statistics",
+    "inputs": {
+      "dateOfBirth": "Date of birth"
+    },
+    "buttons": {
+      "calculate": "Calculate Age"
+    },
+    "results": {
+      "yourAgeIs": "Your age is:",
+      "years": "years",
+      "monthsAnd": "months and",
+      "days": "days",
+      "youHaveLived": "You have lived",
+      "orAlso": "Or also",
+      "hours": "hours",
+      "equivalentTo": "Equivalent to",
+      "minutes": "minutes",
+      "nextBirthdayIn": "Next birthday in"
+    }
+  },
+  "caloriesCalculator": {
+    "title": "Calorie Calculator",
+    "description": "Calculate your daily caloric requirement and macronutrients",
+    "inputs": {
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female",
+      "age": "Age (years)",
+      "agePlaceholder": "Ex: 30",
+      "weight": "Weight (kg)",
+      "weightPlaceholder": "Ex: 70",
+      "height": "Height (cm)",
+      "heightPlaceholder": "Ex: 170",
+      "activityLevel": "Activity level",
+      "goal": "Goal"
+    },
+    "activityLevels": {
+      "sedentary": "Sedentary (little or no exercise)",
+      "light": "Light activity (1-3 days/week)",
+      "moderate": "Moderate activity (3-5 days/week)",
+      "active": "Very active (6-7 days/week)",
+      "extreme": "Extremely active (athlete)"
+    },
+    "goals": {
+      "maintain": "Maintain weight",
+      "lose": "Lose weight (-0.5 kg/week)",
+      "gain": "Gain weight (+0.5 kg/week)"
+    },
+    "buttons": {
+      "calculate": "Calculate Calories"
+    },
+    "results": {
+      "dailyCalories": "Recommended daily calories:",
+      "kcalPerDay": "kcal/day",
+      "bmr": "Your BMR (Basal Metabolic Rate):",
+      "kcal": "kcal",
+      "macronutrients": "Macronutrient distribution:",
+      "proteins": "Proteins:",
+      "carbs": "Carbohydrates:",
+      "fats": "Fats:"
+    },
+    "disclaimer": "* These values are approximate. Consult a nutritionist for a personalized plan."
+  },
+  "tipCalculator": {
+    "title": "Tip Calculator",
+    "description": "Calculate tip and split the bill among people",
+    "inputs": {
+      "billAmount": "Bill amount ($)",
+      "billAmountPlaceholder": "Ex: 100",
+      "tipPercentage": "Tip (%)",
+      "tipPercentagePlaceholder": "Ex: 15",
+      "numberOfPeople": "Number of people",
+      "numberOfPeoplePlaceholder": "Ex: 1"
+    },
+    "quickTips": {
+      "ten": "10%",
+      "fifteen": "15%",
+      "eighteen": "18%",
+      "twenty": "20%",
+      "twentyFive": "25%"
+    },
+    "buttons": {
+      "calculate": "Calculate"
+    },
+    "results": {
+      "totalWithTip": "Total with tip:",
+      "tip": "Tip:",
+      "originalBill": "Original bill:",
+      "perPerson": "Per person:",
+      "total": "Total:",
+      "tipPerPerson": "Tip:"
+    }
+  },
+  "speedConverter": {
+    "title": "Speed Converter",
+    "description": "Convert between different speed units",
+    "inputs": {
+      "speed": "Speed",
+      "speedPlaceholder": "Enter the speed",
+      "unit": "Unit"
+    },
+    "units": {
+      "metersPerSecond": "Meters per second (m/s)",
+      "kilometersPerHour": "Kilometers per hour (km/h)",
+      "milesPerHour": "Miles per hour (mph)",
+      "feetPerSecond": "Feet per second (ft/s)",
+      "knots": "Knots (kt)",
+      "mach": "Mach (speed of sound)"
+    },
+    "results": {
+      "conversions": "Conversions:",
+      "context": "Context:",
+      "soundVelocity": "Speed of sound: ~343 m/s (1 Mach)",
+      "highwayLimit": "Highway limit: ~100-120 km/h",
+      "walkingSpeed": "Typical walking speed: ~5 km/h",
+      "runningSpeed": "Typical running speed: ~12-15 km/h"
+    }
+  },
+  "loanCalculator": {
+    "title": "Loan Calculator",
+    "description": "Calculate installments and amortization table for your loan",
+    "inputs": {
+      "loanAmount": "Loan amount ($)",
+      "loanAmountPlaceholder": "Ex: 10000",
+      "annualRate": "Annual interest rate (%)",
+      "annualRatePlaceholder": "Ex: 12",
+      "term": "Term (months)",
+      "termPlaceholder": "Ex: 36"
+    },
+    "buttons": {
+      "calculate": "Calculate Loan"
+    },
+    "results": {
+      "monthlyPayment": "Monthly payment:",
+      "totalToPay": "Total to pay:",
+      "totalInterest": "Total interest:",
+      "amortizationTable": "Amortization table (first 12 months):",
+      "showing": "Showing 12 of",
+      "months": "months"
+    },
+    "tableHeaders": {
+      "month": "Month",
+      "payment": "Payment",
+      "interest": "Interest",
+      "principal": "Principal",
+      "balance": "Balance"
+    },
+    "pagination": {
+      "showing": "Showing",
+      "of": "of",
+      "months": "months"
+    }
   }
 }

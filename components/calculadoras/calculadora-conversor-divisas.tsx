@@ -16,6 +16,9 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 // Popular currencies for better UX
 const POPULAR_CURRENCIES = ["ARS", "AUD", "BRL", "CAD", "CHF", "CLP", "CNY", "COP", "EUR", "GBP",  "JPY", "MXN", "NZD", "PEN", "UYU", "USD"];
 
+interface CalculadoraConversorDivisasProps {
+  dictionary?: Record<string, any>
+}
 
 const CURRENCY_NAMES: Record<string, string> = {
   ARS: "Peso Argentino",
@@ -36,7 +39,23 @@ const CURRENCY_NAMES: Record<string, string> = {
   USD: "Dólar Estadounidense",
 }
 
-export function CalculadoraConversorDivisas() {
+export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversorDivisasProps) {
+  // Usar el diccionario si está disponible, sino usar español por defecto
+  const t = dictionary?.conversorDivisas || {
+    title: "Conversor de Divisas",
+    description: "Convierte entre diferentes monedas con tasas de cambio en tiempo real",
+    amount: "Cantidad",
+    from: "De",
+    to: "A",
+    convert: "Convertir",
+    converting: "Convirtiendo...",
+    validAmount: "Por favor ingresa una cantidad válida",
+    conversionError: "Error al convertir la divisa",
+    exchangeRate: "Tasa de cambio:",
+    enterAmount: "Ingresa la cantidad",
+    disclaimer: "* Las tasas de cambio son proporcionadas por UniRateAPI en tiempo real. Los valores pueden variar según las condiciones del mercado."
+  }
+
   const [cantidad, setCantidad] = useState("")
   const [monedaOrigen, setMonedaOrigen] = useState("USD")
   const [monedaDestino, setMonedaDestino] = useState("EUR")
@@ -131,18 +150,18 @@ export function CalculadoraConversorDivisas() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Conversor de Divisas</CardTitle>
-        <CardDescription>Convierte entre diferentes monedas con tasas de cambio en tiempo real</CardDescription>
+        <CardTitle>{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
           {/* Cantidad */}
           <div className="space-y-2">
-            <Label htmlFor="cantidad">Cantidad</Label>
+            <Label htmlFor="cantidad">{t.amount}</Label>
             <Input
               id="cantidad"
               type="number"
-              placeholder="Ingresa la cantidad"
+              placeholder={t.enterAmount}
               value={cantidad}
               onChange={(e) => setCantidad(e.target.value)}
               min="0"
@@ -157,7 +176,7 @@ export function CalculadoraConversorDivisas() {
 
           {/* Moneda origen */}
           <div className="space-y-2">
-            <Label htmlFor="origen">De</Label>
+            <Label htmlFor="origen">{t.from}</Label>
             <Select value={monedaOrigen} onValueChange={setMonedaOrigen}>
               <SelectTrigger id="origen">
                 <SelectValue />
@@ -181,7 +200,7 @@ export function CalculadoraConversorDivisas() {
 
           {/* Moneda destino */}
           <div className="space-y-2">
-            <Label htmlFor="destino">A</Label>
+            <Label htmlFor="destino">{t.to}</Label>
             <Select value={monedaDestino} onValueChange={setMonedaDestino}>
               <SelectTrigger id="destino">
                 <SelectValue />
@@ -197,7 +216,7 @@ export function CalculadoraConversorDivisas() {
           </div>
 
           <Button onClick={convertir} className="w-full" disabled={loading}>
-            {loading ? "Convirtiendo..." : "Convertir"}
+            {loading ? t.converting : t.convert}
           </Button>
         </div>
 
@@ -221,7 +240,7 @@ export function CalculadoraConversorDivisas() {
 
             {/* Información adicional */}
             <div className="rounded-lg bg-muted/50 p-4 text-sm">
-              <p className="mb-2 font-semibold">Tasa de cambio:</p>
+              <p className="mb-2 font-semibold">{t.exchangeRate}</p>
               <p className="text-muted-foreground">
                 1 {monedaOrigen} ={" "}
                 {exchangeRate.toLocaleString("es-ES", { minimumFractionDigits: 4, maximumFractionDigits: 6 })}{" "}
@@ -232,8 +251,7 @@ export function CalculadoraConversorDivisas() {
         )}
 
         <p className="text-xs text-muted-foreground">
-          * Las tasas de cambio son proporcionadas por UniRateAPI en tiempo real. Los valores pueden variar según las
-          condiciones del mercado.
+          {t.disclaimer}
         </p>
       </CardContent>
     </Card>

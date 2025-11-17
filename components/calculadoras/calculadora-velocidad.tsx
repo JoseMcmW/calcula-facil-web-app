@@ -11,20 +11,63 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-// Conversiones a m/s (metros por segundo) como base
-const unidadesVelocidad: Record<string, { factor: number; nombre: string }> = {
-  "m/s": { factor: 1, nombre: "Metros por segundo (m/s)" },
-  "km/h": { factor: 0.277778, nombre: "Kilómetros por hora (km/h)" },
-  mph: { factor: 0.44704, nombre: "Millas por hora (mph)" },
-  "ft/s": { factor: 0.3048, nombre: "Pies por segundo (ft/s)" },
-  nudos: { factor: 0.514444, nombre: "Nudos (kt)" },
-  mach: { factor: 343, nombre: "Mach (velocidad del sonido)" },
+interface Props {
+  dictionary?: Record<string, any>
 }
 
-export function CalculadoraVelocidad() {
+// Conversiones a m/s (metros por segundo) como base
+const unidadesVelocidadBase: Record<string, { factor: number }> = {
+  "m/s": { factor: 1 },
+  "km/h": { factor: 0.277778 },
+  mph: { factor: 0.44704 },
+  "ft/s": { factor: 0.3048 },
+  nudos: { factor: 0.514444 },
+  mach: { factor: 343 },
+}
+
+export function CalculadoraVelocidad({ dictionary }: Props) {
   const [valor, setValor] = useState("")
   const [unidadOrigen, setUnidadOrigen] = useState("km/h")
   const [conversiones, setConversiones] = useState<Record<string, string>>({})
+
+  const t = dictionary?.speedConverter || {
+    title: "Conversor de Velocidad",
+    description: "Convierte entre diferentes unidades de velocidad",
+    inputs: {
+      speed: "Velocidad",
+      speedPlaceholder: "Ingresa la velocidad",
+      unit: "Unidad"
+    },
+    units: {
+      metersPerSecond: "Metros por segundo (m/s)",
+      kilometersPerHour: "Kilómetros por hora (km/h)",
+      milesPerHour: "Millas por hora (mph)",
+      feetPerSecond: "Pies por segundo (ft/s)",
+      knots: "Nudos (kt)",
+      mach: "Mach (velocidad del sonido)"
+    },
+    results: {
+      conversions: "Conversiones:",
+      context: "Contexto:",
+      soundVelocity: "Velocidad del sonido: ~343 m/s (1 Mach)",
+      highwayLimit: "Límite autopista: ~100-120 km/h",
+      walkingSpeed: "Velocidad típica caminando: ~5 km/h",
+      runningSpeed: "Velocidad típica corriendo: ~12-15 km/h"
+    }
+  }
+
+  const obtenerNombreUnidad = (unidad: string): string => {
+    const mapeo: Record<string, string> = {
+      "m/s": "metersPerSecond",
+      "km/h": "kilometersPerHour",
+      "mph": "milesPerHour",
+      "ft/s": "feetPerSecond",
+      "nudos": "knots",
+      "mach": "mach"
+    }
+    const key = mapeo[unidad] || unidad
+    return t.units[key] || unidad
+  }
 
   const convertir = () => {
     const valorNum = Number.parseFloat(valor)
@@ -34,11 +77,11 @@ export function CalculadoraVelocidad() {
     }
 
     // Convertir a m/s primero
-    const valorEnMS = valorNum * unidadesVelocidad[unidadOrigen].factor
+    const valorEnMS = valorNum * unidadesVelocidadBase[unidadOrigen].factor
 
     // Convertir a todas las unidades
     const resultados: Record<string, string> = {}
-    Object.entries(unidadesVelocidad).forEach(([unidad, info]) => {
+    Object.entries(unidadesVelocidadBase).forEach(([unidad, info]) => {
       if (unidad !== unidadOrigen) {
         const valorConvertido = valorEnMS / info.factor
         resultados[unidad] = valorConvertido.toFixed(2)
@@ -51,18 +94,18 @@ export function CalculadoraVelocidad() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Conversor de Velocidad</CardTitle>
-        <CardDescription>Convierte entre diferentes unidades de velocidad</CardDescription>
+        <CardTitle>{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
           {/* Valor */}
           <div className="space-y-2">
-            <Label htmlFor="valor">Velocidad</Label>
+            <Label htmlFor="valor">{t.inputs.speed}</Label>
             <Input
               id="valor"
               type="number"
-              placeholder="Ingresa la velocidad"
+              placeholder={t.inputs.speedPlaceholder}
               value={valor}
               onChange={(e) => setValor(e.target.value)}
               onBlur={convertir}
@@ -72,7 +115,7 @@ export function CalculadoraVelocidad() {
 
           {/* Unidad */}
           <div className="space-y-2">
-            <Label htmlFor="unidad">Unidad</Label>
+            <Label htmlFor="unidad">{t.inputs.unit}</Label>
             <Select
               value={unidadOrigen}
               onValueChange={(v) => {
@@ -84,9 +127,9 @@ export function CalculadoraVelocidad() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(unidadesVelocidad).map(([unidad, info]) => (
+                {Object.keys(unidadesVelocidadBase).map((unidad) => (
                   <SelectItem key={unidad} value={unidad}>
-                    {info.nombre}
+                    {obtenerNombreUnidad(unidad)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -97,11 +140,11 @@ export function CalculadoraVelocidad() {
         {/* Conversiones */}
         {Object.keys(conversiones).length > 0 && (
           <div className="space-y-3 animate-fade-in">
-            <p className="text-sm font-semibold">Conversiones:</p>
+            <p className="text-sm font-semibold">{t.results.conversions}</p>
             {Object.entries(conversiones).map(([unidad, valorConvertido]) => (
               <div key={unidad} className="rounded-lg bg-muted/50 p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">{unidadesVelocidad[unidad].nombre}</span>
+                  <span className="text-sm text-muted-foreground">{obtenerNombreUnidad(unidad)}</span>
                   <span className="text-2xl font-bold text-primary">{valorConvertido}</span>
                 </div>
               </div>
@@ -109,12 +152,12 @@ export function CalculadoraVelocidad() {
 
             {/* Contexto útil */}
             <div className="rounded-lg bg-blue-500/10 p-4 text-sm">
-              <p className="font-semibold text-blue-600 dark:text-blue-400 mb-2">Contexto:</p>
+              <p className="font-semibold text-blue-600 dark:text-blue-400 mb-2">{t.results.context}</p>
               <ul className="space-y-1 text-muted-foreground">
-                <li>• Velocidad del sonido: ~343 m/s (1 Mach)</li>
-                <li>• Límite autopista: ~100-120 km/h</li>
-                <li>• Velocidad típica caminando: ~5 km/h</li>
-                <li>• Velocidad típica corriendo: ~12-15 km/h</li>
+                <li>• {t.results.soundVelocity}</li>
+                <li>• {t.results.highwayLimit}</li>
+                <li>• {t.results.walkingSpeed}</li>
+                <li>• {t.results.runningSpeed}</li>
               </ul>
             </div>
           </div>

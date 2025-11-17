@@ -1,0 +1,25 @@
+<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo redondeado tema oscuro -->
+  <rect width="192" height="192" rx="40" fill="#f3f4f6"/>
+
+  <!-- Contenedor principal centrado -->
+  <g transform="translate(96, 96)">
+    <!-- Símbolo de calculadora: líneas horizontales con símbolo = -->
+
+    <!-- Línea superior -->
+    <rect x="-45" y="-55" width="90" height="8" rx="4" fill="#2563eb" opacity="0.8"/>
+
+    <!-- Línea central (dividida en dos para simular símbolo =) -->
+    <rect x="-45" y="-15" width="35" height="6" rx="3" fill="#2563eb"/>
+    <rect x="10" y="-15" width="35" height="6" rx="3" fill="#2563eb"/>
+
+    <!-- Línea inferior -->
+    <rect x="-45" y="25" width="90" height="8" rx="4" fill="#2563eb" opacity="0.8"/>
+
+    <!-- Símbolo + pequeño en esquina -->
+    <g transform="translate(55, -50)" opacity="0.6">
+      <rect x="-6" y="-12" width="12" height="4" rx="2" fill="#2563eb"/>
+      <rect x="-2" y="-16" width="4" height="12" rx="2" fill="#2563eb"/>
+    </g>
+  </g>
+</svg>
