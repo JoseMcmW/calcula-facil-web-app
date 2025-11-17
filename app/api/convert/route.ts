@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server"
+import type { NextRequest } from "next/server"
 import { z } from "zod"
+import { rateLimit } from "@/lib/rate-limit"
 
 const API_KEY = process.env.UNIRATE_API_KEY
 const BASE_URL = "https://api.unirateapi.com/api/convert"
+
+// Rate limit: 30 requests per hour per IP
+const RATE_LIMIT_CONFIG = {
+  limit: 30,
+  window: 3600000, // 1 hour in milliseconds
+}
 
 // Validación de parámetros con Zod
 const ConvertParamsSchema = z.object({
@@ -24,7 +32,27 @@ const ConvertParamsSchema = z.object({
     .regex(/^[A-Z]{3}$/, "Código de moneda debe contener solo letras"),
 })
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
+  // Check rate limit
+  const rateLimitResult = rateLimit(request, RATE_LIMIT_CONFIG)
+  if (!rateLimitResult.success) {
+    return NextResponse.json(
+      {
+        error: "Límite de solicitudes excedido",
+        remaining: 0,
+        retryAfter: Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000),
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": Math.ceil(
+            (rateLimitResult.resetTime - Date.now()) / 1000
+          ).toString(),
+        },
+      }
+    )
+  }
+
   const { searchParams } = new URL(request.url)
 
   if (!API_KEY) {

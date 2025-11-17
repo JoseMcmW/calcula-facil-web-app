@@ -1,10 +1,37 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { rateLimit } from "@/lib/rate-limit"
 
 const API_KEY = process.env.UNIRATE_API_KEY
 const BASE_URL = "https://api.unirateapi.com/api/currencies"
 
+// Rate limit: 60 requests per hour per IP (less strict since this is cached)
+const RATE_LIMIT_CONFIG = {
+  limit: 60,
+  window: 3600000, // 1 hour in milliseconds
+}
+
 export async function GET(request: NextRequest) {
+  // Check rate limit
+  const rateLimitResult = rateLimit(request, RATE_LIMIT_CONFIG)
+  if (!rateLimitResult.success) {
+    return NextResponse.json(
+      {
+        error: "Límite de solicitudes excedido",
+        remaining: 0,
+        retryAfter: Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000),
+      },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": Math.ceil(
+            (rateLimitResult.resetTime - Date.now()) / 1000
+          ).toString(),
+        },
+      }
+    )
+  }
+
   if (!API_KEY) {
     return NextResponse.json({ error: "API key no configurada" }, { status: 500 })
   }
