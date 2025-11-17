@@ -8,7 +8,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { i18n } from "./config/i18n.config"
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
 
   // Verifica si el pathname ya contiene un locale soportado
