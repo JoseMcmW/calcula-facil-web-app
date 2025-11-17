@@ -180,7 +180,7 @@ export default async function CalculadoraPage({ params }: Props) {
         {/* Calculadora Component */}
         <section className="container mx-auto px-4 py-8">
           <div className="mx-auto max-w-4xl">
-            <Component />
+            <Component dictionary={dictionary} />
           </div>
         </section>
 
@@ -192,7 +192,7 @@ export default async function CalculadoraPage({ params }: Props) {
         {/* Legal Disclaimer */}
         <section className="container mx-auto px-4 pb-8">
           <div className="mx-auto max-w-4xl">
-            <LegalDisclaimer />
+            <LegalDisclaimer dictionary={dictionary} />
           </div>
         </section>
       </main>

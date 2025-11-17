@@ -10,7 +10,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-export function CalculadoraCientifica() {
+interface Props {
+  dictionary?: Record<string, any>
+}
+
+export function CalculadoraCientifica({ dictionary }: Props) {
+  const t = dictionary?.scientific || {
+    title: "Calculadora Científica",
+    description: "Funciones trigonométricas, logarítmicas y más"
+  }
   const [display, setDisplay] = useState("0")
   const [memoria, setMemoria] = useState<number | null>(null)
   const [operacionAnterior, setOperacionAnterior] = useState<string | null>(null)
@@ -134,8 +142,8 @@ export function CalculadoraCientifica() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Calculadora Científica</CardTitle>
-        <CardDescription>Funciones trigonométricas, logarítmicas y más</CardDescription>
+        <CardTitle>{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Display */}

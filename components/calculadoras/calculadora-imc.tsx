@@ -18,7 +18,46 @@ type IMCCategoria = {
   descripcion: string
 }
 
-export function CalculadoraIMC() {
+interface Props {
+  dictionary?: Record<string, any>
+}
+
+export function CalculadoraIMC({ dictionary }: Props) {
+  const t = dictionary?.imc || {
+    title: "Calculadora de IMC",
+    description: "Calcula tu Índice de Masa Corporal y conoce tu estado de salud",
+    inputs: {
+      weight: "Peso (kg)",
+      weightPlaceholder: "Ej: 70",
+      height: "Altura (cm)",
+      heightPlaceholder: "Ej: 170"
+    },
+    buttons: {
+      calculate: "Calcular IMC",
+      clear: "Limpiar"
+    },
+    results: {
+      yourImc: "Tu IMC es:",
+      referenceTable: "Tabla de referencia:"
+    },
+    categories: {
+      underweight: "Bajo peso",
+      underweightDesc: "Tu IMC indica que tienes un peso inferior al normal",
+      normal: "Peso normal",
+      normalDesc: "Tu IMC indica que tienes un peso saludable",
+      overweight: "Sobrepeso",
+      overweightDesc: "Tu IMC indica que tienes sobrepeso",
+      obese: "Obesidad",
+      obeseDesc: "Tu IMC indica obesidad. Consulta con un profesional"
+    },
+    ranges: {
+      underweight: "< 18.5",
+      normal: "18.5 - 24.9",
+      overweight: "25 - 29.9",
+      obese: "≥ 30"
+    }
+  }
+
   const [peso, setPeso] = useState("")
   const [altura, setAltura] = useState("")
   const [imc, setImc] = useState<number | null>(null)
@@ -28,27 +67,27 @@ export function CalculadoraIMC() {
   const obtenerCategoria = (imcValor: number): IMCCategoria => {
     if (imcValor < 18.5) {
       return {
-        categoria: "Bajo peso",
+        categoria: t.categories.underweight,
         color: "text-blue-600 dark:text-blue-400",
-        descripcion: "Tu IMC indica que tienes un peso inferior al normal",
+        descripcion: t.categories.underweightDesc,
       }
     } else if (imcValor >= 18.5 && imcValor < 25) {
       return {
-        categoria: "Peso normal",
+        categoria: t.categories.normal,
         color: "text-green-600 dark:text-green-400",
-        descripcion: "Tu IMC indica que tienes un peso saludable",
+        descripcion: t.categories.normalDesc,
       }
     } else if (imcValor >= 25 && imcValor < 30) {
       return {
-        categoria: "Sobrepeso",
+        categoria: t.categories.overweight,
         color: "text-yellow-600 dark:text-yellow-400",
-        descripcion: "Tu IMC indica que tienes sobrepeso",
+        descripcion: t.categories.overweightDesc,
       }
     } else {
       return {
-        categoria: "Obesidad",
+        categoria: t.categories.obese,
         color: "text-red-600 dark:text-red-400",
-        descripcion: "Tu IMC indica obesidad. Consulta con un profesional",
+        descripcion: t.categories.obeseDesc,
       }
     }
   }
@@ -78,18 +117,18 @@ export function CalculadoraIMC() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Calculadora de IMC</CardTitle>
-        <CardDescription>Calcula tu Índice de Masa Corporal y conoce tu estado de salud</CardDescription>
+        <CardTitle>{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
           {/* Input de peso */}
           <div className="space-y-2">
-            <Label htmlFor="peso">Peso (kg)</Label>
+            <Label htmlFor="peso">{t.inputs.weight}</Label>
             <Input
               id="peso"
               type="number"
-              placeholder="Ej: 70"
+              placeholder={t.inputs.weightPlaceholder}
               value={peso}
               onChange={(e) => setPeso(e.target.value)}
               min="0"
@@ -99,11 +138,11 @@ export function CalculadoraIMC() {
 
           {/* Input de altura */}
           <div className="space-y-2">
-            <Label htmlFor="altura">Altura (cm)</Label>
+            <Label htmlFor="altura">{t.inputs.height}</Label>
             <Input
               id="altura"
               type="number"
-              placeholder="Ej: 170"
+              placeholder={t.inputs.heightPlaceholder}
               value={altura}
               onChange={(e) => setAltura(e.target.value)}
               min="0"
@@ -114,10 +153,10 @@ export function CalculadoraIMC() {
           {/* Botones */}
           <div className="flex gap-2">
             <Button onClick={calcularIMC} className="flex-1">
-              Calcular IMC
+              {t.buttons.calculate}
             </Button>
             <Button onClick={limpiar} variant="outline">
-              Limpiar
+              {t.buttons.clear}
             </Button>
           </div>
         </div>
@@ -126,7 +165,7 @@ export function CalculadoraIMC() {
         {imc !== null && categoria && (
           <div className="space-y-4 animate-fade-in">
             <div className="rounded-lg bg-primary/10 p-6 text-center">
-              <p className="text-sm text-muted-foreground">Tu IMC es:</p>
+              <p className="text-sm text-muted-foreground">{t.results.yourImc}</p>
               <p className="text-5xl font-bold text-primary">{imc.toFixed(1)}</p>
             </div>
 
@@ -137,23 +176,23 @@ export function CalculadoraIMC() {
 
             {/* Tabla de referencia */}
             <div className="rounded-lg bg-muted/50 p-4">
-              <p className="mb-3 text-sm font-semibold">Tabla de referencia:</p>
+              <p className="mb-3 text-sm font-semibold">{t.results.referenceTable}</p>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span>Bajo peso</span>
-                  <span className="font-mono">&lt; 18.5</span>
+                  <span>{t.categories.underweight}</span>
+                  <span className="font-mono">{t.ranges.underweight}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Peso normal</span>
-                  <span className="font-mono">18.5 - 24.9</span>
+                  <span>{t.categories.normal}</span>
+                  <span className="font-mono">{t.ranges.normal}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Sobrepeso</span>
-                  <span className="font-mono">25 - 29.9</span>
+                  <span>{t.categories.overweight}</span>
+                  <span className="font-mono">{t.ranges.overweight}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Obesidad</span>
-                  <span className="font-mono">≥ 30</span>
+                  <span>{t.categories.obese}</span>
+                  <span className="font-mono">{t.ranges.obese}</span>
                 </div>
               </div>
             </div>

@@ -11,6 +11,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 
+interface Props {
+  dictionary?: Record<string, any>
+}
+
 type ResultadoEdad = {
   años: number
   meses: number
@@ -21,9 +25,32 @@ type ResultadoEdad = {
   proximoCumpleaños: number
 }
 
-export function CalculadoraEdad() {
+export function CalculadoraEdad({ dictionary }: Props) {
   const [fechaNacimiento, setFechaNacimiento] = useState("")
   const [resultado, setResultado] = useState<ResultadoEdad | null>(null)
+
+  const t = dictionary?.ageCalculator || {
+    title: "Calculadora de Edad",
+    description: "Calcula tu edad exacta y obtén estadísticas interesantes",
+    inputs: {
+      dateOfBirth: "Fecha de nacimiento"
+    },
+    buttons: {
+      calculate: "Calcular Edad"
+    },
+    results: {
+      yourAgeIs: "Tu edad es:",
+      years: "años",
+      monthsAnd: "meses y",
+      days: "días",
+      youHaveLived: "Has vivido",
+      orAlso: "O también",
+      hours: "horas",
+      equivalentTo: "Equivale a",
+      minutes: "minutos",
+      nextBirthdayIn: "Próximo cumpleaños en"
+    }
+  }
 
   const calcularEdad = () => {
     if (!fechaNacimiento) return
@@ -76,14 +103,14 @@ export function CalculadoraEdad() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Calculadora de Edad</CardTitle>
-        <CardDescription>Calcula tu edad exacta y obtén estadísticas interesantes</CardDescription>
+        <CardTitle>{t.title}</CardTitle>
+        <CardDescription>{t.description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-4">
           {/* Input de fecha */}
           <div className="space-y-2">
-            <Label htmlFor="fecha">Fecha de nacimiento</Label>
+            <Label htmlFor="fecha">{t.inputs.dateOfBirth}</Label>
             <Input
               id="fecha"
               type="date"
@@ -95,7 +122,7 @@ export function CalculadoraEdad() {
 
           {/* Botón calcular */}
           <Button onClick={calcularEdad} className="w-full">
-            Calcular Edad
+            {t.buttons.calculate}
           </Button>
         </div>
 
@@ -104,39 +131,39 @@ export function CalculadoraEdad() {
           <div className="space-y-4 animate-fade-in">
             {/* Edad principal */}
             <div className="rounded-lg bg-primary/10 p-6 text-center">
-              <p className="text-sm text-muted-foreground">Tu edad es:</p>
+              <p className="text-sm text-muted-foreground">{t.results.yourAgeIs}</p>
               <p className="text-5xl font-bold text-primary">
-                {resultado.años} <span className="text-2xl">años</span>
+                {resultado.años} <span className="text-2xl">{t.results.years}</span>
               </p>
               <p className="mt-2 text-muted-foreground">
-                {resultado.meses} meses y {resultado.dias} días
+                {resultado.meses} {t.results.monthsAnd} {resultado.dias} {t.results.days}
               </p>
             </div>
 
             {/* Detalles adicionales */}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg bg-blue-500/10 p-4">
-                <p className="text-sm text-muted-foreground">Has vivido</p>
+                <p className="text-sm text-muted-foreground">{t.results.youHaveLived}</p>
                 <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                  {resultado.totalDias.toLocaleString()} días
+                  {resultado.totalDias.toLocaleString()} {t.results.days}
                 </p>
               </div>
               <div className="rounded-lg bg-green-500/10 p-4">
-                <p className="text-sm text-muted-foreground">O también</p>
+                <p className="text-sm text-muted-foreground">{t.results.orAlso}</p>
                 <p className="text-2xl font-bold text-green-600 dark:text-green-400">
-                  {resultado.totalHoras.toLocaleString()} horas
+                  {resultado.totalHoras.toLocaleString()} {t.results.hours}
                 </p>
               </div>
               <div className="rounded-lg bg-purple-500/10 p-4">
-                <p className="text-sm text-muted-foreground">Equivale a</p>
+                <p className="text-sm text-muted-foreground">{t.results.equivalentTo}</p>
                 <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                  {resultado.totalMinutos.toLocaleString()} minutos
+                  {resultado.totalMinutos.toLocaleString()} {t.results.minutes}
                 </p>
               </div>
               <div className="rounded-lg bg-orange-500/10 p-4">
-                <p className="text-sm text-muted-foreground">Próximo cumpleaños en</p>
+                <p className="text-sm text-muted-foreground">{t.results.nextBirthdayIn}</p>
                 <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">
-                  {resultado.proximoCumpleaños} días
+                  {resultado.proximoCumpleaños} {t.results.days}
                 </p>
               </div>
             </div>
