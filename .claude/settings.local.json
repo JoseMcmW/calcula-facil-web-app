@@ -3,7 +3,10 @@
     "allow": [
       "Bash(claude mcp list:*)",
       "Bash(claude mcp add:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "Bash(pnpm audit:*)",
+      "Bash(pnpm update:*)",
+      "Bash(pnpm install:*)"
     ],
     "deny": [],
     "ask": []

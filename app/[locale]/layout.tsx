@@ -79,9 +79,16 @@ export default async function LocaleLayout({
   params,
 }: Readonly<{
   children: React.ReactNode
-  params: Promise<{ locale: Locale }>
+  params: Promise<{ locale: string }>
 }>) {
-  const { locale } = await params
+  const { locale: localeParam } = await params
+
+  // Validar que locale es una locale válida
+  if (!i18n.locales.includes(localeParam as Locale)) {
+    throw new Error(`Invalid locale: ${localeParam}`)
+  }
+
+  const locale = localeParam as Locale
 
   return (
     <>
