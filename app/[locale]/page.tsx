@@ -6,6 +6,7 @@
 
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
+import type { Metadata } from "next"
 import { ArrowRight, Calculator, TrendingUp, Heart, DollarSign, Percent, Scale } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -13,6 +14,31 @@ import { AdSenseSpace } from "@/components/adsense-space"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { OrganizationSchema, WebSiteSchema } from "@/components/structured-data"
 import { getDictionary } from "@/lib/getDictionary"
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const dictionary = await getDictionary(locale)
+  const baseUrl = locale === "es" ? "" : `/${locale}`
+
+  return {
+    title: dictionary.hero.title,
+    description: dictionary.hero.description,
+    alternates: {
+      canonical: `https://calculadorafacilonline.com${baseUrl}`,
+      languages: {
+        es: `https://calculadorafacilonline.com`,
+        en: `https://calculadorafacilonline.com/en`,
+        pt: `https://calculadorafacilonline.com/pt`,
+        fr: `https://calculadorafacilonline.com/fr`,
+        it: `https://calculadorafacilonline.com/it`,
+      },
+    },
+  }
+}
 
 export default async function LocaleHomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
