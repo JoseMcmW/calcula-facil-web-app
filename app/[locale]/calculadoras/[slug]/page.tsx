@@ -103,7 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     calc.descriptionKey as keyof typeof dictionary.calculators
   ] as string
 
-  const baseUrl = locale === "es" ? "" : "/en"
+  const baseUrl = locale === "es" ? "" : `/${locale}`
   const canonicalUrl = `https://calculadorafacilonline.com${baseUrl}/calculadoras/${slug}`
 
   return {
@@ -114,6 +114,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         es: `https://calculadorafacilonline.com/calculadoras/${slug}`,
         en: `https://calculadorafacilonline.com/en/calculadoras/${slug}`,
+        pt: `https://calculadorafacilonline.com/pt/calculadoras/${slug}`,
+        fr: `https://calculadorafacilonline.com/fr/calculadoras/${slug}`,
+        it: `https://calculadorafacilonline.com/it/calculadoras/${slug}`,
       },
     },
     openGraph: {
@@ -127,7 +130,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export async function generateStaticParams() {
   const slugs = Object.keys(calculadoras)
-  const locales: Locale[] = ["es", "en"]
+  const locales: Locale[] = ["es", "en", "pt", "fr", "it"]
 
   return slugs.flatMap((slug) => locales.map((locale) => ({ slug, locale })))
 }

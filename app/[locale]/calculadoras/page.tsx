@@ -121,13 +121,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : "/en"
+  const baseUrl = locale === "es" ? "" : `/${locale}`
 
   return {
     title: dictionary.calculators.allCalculators,
     description: dictionary.calculators.allCalculatorsDescription,
     alternates: {
       canonical: `https://calculadorafacilonline.com${baseUrl}/calculadoras`,
+      languages: {
+        es: `https://calculadorafacilonline.com/calculadoras`,
+        en: `https://calculadorafacilonline.com/en/calculadoras`,
+        pt: `https://calculadorafacilonline.com/pt/calculadoras`,
+        fr: `https://calculadorafacilonline.com/fr/calculadoras`,
+        it: `https://calculadorafacilonline.com/it/calculadoras`,
+      },
     },
   }
 }
