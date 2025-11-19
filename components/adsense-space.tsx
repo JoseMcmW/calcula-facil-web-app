@@ -38,8 +38,8 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
     if (isProduction && publisherId && (window as any).adsbygoogle) {
       try {
         (window as any).adsbygoogle.push({})
-        // Marcar como cargado después de un pequeño delay
-        const timer = setTimeout(() => setAdLoaded(true), 500)
+        // Marcar como cargado después de un delay mayor para que el anuncio tenga tiempo de renderizar
+        const timer = setTimeout(() => setAdLoaded(true), 2000)
         return () => clearTimeout(timer)
       } catch (err) {
         console.error('AdSense error:', err)
@@ -76,25 +76,31 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
 
       {/* Contenedor del anuncio */}
       <div
-        className={`relative w-full rounded-lg overflow-hidden ${className}`}
+        className={`relative w-full rounded-lg overflow-hidden bg-muted/40 ${className}`}
         style={{ minHeight: `${height}px` }}
       >
         {/* Skeleton loading - visible mientras no carga el ad */}
         {!adLoaded && (
           <div
-            className="absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted animate-pulse rounded-lg"
+            className="absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted animate-pulse"
             aria-hidden="true"
           />
         )}
 
-        {/* Ad container */}
-        <div className="w-full h-full">
+        {/* Ad container - con background similar al skeleton para transición suave */}
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundColor: !adLoaded ? 'transparent' : undefined,
+          }}
+        >
           <ins
             className="adsbygoogle"
             style={{
               display: 'block',
               width: '100%',
               minHeight: `${height}px`,
+              backgroundColor: 'transparent',
             }}
             data-ad-client={publisherId}
             data-ad-slot={adSlot}
