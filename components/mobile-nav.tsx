@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, Calculator, Home, BookOpen } from "lucide-react"
+import { Menu, Calculator, Home } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -93,13 +93,13 @@ const calculadorasByLocale: Record<Locale, typeof calculadorasEs> = {
 
 const navLabelsByLocale: Record<
   Locale,
-  { menu: string; navigation: string; allCalculators: string; calculators: string; blog: string; home: string }
+  { menu: string; navigation: string; allCalculators: string; calculators: string; mercados: string; home: string }
 > = {
-  es: { menu: "Abrir menú", navigation: "Navegación", allCalculators: "Todas las Calculadoras", calculators: "Calculadoras", blog: "Blog", home: "Inicio" },
-  en: { menu: "Open menu", navigation: "Navigation", allCalculators: "All Calculators", calculators: "Calculators", blog: "Blog", home: "Home" },
-  pt: { menu: "Abrir menu", navigation: "Navegação", allCalculators: "Todas as Calculadoras", calculators: "Calculadoras", blog: "Blog", home: "Início" },
-  fr: { menu: "Ouvrir le menu", navigation: "Navigation", allCalculators: "Toutes les Calculatrices", calculators: "Calculatrices", blog: "Blog", home: "Accueil" },
-  it: { menu: "Apri menu", navigation: "Navigazione", allCalculators: "Tutte le Calcolatrici", calculators: "Calcolatrici", blog: "Blog", home: "Home" },
+  es: { menu: "Abrir menú", navigation: "Navegación", allCalculators: "Todas las Calculadoras", calculators: "Calculadoras", mercados: "Mercados", home: "Inicio" },
+  en: { menu: "Open menu", navigation: "Navigation", allCalculators: "All Calculators", calculators: "Calculators", mercados: "Markets", home: "Home" },
+  pt: { menu: "Abrir menu", navigation: "Navegação", allCalculators: "Todas as Calculadoras", calculators: "Calculadoras", mercados: "Mercados", home: "Início" },
+  fr: { menu: "Ouvrir le menu", navigation: "Navigation", allCalculators: "Toutes les Calculatrices", calculators: "Calculatrices", mercados: "Marchés", home: "Accueil" },
+  it: { menu: "Apri menu", navigation: "Navigazione", allCalculators: "Tutte le Calcolatrici", calculators: "Calcolatrici", mercados: "Mercati", home: "Home" },
 }
 
 export function MobileNav({ locale = "es" }: MobileNavProps) {
@@ -151,12 +151,12 @@ export function MobileNav({ locale = "es" }: MobileNavProps) {
                 {labels.allCalculators}
               </Link>
               <Link
-                href={`${baseUrl}/blog`}
+                href={`${baseUrl}/mercados`}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
               >
-                <BookOpen className="h-4 w-4" />
-                {labels.blog}
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                {labels.mercados}
               </Link>
             </nav>
 

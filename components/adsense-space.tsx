@@ -47,7 +47,7 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
   if (!isProduction || !publisherId) {
     return (
       <div
-        className={`flex items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 ${className}`}
+        className={`flex items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 w-full ${className}`}
         style={{ minHeight: `${height}px` }}
         role="complementary"
         aria-label="Espacio publicitario"

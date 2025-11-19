@@ -1,7 +1,7 @@
 {
   "nav": {
     "calculadoras": "Calculators",
-    "blog": "Blog",
+    "mercados": "Markets",
     "faq": "FAQ"
   },
   "hero": {
@@ -389,5 +389,27 @@
       "of": "of",
       "months": "months"
     }
+  },
+  "mercados": {
+    "title": "Real-Time Financial Markets",
+    "description": "Track currency rates, cryptocurrencies, stock indices, and more updated data",
+    "lastUpdate": "Last update",
+    "updatedMinutesAgo": "Updated {minutes} minutes ago",
+    "loading": "Loading data...",
+    "error": "Error loading data",
+    "retry": "Retry",
+    "divisas": "Exchange Rates",
+    "crypto": "Cryptocurrencies",
+    "indicadores": "Economic Indicators",
+    "indices": "Stock Indices",
+    "commodities": "Commodities",
+    "today": "Today",
+    "price": "Price",
+    "change24h": "24h Change",
+    "marketCap": "Market cap",
+    "volume": "Volume",
+    "value": "Value",
+    "comingSoon": "Coming soon",
+    "autoUpdate": "Data is automatically updated every 5 minutes. Currency and crypto data are active. Stock indices and commodities coming soon."
   }
 }
