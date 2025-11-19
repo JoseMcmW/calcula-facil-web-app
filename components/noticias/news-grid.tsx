@@ -4,14 +4,15 @@
  */
 
 import { NewsCard } from "./news-card"
-import type { NewsArticle } from "@/lib/noticias/types"
+import type { NewsDataArticle } from "@/lib/noticias/types"
 
 interface NewsGridProps {
-  articles: NewsArticle[]
-  showCategory?: boolean
+  articles: NewsDataArticle[]
+  locale: string
+  dict: any
 }
 
-export function NewsGrid({ articles, showCategory = false }: NewsGridProps) {
+export function NewsGrid({ articles, locale, dict }: NewsGridProps) {
   if (articles.length === 0) {
     return (
       <div className="text-center py-12">
@@ -23,10 +24,11 @@ export function NewsGrid({ articles, showCategory = false }: NewsGridProps) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {articles.map((article) => (
-        <NewsCard 
-          key={article.article_id} 
-          article={article} 
-          showCategory={showCategory}
+        <NewsCard
+          key={article.article_id}
+          article={article}
+          locale={locale}
+          dict={dict}
         />
       ))}
     </div>
