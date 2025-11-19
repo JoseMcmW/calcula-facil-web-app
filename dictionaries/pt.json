@@ -395,6 +395,12 @@
     "description": "Acompanhe taxas de câmbio, criptomoedas, índices de ações e mais dados atualizados",
     "lastUpdate": "Última atualização",
     "updatedMinutesAgo": "Atualizado há {minutes} minutos",
+    "updated": {
+      "now": "Atualizado agora",
+      "minutesAgo": "Atualizado há {minutes} minutos",
+      "hoursAgo": "Atualizado há {hours} horas",
+      "at": "Atualizado em"
+    },
     "loading": "Carregando dados...",
     "error": "Erro ao carregar dados",
     "retry": "Tentar novamente",
@@ -402,7 +408,7 @@
     "crypto": "Criptomoedas",
     "indicadores": "Indicadores Econômicos",
     "indices": "Índices de Ações",
-    "commodities": "Matérias-Primas",
+    "commoditiesLabel": "Matérias-Primas",
     "today": "Hoje",
     "price": "Preço",
     "change24h": "Mudança 24h",
@@ -410,6 +416,33 @@
     "volume": "Volume",
     "value": "Valor",
     "comingSoon": "Em breve",
-    "autoUpdate": "Os dados são atualizados automaticamente a cada 5 minutos. Dados de moedas e cripto estão ativos. Índices de ações e matérias-primas em breve."
+    "autoUpdate": "Os dados são atualizados automaticamente a cada 5 minutos. Dados de moedas e cripto estão ativos. Índices de ações e matérias-primas em breve.",
+    "commodityNames": {
+      "GOLD": "Ouro",
+      "SILVER": "Prata",
+      "PLATINUM": "Platina",
+      "COPPER": "Cobre",
+      "WTI": "Petróleo WTI",
+      "BRENT": "Petróleo Brent",
+      "NATGAS": "Gás Natural",
+      "WHEAT": "Trigo",
+      "CORN": "Milho",
+      "COFFEE": "Café",
+      "SUGAR": "Açúcar",
+      "SOYBEAN": "Soja",
+      "PALLADIUM": "Paládio",
+      "COTTON": "Algodão",
+      "COCOA": "Cacau"
+    },
+    "indicatorNames": {
+      "FPCPITOTLZGMEX": "Inflação México",
+      "FPCPITOTLZGARG": "Inflação Argentina",
+      "FPCPITOTLZGBRA": "Inflação Brasil",
+      "CPIAUCSL": "Inflação EUA",
+      "FEDFUNDS": "Taxa de Fundos Federais",
+      "FPCPITOTLZGESP": "Inflação Espanha",
+      "FPCPITOTLZGFRA": "Inflação França",
+      "FPCPITOTLZGITA": "Inflação Itália"
+    }
   }
 }

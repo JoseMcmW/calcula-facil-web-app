@@ -16,6 +16,7 @@ interface CommoditiesWidgetProps {
   loading?: boolean
   lastUpdate?: string
   isLoading?: boolean
+  locale?: string
   translations?: any
 }
 
@@ -37,7 +38,21 @@ const commodityColors: Record<string, string> = {
   "KC=F": "border-l-amber-700",
 }
 
-export function CommoditiesWidget({ commodities, title = "Materias Primas", loading = false, isLoading }: CommoditiesWidgetProps) {
+export function CommoditiesWidget({ commodities, title = "Materias Primas", loading = false, isLoading, locale = "es", translations }: CommoditiesWidgetProps) {
+  // Map locale to JavaScript locale string format
+  const localeMap: Record<string, string> = {
+    es: "es-ES",
+    en: "en-US",
+    pt: "pt-BR",
+    fr: "fr-FR",
+    it: "it-IT",
+  }
+  const jsLocale = localeMap[locale] || "es-ES"
+
+  // Helper function to get translated commodity name
+  const getCommodityName = (symbol: string): string => {
+    return translations?.commodityNames?.[symbol] || symbol
+  }
   const displayLoading = loading || isLoading
   if (displayLoading) {
     return (
@@ -109,7 +124,7 @@ export function CommoditiesWidget({ commodities, title = "Materias Primas", load
                   <span className="text-2xl">
                     {commodityEmojis[commodity.symbol] || "📦"}
                   </span>
-                  <div className="text-sm font-medium">{commodity.name}</div>
+                  <div className="text-sm font-medium">{getCommodityName(commodity.symbol)}</div>
                 </div>
 
                 {/* Price */}
@@ -146,12 +161,11 @@ export function CommoditiesWidget({ commodities, title = "Materias Primas", load
 
         {validCommodities.length > 0 && (
           <div className="mt-4 text-xs text-muted-foreground text-center">
-            Actualizado:{" "}
             {validCommodities[0]?.lastUpdate
-              ? new Date(validCommodities[0].lastUpdate).toLocaleTimeString("es-ES", {
+              ? `${translations?.updated?.at || "Actualizado a las"} ${new Date(validCommodities[0].lastUpdate).toLocaleTimeString(jsLocale, {
                   hour: "2-digit",
                   minute: "2-digit",
-                })
+                })}`
               : "N/A"}
           </div>
         )}

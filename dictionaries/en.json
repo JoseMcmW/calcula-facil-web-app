@@ -395,6 +395,12 @@
     "description": "Track currency rates, cryptocurrencies, stock indices, and more updated data",
     "lastUpdate": "Last update",
     "updatedMinutesAgo": "Updated {minutes} minutes ago",
+    "updated": {
+      "now": "Updated now",
+      "minutesAgo": "Updated {minutes} minutes ago",
+      "hoursAgo": "Updated {hours} hours ago",
+      "at": "Updated at"
+    },
     "loading": "Loading data...",
     "error": "Error loading data",
     "retry": "Retry",
@@ -402,7 +408,7 @@
     "crypto": "Cryptocurrencies",
     "indicadores": "Economic Indicators",
     "indices": "Stock Indices",
-    "commodities": "Commodities",
+    "commoditiesLabel": "Commodities",
     "today": "Today",
     "price": "Price",
     "change24h": "24h Change",
@@ -410,6 +416,33 @@
     "volume": "Volume",
     "value": "Value",
     "comingSoon": "Coming soon",
-    "autoUpdate": "Data is automatically updated every 5 minutes. Currency and crypto data are active. Stock indices and commodities coming soon."
+    "autoUpdate": "Data is automatically updated every 5 minutes. Currency and crypto data are active. Stock indices and commodities coming soon.",
+    "commodityNames": {
+      "GOLD": "Gold",
+      "SILVER": "Silver",
+      "PLATINUM": "Platinum",
+      "COPPER": "Copper",
+      "WTI": "WTI Oil",
+      "BRENT": "Brent Oil",
+      "NATGAS": "Natural Gas",
+      "WHEAT": "Wheat",
+      "CORN": "Corn",
+      "COFFEE": "Coffee",
+      "SUGAR": "Sugar",
+      "SOYBEAN": "Soybean",
+      "PALLADIUM": "Palladium",
+      "COTTON": "Cotton",
+      "COCOA": "Cocoa"
+    },
+    "indicatorNames": {
+      "FPCPITOTLZGMEX": "Mexico Inflation",
+      "FPCPITOTLZGARG": "Argentina Inflation",
+      "FPCPITOTLZGBRA": "Brazil Inflation",
+      "CPIAUCSL": "USA Inflation",
+      "FEDFUNDS": "Federal Funds Rate",
+      "FPCPITOTLZGESP": "Spain Inflation",
+      "FPCPITOTLZGFRA": "France Inflation",
+      "FPCPITOTLZGITA": "Italy Inflation"
+    }
   }
 }

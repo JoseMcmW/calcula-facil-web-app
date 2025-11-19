@@ -89,5 +89,5 @@ export default async function MercadosPage({
   const { locale } = await params
   const dictionary = await getDictionary(locale)
 
-  return <MercadosClient locale={locale} dictionary={dictionary} />
+  return <MercadosClient locale={locale} translations={dictionary} />
 }

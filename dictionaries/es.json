@@ -395,6 +395,12 @@
     "description": "Sigue las tasas de divisas, criptomonedas, índices bursátiles y más datos actualizados",
     "lastUpdate": "Última actualización",
     "updatedMinutesAgo": "Actualizado hace {minutes} minutos",
+    "updated": {
+      "now": "Actualizado ahora",
+      "minutesAgo": "Actualizado hace {minutes} minutos",
+      "hoursAgo": "Actualizado hace {hours} horas",
+      "at": "Actualizado a las"
+    },
     "loading": "Cargando datos...",
     "error": "Error al cargar los datos",
     "retry": "Reintentar",
@@ -402,7 +408,7 @@
     "crypto": "Criptomonedas",
     "indicadores": "Indicadores Económicos",
     "indices": "Índices Bursátiles",
-    "commodities": "Materias Primas",
+    "commoditiesLabel": "Materias Primas",
     "today": "Hoy",
     "price": "Precio",
     "change24h": "Cambio 24h",
@@ -410,6 +416,33 @@
     "volume": "Volumen",
     "value": "Valor",
     "comingSoon": "Próximamente",
-    "autoUpdate": "Los datos se actualizan automáticamente cada 5 minutos. Las divisas y criptomonedas están activas. Los índices bursátiles y commodities estarán disponibles próximamente."
+    "autoUpdate": "Los datos se actualizan automáticamente cada 5 minutos. Las divisas y criptomonedas están activas. Los índices bursátiles y commodities estarán disponibles próximamente.",
+    "commodityNames": {
+      "GOLD": "Oro",
+      "SILVER": "Plata",
+      "PLATINUM": "Platino",
+      "COPPER": "Cobre",
+      "WTI": "Petróleo WTI",
+      "BRENT": "Petróleo Brent",
+      "NATGAS": "Gas Natural",
+      "WHEAT": "Trigo",
+      "CORN": "Maíz",
+      "COFFEE": "Café",
+      "SUGAR": "Azúcar",
+      "SOYBEAN": "Soja",
+      "PALLADIUM": "Paladio",
+      "COTTON": "Algodón",
+      "COCOA": "Cacao"
+    },
+    "indicatorNames": {
+      "FPCPITOTLZGMEX": "Inflación México",
+      "FPCPITOTLZGARG": "Inflación Argentina",
+      "FPCPITOTLZGBRA": "Inflación Brasil",
+      "CPIAUCSL": "Inflación USA",
+      "FEDFUNDS": "Tasa de Fondos Federales",
+      "FPCPITOTLZGESP": "Inflación España",
+      "FPCPITOTLZGFRA": "Inflación Francia",
+      "FPCPITOTLZGITA": "Inflación Italia"
+    }
   }
 }

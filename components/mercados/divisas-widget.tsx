@@ -16,10 +16,20 @@ interface DivisasWidgetProps {
   loading?: boolean
   lastUpdate?: string
   isLoading?: boolean
+  locale?: string
   translations?: any
 }
 
-export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = false, isLoading }: DivisasWidgetProps) {
+export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = false, isLoading, locale = "es", translations }: DivisasWidgetProps) {
+  // Map locale to JavaScript locale string format
+  const localeMap: Record<string, string> = {
+    es: "es-ES",
+    en: "en-US",
+    pt: "pt-BR",
+    fr: "fr-FR",
+    it: "it-IT",
+  }
+  const jsLocale = localeMap[locale] || "es-ES"
   const displayLoading = loading || isLoading
   if (displayLoading) {
     return (
@@ -103,12 +113,11 @@ export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = fals
         </div>
 
         <div className="mt-4 text-xs text-muted-foreground text-center">
-          Actualizado:{" "}
           {rates[0]?.lastUpdate
-            ? new Date(rates[0].lastUpdate).toLocaleTimeString("es-ES", {
+            ? `${translations?.updated?.at || "Actualizado a las"} ${new Date(rates[0].lastUpdate).toLocaleTimeString(jsLocale, {
                 hour: "2-digit",
                 minute: "2-digit",
-              })
+              })}`
             : "N/A"}
         </div>
       </CardContent>

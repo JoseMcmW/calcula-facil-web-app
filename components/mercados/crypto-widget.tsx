@@ -17,10 +17,11 @@ interface CryptoWidgetProps {
   loading?: boolean
   lastUpdate?: string
   isLoading?: boolean
+  locale?: string
   translations?: any
 }
 
-export function CryptoWidget({ assets, title = "Criptomonedas", loading = false, isLoading }: CryptoWidgetProps) {
+export function CryptoWidget({ assets, title = "Criptomonedas", loading = false, isLoading, locale = "es", translations }: CryptoWidgetProps) {
   const displayLoading = loading || isLoading
   if (displayLoading) {
     return (
@@ -128,13 +129,18 @@ export function CryptoWidget({ assets, title = "Criptomonedas", loading = false,
         </div>
 
         <div className="mt-4 text-xs text-muted-foreground text-center">
-          Actualizado hace {" "}
           {assets[0]?.lastUpdate
-            ? Math.floor(
-                (Date.now() - new Date(assets[0].lastUpdate).getTime()) / 60000
-              )
-            : "N/A"}{" "}
-          min
+            ? (() => {
+                const minutes = Math.floor(
+                  (Date.now() - new Date(assets[0].lastUpdate).getTime()) / 60000
+                )
+                if (minutes === 0) {
+                  return translations?.updated?.now || "Actualizado ahora"
+                }
+                const template = translations?.updated?.minutesAgo || "Actualizado hace {minutes} minutos"
+                return template.replace("{minutes}", minutes.toString())
+              })()
+            : "N/A"}
         </div>
       </CardContent>
     </Card>

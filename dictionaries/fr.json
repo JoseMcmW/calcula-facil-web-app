@@ -395,6 +395,12 @@
     "description": "Suivez les taux de change, les cryptomonnaies, les indices boursiers et plus de données mises à jour",
     "lastUpdate": "Dernière mise à jour",
     "updatedMinutesAgo": "Mis à jour il y a {minutes} minutes",
+    "updated": {
+      "now": "Mis à jour maintenant",
+      "minutesAgo": "Mis à jour il y a {minutes} minutes",
+      "hoursAgo": "Mis à jour il y a {hours} heures",
+      "at": "Mis à jour à"
+    },
     "loading": "Chargement des données...",
     "error": "Erreur lors du chargement des données",
     "retry": "Réessayer",
@@ -402,7 +408,7 @@
     "crypto": "Cryptomonnaies",
     "indicadores": "Indicateurs Économiques",
     "indices": "Indices Boursiers",
-    "commodities": "Matières Premières",
+    "commoditiesLabel": "Matières Premières",
     "today": "Aujourd'hui",
     "price": "Prix",
     "change24h": "Changement 24h",
@@ -410,6 +416,33 @@
     "volume": "Volume",
     "value": "Valeur",
     "comingSoon": "Bientôt disponible",
-    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les devises et cryptos sont actives. Les indices boursiers et matières premières arrivent bientôt."
+    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les devises et cryptos sont actives. Les indices boursiers et matières premières arrivent bientôt.",
+    "commodityNames": {
+      "GOLD": "Or",
+      "SILVER": "Argent",
+      "PLATINUM": "Platine",
+      "COPPER": "Cuivre",
+      "WTI": "Pétrole WTI",
+      "BRENT": "Pétrole Brent",
+      "NATGAS": "Gaz Naturel",
+      "WHEAT": "Blé",
+      "CORN": "Maïs",
+      "COFFEE": "Café",
+      "SUGAR": "Sucre",
+      "SOYBEAN": "Soja",
+      "PALLADIUM": "Palladium",
+      "COTTON": "Coton",
+      "COCOA": "Cacao"
+    },
+    "indicatorNames": {
+      "FPCPITOTLZGMEX": "Inflation Mexique",
+      "FPCPITOTLZGARG": "Inflation Argentine",
+      "FPCPITOTLZGBRA": "Inflation Brésil",
+      "CPIAUCSL": "Inflation USA",
+      "FEDFUNDS": "Taux des Fonds Fédéraux",
+      "FPCPITOTLZGESP": "Inflation Espagne",
+      "FPCPITOTLZGFRA": "Inflation France",
+      "FPCPITOTLZGITA": "Inflation Italie"
+    }
   }
 }

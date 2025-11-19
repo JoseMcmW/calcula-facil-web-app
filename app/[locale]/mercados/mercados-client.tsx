@@ -25,7 +25,7 @@ import { AdSenseSpace } from "@/components/adsense-space"
 
 interface MercadosClientProps {
   locale: Locale
-  dictionary: any
+  translations: any
 }
 
 interface MarketData {
@@ -36,7 +36,7 @@ interface MarketData {
   commodities: CommoditiesResponse
 }
 
-export function MercadosClient({ locale, dictionary }: MercadosClientProps) {
+export function MercadosClient({ locale, translations }: MercadosClientProps) {
   const [data, setData] = useState<MarketData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -207,11 +207,15 @@ export function MercadosClient({ locale, dictionary }: MercadosClientProps) {
               rates={data?.divisas.rates || []}
               title={t.divisas}
               loading={loading}
+              locale={locale}
+              translations={translations.mercados}
             />
             <CryptoWidget
               assets={data?.crypto.assets || []}
               title={t.crypto}
               loading={loading}
+              locale={locale}
+              translations={translations.mercados}
             />
           </div>
 
@@ -225,6 +229,8 @@ export function MercadosClient({ locale, dictionary }: MercadosClientProps) {
             indicators={data?.indicadores.indicators || []}
             title={t.indicadores}
             loading={loading}
+            locale={locale}
+            translations={translations.mercados}
           />
 
           {/* Row 3: Índices + Commodities */}
@@ -233,11 +239,15 @@ export function MercadosClient({ locale, dictionary }: MercadosClientProps) {
               indices={data?.indices.indices || []}
               title={t.indices}
               loading={loading}
+              locale={locale}
+              translations={translations.mercados}
             />
             <CommoditiesWidget
               commodities={data?.commodities.commodities || []}
               title={t.commodities}
               loading={loading}
+              locale={locale}
+              translations={translations.mercados}
             />
           </div>
         </div>
