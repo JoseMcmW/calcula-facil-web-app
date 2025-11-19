@@ -278,7 +278,7 @@ export async function fetchStockIndices(): Promise<IndicesResponse> {
       })
 
       const batchResults = await Promise.all(batchPromises)
-      indices.push(...batchResults.filter((idx): idx is StockIndex => idx !== null))
+      indices.push(...(batchResults.filter((idx) => idx !== null) as StockIndex[]))
 
       // Pausa de 15 segundos entre lotes para respetar rate limit (5 por minuto)
       if (batches.indexOf(batch) < batches.length - 1) {
