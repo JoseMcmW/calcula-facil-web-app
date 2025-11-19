@@ -22,6 +22,7 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
   const publisherId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID
   const isProduction = process.env.NODE_ENV === 'production'
   const [adLoaded, setAdLoaded] = useState(false)
+  const [adDetected, setAdDetected] = useState(false)
 
   // Dimensiones según el tipo de anuncio
   const dimensions = {
@@ -52,9 +53,9 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
       }
 
       // Usar MutationObserver para detectar cuando el ad realmente se ha renderizado
-      let adDetected = false
+      let hasDetected = false
       const observer = new MutationObserver(() => {
-        if (!adDetected) {
+        if (!hasDetected) {
           // Verificar si el ad se ha renderizado (tiene atributos de data-ad-status o children)
           const hasAdContent =
             insElement.hasAttribute('data-ad-status') ||
@@ -62,7 +63,8 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
             insElement.style.display !== 'none'
 
           if (hasAdContent) {
-            adDetected = true
+            hasDetected = true
+            setAdDetected(true)
             setAdLoaded(true)
             observer.disconnect()
           }
@@ -77,10 +79,10 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
         subtree: true,
       })
 
-      // Timeout de seguridad: si después de 5000ms no se detecta el ad, ocultamos el skeleton igual
+      // Timeout de seguridad: si después de 5000ms no se detecta el ad, ocultamos todo
       const timeoutId = setTimeout(() => {
-        if (!adDetected) {
-          adDetected = true
+        if (!hasDetected) {
+          // No se detectó ad real - no renderizar nada en producción
           setAdLoaded(true)
           observer.disconnect()
         }
@@ -111,7 +113,13 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
     )
   }
 
-  // En producción, mostrar anuncio real con skeleton loading y fallback a placeholder
+  // En producción, si el ad está cargado pero no se detectó ad real, no renderizar nada
+  if (isProduction && adLoaded && !adDetected) {
+    return null
+  }
+
+  // En producción, mostrar anuncio real con skeleton loading
+  // Nota: Solo renderiza si está en desarrollo O si se detectó un ad real
   return (
     <>
       {/* Script de AdSense - se carga solo una vez */}
@@ -135,13 +143,8 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
           />
         )}
 
-        {/* Ad container - con background similar al skeleton para transición suave */}
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundColor: !adLoaded ? 'transparent' : undefined,
-          }}
-        >
+        {/* Ad container */}
+        <div className="w-full h-full">
           <ins
             className="adsbygoogle"
             style={{
@@ -155,16 +158,6 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
             data-ad-format="auto"
             data-full-width-responsive="true"
           />
-
-          {/* Fallback placeholder si el ad no carga */}
-          {adLoaded && (
-            <div
-              className="flex items-center justify-center w-full h-full bg-muted/30"
-              style={{ minHeight: `${height}px` }}
-            >
-              <p className="text-xs text-muted-foreground">Google AdSense ({label})</p>
-            </div>
-          )}
         </div>
       </div>
     </>
