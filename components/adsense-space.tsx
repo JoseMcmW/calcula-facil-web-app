@@ -111,7 +111,7 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
     )
   }
 
-  // En producción, mostrar anuncio real con skeleton loading
+  // En producción, mostrar anuncio real con skeleton loading y fallback a placeholder
   return (
     <>
       {/* Script de AdSense - se carga solo una vez */}
@@ -155,6 +155,16 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
             data-ad-format="auto"
             data-full-width-responsive="true"
           />
+
+          {/* Fallback placeholder si el ad no carga */}
+          {adLoaded && (
+            <div
+              className="flex items-center justify-center w-full h-full bg-muted/30"
+              style={{ minHeight: `${height}px` }}
+            >
+              <p className="text-xs text-muted-foreground">Google AdSense ({label})</p>
+            </div>
+          )}
         </div>
       </div>
     </>
