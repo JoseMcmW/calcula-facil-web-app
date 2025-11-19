@@ -6,7 +6,9 @@
       "Bash(npm run build:*)",
       "Bash(pnpm audit:*)",
       "Bash(pnpm update:*)",
-      "Bash(pnpm install:*)"
+      "Bash(pnpm install:*)",
+      "Bash(rm:*)",
+      "Bash(PORT=3000 npm run dev:*)"
     ],
     "deny": [],
     "ask": []
