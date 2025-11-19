@@ -1,7 +1,7 @@
 {
   "nav": {
     "calculadoras": "Calculadoras",
-    "blog": "Blog",
+    "mercados": "Mercados",
     "faq": "Preguntas Frecuentes"
   },
   "hero": {
@@ -389,5 +389,27 @@
       "of": "de",
       "months": "meses"
     }
+  },
+  "mercados": {
+    "title": "Mercados Financieros en Tiempo Real",
+    "description": "Sigue las tasas de divisas, criptomonedas, índices bursátiles y más datos actualizados",
+    "lastUpdate": "Última actualización",
+    "updatedMinutesAgo": "Actualizado hace {minutes} minutos",
+    "loading": "Cargando datos...",
+    "error": "Error al cargar los datos",
+    "retry": "Reintentar",
+    "divisas": "Tasas de Cambio",
+    "crypto": "Criptomonedas",
+    "indicadores": "Indicadores Económicos",
+    "indices": "Índices Bursátiles",
+    "commodities": "Materias Primas",
+    "today": "Hoy",
+    "price": "Precio",
+    "change24h": "Cambio 24h",
+    "marketCap": "Cap. de mercado",
+    "volume": "Volumen",
+    "value": "Valor",
+    "comingSoon": "Próximamente",
+    "autoUpdate": "Los datos se actualizan automáticamente cada 5 minutos. Las divisas y criptomonedas están activas. Los índices bursátiles y commodities estarán disponibles próximamente."
   }
 }

@@ -6,6 +6,7 @@
 
 import type { Locale } from "@/config/i18n.config"
 import { FAQSchema } from "@/components/structured-data"
+import { AdSenseSpace } from "@/components/adsense-space"
 import {
   Accordion,
   AccordionContent,
@@ -84,11 +85,11 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: Lo
   }
 
   const noAnswerDescriptions: Record<Locale, string> = {
-    es: "Explora todas nuestras calculadoras o visita nuestro blog para más información y guías detalladas.",
-    en: "Explore all our calculators or visit our blog for more information and detailed guides.",
-    pt: "Explore todas as nossas calculadoras ou visite nosso blog para obter mais informações e guias detalhados.",
-    fr: "Explorez toutes nos calculatrices ou visitez notre blog pour plus d'informations et de guides détaillés.",
-    it: "Esplora tutte le nostre calcolatrici o visita il nostro blog per ulteriori informazioni e guide dettagliate.",
+    es: "Explora todas nuestras calculadoras disponibles para encontrar la herramienta que necesitas.",
+    en: "Explore all our available calculators to find the tool you need.",
+    pt: "Explore todas as nossas calculadoras disponíveis para encontrar a ferramenta que você precisa.",
+    fr: "Explorez toutes nos calculatrices disponibles pour trouver l'outil dont vous avez besoin.",
+    it: "Esplora tutte le nostre calcolatrici disponibili per trovare lo strumento di cui hai bisogno.",
   }
 
   return (
@@ -105,28 +106,50 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: Lo
           </div>
         </section>
 
+        {/* Ads - Leaderboard */}
+        <section className="border-b border-border py-6">
+          <div className="container mx-auto px-4">
+            <div className="flex justify-center">
+              <AdSenseSpace size="leaderboard" />
+            </div>
+          </div>
+        </section>
+
         {/* FAQ Content */}
         <section className="container mx-auto px-4 py-12">
           <div className="mx-auto max-w-3xl">
             <Accordion type="single" collapsible className="space-y-4">
               {faqs.map((faq, index) => (
-                <AccordionItem
-                  key={index}
-                  value={`item-${index}`}
-                  className="rounded-lg border border-border bg-card px-6"
-                >
-                  <AccordionTrigger className="text-left hover:no-underline">
-                    <h2 className="text-lg font-semibold">{faq.question}</h2>
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pt-2 pb-4">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+                <>
+                  <AccordionItem
+                    key={index}
+                    value={`item-${index}`}
+                    className="rounded-lg border border-border bg-card px-6"
+                  >
+                    <AccordionTrigger className="text-left hover:no-underline">
+                      <h2 className="text-lg font-semibold">{faq.question}</h2>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pt-2 pb-4">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                  {/* Ads - Rectangle after every 3 FAQs */}
+                  {(index + 1) % 3 === 0 && index < faqs.length - 1 && (
+                    <div key={`ad-${index}`} className="my-8 flex justify-center">
+                      <AdSenseSpace size="rectangle" />
+                    </div>
+                  )}
+                </>
               ))}
             </Accordion>
 
+            {/* Ads - Rectangle before Additional Help */}
+            <div className="my-8 flex justify-center">
+              <AdSenseSpace size="rectangle" />
+            </div>
+
             {/* Additional Help */}
-            <div className="mt-12 rounded-lg border border-border bg-muted/50 p-8 text-center">
+            <div className="mt-8 rounded-lg border border-border bg-muted/50 p-8 text-center">
               <h3 className="mb-2 text-xl font-semibold">{noAnswerTitles[locale]}</h3>
               <p className="text-muted-foreground">{noAnswerDescriptions[locale]}</p>
             </div>

@@ -8,6 +8,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Calculator } from "lucide-react"
+import { AdSenseSpace } from "@/components/adsense-space"
 import type { Locale } from "@/config/i18n.config"
 
 interface FooterProps {
@@ -31,7 +32,6 @@ export function Footer({ locale = "es" }: FooterProps) {
       resources: string
       legal: string
       seeAll: string
-      blog: string
       guides: string
       faq: string
       terms: string
@@ -48,7 +48,6 @@ export function Footer({ locale = "es" }: FooterProps) {
       resources: "Recursos",
       legal: "Legal",
       seeAll: "Ver todas →",
-      blog: "Blog",
       guides: "Guías",
       faq: "Preguntas Frecuentes",
       terms: "Términos de Uso",
@@ -64,7 +63,6 @@ export function Footer({ locale = "es" }: FooterProps) {
       resources: "Resources",
       legal: "Legal",
       seeAll: "View all →",
-      blog: "Blog",
       guides: "Guides",
       faq: "Frequently Asked Questions",
       terms: "Terms of Use",
@@ -80,7 +78,6 @@ export function Footer({ locale = "es" }: FooterProps) {
       resources: "Recursos",
       legal: "Legal",
       seeAll: "Ver todas →",
-      blog: "Blog",
       guides: "Guias",
       faq: "Perguntas Frequentes",
       terms: "Termos de Uso",
@@ -96,7 +93,6 @@ export function Footer({ locale = "es" }: FooterProps) {
       resources: "Ressources",
       legal: "Légal",
       seeAll: "Voir tout →",
-      blog: "Blog",
       guides: "Guides",
       faq: "Questions Fréquemment Posées",
       terms: "Conditions d'Utilisation",
@@ -112,7 +108,6 @@ export function Footer({ locale = "es" }: FooterProps) {
       resources: "Risorse",
       legal: "Legale",
       seeAll: "Visualizza tutto →",
-      blog: "Blog",
       guides: "Guide",
       faq: "Domande Frequenti",
       terms: "Termini di Utilizzo",
@@ -188,14 +183,6 @@ export function Footer({ locale = "es" }: FooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href={`${baseUrl}/blog`}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {texts.blog}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href={`${baseUrl}/faq`}
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
@@ -223,8 +210,8 @@ export function Footer({ locale = "es" }: FooterProps) {
 
         {/* Espacio para Google AdSense */}
         <div className="mt-8 border-t border-border pt-8">
-          <div className="flex min-h-[90px] items-center justify-center rounded-lg border border-dashed border-border bg-muted/50">
-            <p className="text-xs text-muted-foreground">{texts.adsSpace}</p>
+          <div className="flex justify-center">
+            <AdSenseSpace size="leaderboard" />
           </div>
         </div>
 
