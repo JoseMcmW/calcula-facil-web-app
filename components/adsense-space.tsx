@@ -113,53 +113,63 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
     )
   }
 
-  // En producción, si el ad está cargado pero no se detectó ad real, no renderizar nada
+  // En producción: si se cargó el timeout sin detectar ads reales, no renderizar NADA
+  // Esto evita que aparezcan iframes/cuadros blancos vacíos mientras esperas aprobación
   if (isProduction && adLoaded && !adDetected) {
     return null
   }
 
   // En producción, mostrar anuncio real con skeleton loading
-  // Nota: Solo renderiza si está en desarrollo O si se detectó un ad real
+  // SOLO renderiza el script e ins element si se detectó ad real O si aún estamos esperando
   return (
     <>
-      {/* Script de AdSense - se carga solo una vez */}
-      <Script
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`}
-        strategy="afterInteractive"
-        crossOrigin="anonymous"
-      />
+      {/* Script de AdSense - se carga solo una vez (solo en producción con ads detectados) */}
+      {adDetected && (
+        <Script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`}
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
+      )}
 
-      {/* Contenedor del anuncio */}
-      <div
-        className={`relative w-full rounded-lg overflow-hidden bg-muted/40 ${className}`}
-        style={{ minHeight: `${height}px` }}
-      >
-        {/* Skeleton loading - visible mientras no carga el ad */}
-        {!adLoaded && (
+      {/* Contenedor del anuncio - solo renderizar mientras estamos detectando o si ya hay ads */}
+      {!adLoaded && (
+        <div
+          className={`relative w-full rounded-lg overflow-hidden bg-muted/40 ${className}`}
+          style={{ minHeight: `${height}px` }}
+        >
+          {/* Skeleton loading - visible mientras detectamos el ad */}
           <div
             className="absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted animate-pulse"
             aria-hidden="true"
           />
-        )}
-
-        {/* Ad container */}
-        <div className="w-full h-full">
-          <ins
-            className="adsbygoogle"
-            style={{
-              display: 'block',
-              width: '100%',
-              minHeight: `${height}px`,
-              backgroundColor: 'transparent',
-            }}
-            data-ad-client={publisherId}
-            data-ad-slot={adSlot}
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
         </div>
-      </div>
+      )}
+
+      {/* Ad container - solo si se detectó ad real */}
+      {adDetected && (
+        <div
+          className={`relative w-full rounded-lg overflow-hidden bg-muted/40 ${className}`}
+          style={{ minHeight: `${height}px` }}
+        >
+          <div className="w-full h-full">
+            <ins
+              className="adsbygoogle"
+              style={{
+                display: 'block',
+                width: '100%',
+                minHeight: `${height}px`,
+                backgroundColor: 'transparent',
+              }}
+              data-ad-client={publisherId}
+              data-ad-slot={adSlot}
+              data-ad-format="auto"
+              data-full-width-responsive="true"
+            />
+          </div>
+        </div>
+      )}
     </>
   )
 }
