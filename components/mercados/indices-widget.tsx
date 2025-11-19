@@ -14,6 +14,8 @@ interface IndicesWidgetProps {
   indices: StockIndex[]
   title: string
   loading?: boolean
+  locale?: string
+  translations?: any
 }
 
 // Mapeo de países a banderas emoji
@@ -29,7 +31,16 @@ const countryFlags: Record<string, string> = {
   GB: "🇬🇧",
 }
 
-export function IndicesWidget({ indices, title, loading }: IndicesWidgetProps) {
+export function IndicesWidget({ indices, title, loading, locale = "es", translations }: IndicesWidgetProps) {
+  // Map locale to JavaScript locale string format
+  const localeMap: Record<string, string> = {
+    es: "es-ES",
+    en: "en-US",
+    pt: "pt-BR",
+    fr: "fr-FR",
+    it: "it-IT",
+  }
+  const jsLocale = localeMap[locale] || "es-ES"
   if (loading) {
     return (
       <Card>
@@ -129,12 +140,11 @@ export function IndicesWidget({ indices, title, loading }: IndicesWidgetProps) {
 
         {validIndices.length > 0 && (
           <div className="mt-4 text-xs text-muted-foreground text-center">
-            Actualizado:{" "}
             {validIndices[0]?.lastUpdate
-              ? new Date(validIndices[0].lastUpdate).toLocaleTimeString("es-ES", {
+              ? `${translations?.updated?.at || "Actualizado a las"} ${new Date(validIndices[0].lastUpdate).toLocaleTimeString(jsLocale, {
                   hour: "2-digit",
                   minute: "2-digit",
-                })
+                })}`
               : "N/A"}
           </div>
         )}

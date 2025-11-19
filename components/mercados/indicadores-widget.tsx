@@ -16,6 +16,7 @@ interface IndicadoresWidgetProps {
   loading?: boolean
   lastUpdate?: string
   isLoading?: boolean
+  locale?: string
   translations?: any
 }
 
@@ -46,7 +47,21 @@ const getIndicatorColor = (name: string): string => {
   return "border-l-purple-500"
 }
 
-export function IndicadoresWidget({ indicators, title = "Indicadores Económicos", loading = false, isLoading }: IndicadoresWidgetProps) {
+export function IndicadoresWidget({ indicators, title = "Indicadores Económicos", loading = false, isLoading, locale = "es", translations }: IndicadoresWidgetProps) {
+  // Map locale to JavaScript locale string format
+  const localeMap: Record<string, string> = {
+    es: "es-ES",
+    en: "en-US",
+    pt: "pt-BR",
+    fr: "fr-FR",
+    it: "it-IT",
+  }
+  const jsLocale = localeMap[locale] || "es-ES"
+
+  // Helper function to get translated indicator name
+  const getIndicatorName = (indicatorId: string): string => {
+    return translations?.indicatorNames?.[indicatorId] || indicatorId
+  }
   const displayLoading = loading || isLoading
   if (displayLoading) {
     return (
@@ -116,7 +131,7 @@ export function IndicadoresWidget({ indicators, title = "Indicadores Económicos
                   <div className="flex items-center gap-2">
                     <span className="text-xl">{countryFlags[indicator.country] || "🌍"}</span>
                     <div className="text-xs font-medium text-muted-foreground line-clamp-2">
-                      {indicator.name}
+                      {getIndicatorName(indicator.id)}
                     </div>
                   </div>
                 </div>
@@ -153,7 +168,7 @@ export function IndicadoresWidget({ indicators, title = "Indicadores Económicos
 
                   {/* Fecha */}
                   <div className="text-xs text-muted-foreground text-right">
-                    {new Date(indicator.date).toLocaleDateString("es-ES", {
+                    {new Date(indicator.date).toLocaleDateString(jsLocale, {
                       month: "short",
                       year: "numeric",
                     })}

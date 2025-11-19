@@ -395,6 +395,12 @@
     "description": "Segui i tassi di cambio, criptovalute, indici azionari e altri dati aggiornati",
     "lastUpdate": "Ultimo aggiornamento",
     "updatedMinutesAgo": "Aggiornato {minutes} minuti fa",
+    "updated": {
+      "now": "Aggiornato adesso",
+      "minutesAgo": "Aggiornato {minutes} minuti fa",
+      "hoursAgo": "Aggiornato {hours} ore fa",
+      "at": "Aggiornato alle"
+    },
     "loading": "Caricamento dati...",
     "error": "Errore nel caricamento dei dati",
     "retry": "Riprova",
@@ -402,7 +408,7 @@
     "crypto": "Criptovalute",
     "indicadores": "Indicatori Economici",
     "indices": "Indici Azionari",
-    "commodities": "Materie Prime",
+    "commoditiesLabel": "Materie Prime",
     "today": "Oggi",
     "price": "Prezzo",
     "change24h": "Cambio 24h",
@@ -410,6 +416,33 @@
     "volume": "Volume",
     "value": "Valore",
     "comingSoon": "Disponibile presto",
-    "autoUpdate": "I dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute e cripto sono attivi. Indici azionari e materie prime disponibili presto."
+    "autoUpdate": "I dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute e cripto sono attivi. Indici azionari e materie prime disponibili presto.",
+    "commodityNames": {
+      "GOLD": "Oro",
+      "SILVER": "Argento",
+      "PLATINUM": "Platino",
+      "COPPER": "Rame",
+      "WTI": "Petrolio WTI",
+      "BRENT": "Petrolio Brent",
+      "NATGAS": "Gas Naturale",
+      "WHEAT": "Grano",
+      "CORN": "Mais",
+      "COFFEE": "Caffè",
+      "SUGAR": "Zucchero",
+      "SOYBEAN": "Soia",
+      "PALLADIUM": "Palladio",
+      "COTTON": "Cotone",
+      "COCOA": "Cacao"
+    },
+    "indicatorNames": {
+      "FPCPITOTLZGMEX": "Inflazione Messico",
+      "FPCPITOTLZGARG": "Inflazione Argentina",
+      "FPCPITOTLZGBRA": "Inflazione Brasile",
+      "CPIAUCSL": "Inflazione USA",
+      "FEDFUNDS": "Tasso dei Fondi Federali",
+      "FPCPITOTLZGESP": "Inflazione Spagna",
+      "FPCPITOTLZGFRA": "Inflazione Francia",
+      "FPCPITOTLZGITA": "Inflazione Italia"
+    }
   }
 }

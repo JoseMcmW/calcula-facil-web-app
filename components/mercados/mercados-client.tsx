@@ -108,7 +108,8 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         rates={data?.divisas?.rates || []}
         lastUpdate={data?.divisas?.timestamp ? new Date(data.divisas.timestamp).toISOString() : undefined}
         isLoading={isLoading}
-        translations={translations.divisas}
+        locale={locale}
+        translations={translations.mercados}
       />
 
       {/* Widget de Criptomonedas */}
@@ -116,7 +117,8 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         assets={data?.crypto?.assets || []}
         lastUpdate={data?.crypto?.timestamp ? new Date(data.crypto.timestamp).toISOString() : undefined}
         isLoading={isLoading}
-        translations={translations.crypto}
+        locale={locale}
+        translations={translations.mercados}
       />
 
       {/* Widget de Indicadores Económicos */}
@@ -124,7 +126,8 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         indicators={data?.indicadores?.indicators || []}
         lastUpdate={data?.indicadores?.timestamp ? new Date(data.indicadores.timestamp).toISOString() : undefined}
         isLoading={isLoading}
-        translations={translations.indicadores}
+        locale={locale}
+        translations={translations.mercados}
       />
 
       {/* Widget de Commodities */}
@@ -132,7 +135,8 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         commodities={data?.commodities?.commodities || []}
         lastUpdate={data?.commodities?.timestamp ? new Date(data.commodities.timestamp).toISOString() : undefined}
         isLoading={isLoading}
-        translations={translations.commodities}
+        locale={locale}
+        translations={translations.mercados}
       />
 
       {/* Footer info */}
