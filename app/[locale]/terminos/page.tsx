@@ -5,6 +5,7 @@
 
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { AdSenseSpace } from "@/components/adsense-space"
 import { AlertCircle, Scale } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -257,6 +258,11 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
               </p>
             </div>
 
+            {/* Ads - Leaderboard */}
+            <div className="mb-8 flex justify-center">
+              <AdSenseSpace size="leaderboard" />
+            </div>
+
             {/* Introduction */}
             <Card className="mb-6">
               <CardContent className="pt-6">
@@ -268,26 +274,39 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
             {/* Sections */}
             {sections.map((section, index) => (
-              <Card key={index} className="mb-6">
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    {index === 2 ? (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400">
-                        <AlertCircle className="h-5 w-5" />
-                      </div>
-                    ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                        <Scale className="h-5 w-5" />
-                      </div>
-                    )}
-                    <CardTitle>{section.title}</CardTitle>
+              <>
+                <Card key={index} className="mb-6">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      {index === 2 ? (
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400">
+                          <AlertCircle className="h-5 w-5" />
+                        </div>
+                      ) : (
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                          <Scale className="h-5 w-5" />
+                        </div>
+                      )}
+                      <CardTitle>{section.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground leading-relaxed">{section.content}</p>
+                  </CardContent>
+                </Card>
+                {/* Ads - Rectangle after every 2 sections */}
+                {(index + 1) % 2 === 0 && index < sections.length - 1 && (
+                  <div key={`ad-${index}`} className="mb-8 flex justify-center">
+                    <AdSenseSpace size="rectangle" />
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground leading-relaxed">{section.content}</p>
-                </CardContent>
-              </Card>
+                )}
+              </>
             ))}
+
+            {/* Ads - Rectangle before Contact */}
+            <div className="mb-8 flex justify-center">
+              <AdSenseSpace size="rectangle" />
+            </div>
 
             {/* Contact */}
             <Card className="mb-6 bg-muted/50">

@@ -1,7 +1,7 @@
 {
   "nav": {
     "calculadoras": "Calcolatrici",
-    "blog": "Blog",
+    "mercados": "Mercati",
     "faq": "Domande Frequenti"
   },
   "hero": {
@@ -389,5 +389,27 @@
       "of": "su",
       "months": "mesi"
     }
+  },
+  "mercados": {
+    "title": "Mercati Finanziari in Tempo Reale",
+    "description": "Segui i tassi di cambio, criptovalute, indici azionari e altri dati aggiornati",
+    "lastUpdate": "Ultimo aggiornamento",
+    "updatedMinutesAgo": "Aggiornato {minutes} minuti fa",
+    "loading": "Caricamento dati...",
+    "error": "Errore nel caricamento dei dati",
+    "retry": "Riprova",
+    "divisas": "Tassi di Cambio",
+    "crypto": "Criptovalute",
+    "indicadores": "Indicatori Economici",
+    "indices": "Indici Azionari",
+    "commodities": "Materie Prime",
+    "today": "Oggi",
+    "price": "Prezzo",
+    "change24h": "Cambio 24h",
+    "marketCap": "Cap. di mercato",
+    "volume": "Volume",
+    "value": "Valore",
+    "comingSoon": "Disponibile presto",
+    "autoUpdate": "I dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute e cripto sono attivi. Indici azionari e materie prime disponibili presto."
   }
 }

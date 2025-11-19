@@ -30,35 +30,35 @@ export function Header({ locale = "es" }: HeaderProps) {
   const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
 
   // Textos por idioma
-  const navLabels: Record<Locale, { home: string; calculators: string; blog: string; seeCalculators: string }> = {
+  const navLabels: Record<Locale, { home: string; calculators: string; mercados: string; seeCalculators: string }> = {
     es: {
       home: "Inicio",
       calculators: "Calculadoras",
-      blog: "Blog",
+      mercados: "Mercados",
       seeCalculators: "Ver Calculadoras",
     },
     en: {
       home: "Home",
       calculators: "Calculators",
-      blog: "Blog",
+      mercados: "Markets",
       seeCalculators: "View Calculators",
     },
     pt: {
       home: "Início",
       calculators: "Calculadoras",
-      blog: "Blog",
+      mercados: "Mercados",
       seeCalculators: "Ver Calculadoras",
     },
     fr: {
       home: "Accueil",
       calculators: "Calculatrices",
-      blog: "Blog",
+      mercados: "Marchés",
       seeCalculators: "Voir les Calculatrices",
     },
     it: {
       home: "Home",
       calculators: "Calcolatrici",
-      blog: "Blog",
+      mercados: "Mercati",
       seeCalculators: "Visualizza Calcolatrici",
     },
   }
@@ -93,10 +93,10 @@ export function Header({ locale = "es" }: HeaderProps) {
             {labels.calculators}
           </Link>
           <Link
-            href={`${baseUrl}/blog`}
+            href={`${baseUrl}/mercados`}
             className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
           >
-            {labels.blog}
+            {labels.mercados}
           </Link>
         </nav>
 
