@@ -1,12 +1,12 @@
 'use client'
 
 import Script from 'next/script'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 /**
  * AdSenseSpace Component
  * Componente reutilizable para espacios de Google AdSense
- * Muestra anuncios reales en producción y placeholder en desarrollo
+ * Muestra anuncios reales en producción con skeleton loading, y placeholder en desarrollo
  */
 
 interface AdSenseSpaceProps {
@@ -21,6 +21,7 @@ interface AdSenseSpaceProps {
 export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdSenseSpaceProps) {
   const publisherId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID
   const isProduction = process.env.NODE_ENV === 'production'
+  const [adLoaded, setAdLoaded] = useState(false)
 
   // Dimensiones según el tipo de anuncio
   const dimensions = {
@@ -37,8 +38,13 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
     if (isProduction && publisherId && (window as any).adsbygoogle) {
       try {
         (window as any).adsbygoogle.push({})
+        // Marcar como cargado después de un pequeño delay
+        const timer = setTimeout(() => setAdLoaded(true), 500)
+        return () => clearTimeout(timer)
       } catch (err) {
         console.error('AdSense error:', err)
+        // Si hay error, igual marcamos como cargado para no quedar en skeleton
+        setAdLoaded(true)
       }
     }
   }, [isProduction, publisherId])
@@ -57,7 +63,7 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
     )
   }
 
-  // En producción, mostrar anuncio real
+  // En producción, mostrar anuncio real con skeleton loading
   return (
     <>
       {/* Script de AdSense - se carga solo una vez */}
@@ -70,21 +76,32 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
 
       {/* Contenedor del anuncio */}
       <div
-        className={`flex items-center justify-center rounded-lg ${className}`}
+        className={`relative w-full rounded-lg overflow-hidden ${className}`}
         style={{ minHeight: `${height}px` }}
       >
-        <ins
-          className="adsbygoogle"
-          style={{
-            display: 'block',
-            width: '100%',
-            height: '100%',
-          }}
-          data-ad-client={publisherId}
-          data-ad-slot={adSlot}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-        />
+        {/* Skeleton loading - visible mientras no carga el ad */}
+        {!adLoaded && (
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted animate-pulse rounded-lg"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Ad container */}
+        <div className="w-full h-full">
+          <ins
+            className="adsbygoogle"
+            style={{
+              display: 'block',
+              width: '100%',
+              minHeight: `${height}px`,
+            }}
+            data-ad-client={publisherId}
+            data-ad-slot={adSlot}
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+        </div>
       </div>
     </>
   )
