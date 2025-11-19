@@ -444,5 +444,17 @@
       "FPCPITOTLZGFRA": "France Inflation",
       "FPCPITOTLZGITA": "Italy Inflation"
     }
+  },
+  "noticias": {
+    "title": "📰 Latest News",
+    "subtitle": "Stay informed with the latest news on finance, health, nutrition and technology",
+    "poweredBy": "Data provided by",
+    "noNews": "No news available at the moment.",
+    "readMore": "Read full article",
+    "allCategories": "📰 All",
+    "metadata": {
+      "title": "Finance, Health, Nutrition & Technology News | CalculaFácil",
+      "description": "Stay informed with the latest news on finance, health, nutrition and technology. Daily updates from trusted sources."
+    }
   }
 }

@@ -444,5 +444,17 @@
       "FPCPITOTLZGFRA": "Inflazione Francia",
       "FPCPITOTLZGITA": "Inflazione Italia"
     }
+  },
+  "noticias": {
+    "title": "📰 Ultime Notizie",
+    "subtitle": "Rimani informato con le ultime notizie su finanza, salute, nutrizione e tecnologia",
+    "poweredBy": "Dati forniti da",
+    "noNews": "Nessuna notizia disponibile al momento.",
+    "readMore": "Leggi l'articolo completo",
+    "allCategories": "📰 Tutte",
+    "metadata": {
+      "title": "Notizie Finanza, Salute, Nutrizione e Tecnologia | CalculaFácil",
+      "description": "Rimani informato con le ultime notizie su finanza, salute, nutrizione e tecnologia. Aggiornamenti quotidiani da fonti affidabili."
+    }
   }
 }
