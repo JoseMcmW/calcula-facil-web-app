@@ -35,17 +35,65 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
 
   // Push ads cuando el componente se monta en producción
   useEffect(() => {
-    if (isProduction && publisherId && (window as any).adsbygoogle) {
-      try {
-        (window as any).adsbygoogle.push({})
-        // Marcar como cargado después de un delay mayor para que el anuncio tenga tiempo de renderizar
-        const timer = setTimeout(() => setAdLoaded(true), 2000)
+    if (!isProduction || !publisherId || !(window as any).adsbygoogle) {
+      return
+    }
+
+    try {
+      // Push el ad a AdSense
+      (window as any).adsbygoogle.push({})
+
+      // Buscar el elemento ins con la clase adsbygoogle
+      const insElement = document.querySelector('.adsbygoogle') as HTMLElement | null
+      if (!insElement) {
+        // Si no existe el elemento, marcar como cargado
+        const timer = setTimeout(() => setAdLoaded(true), 500)
         return () => clearTimeout(timer)
-      } catch (err) {
-        console.error('AdSense error:', err)
-        // Si hay error, igual marcamos como cargado para no quedar en skeleton
-        setAdLoaded(true)
       }
+
+      // Usar MutationObserver para detectar cuando el ad realmente se ha renderizado
+      let adDetected = false
+      const observer = new MutationObserver(() => {
+        if (!adDetected) {
+          // Verificar si el ad se ha renderizado (tiene atributos de data-ad-status o children)
+          const hasAdContent =
+            insElement.hasAttribute('data-ad-status') ||
+            insElement.children.length > 0 ||
+            insElement.style.display !== 'none'
+
+          if (hasAdContent) {
+            adDetected = true
+            setAdLoaded(true)
+            observer.disconnect()
+          }
+        }
+      })
+
+      // Observar cambios en el elemento y sus atributos
+      observer.observe(insElement, {
+        childList: true,
+        attributes: true,
+        attributeFilter: ['data-ad-status', 'style', 'class'],
+        subtree: true,
+      })
+
+      // Timeout de seguridad: si después de 5000ms no se detecta el ad, ocultamos el skeleton igual
+      const timeoutId = setTimeout(() => {
+        if (!adDetected) {
+          adDetected = true
+          setAdLoaded(true)
+          observer.disconnect()
+        }
+      }, 5000)
+
+      return () => {
+        clearTimeout(timeoutId)
+        observer.disconnect()
+      }
+    } catch (err) {
+      console.error('AdSense error:', err)
+      // Si hay error, igual marcamos como cargado para no quedar en skeleton
+      setAdLoaded(true)
     }
   }, [isProduction, publisherId])
 
