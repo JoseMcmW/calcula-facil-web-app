@@ -1,7 +1,7 @@
 {
   "nav": {
     "calculadoras": "Calculatrices",
-    "blog": "Blog",
+    "mercados": "Marchés",
     "faq": "FAQ"
   },
   "hero": {
@@ -389,5 +389,27 @@
       "of": "sur",
       "months": "mois"
     }
+  },
+  "mercados": {
+    "title": "Marchés Financiers en Temps Réel",
+    "description": "Suivez les taux de change, les cryptomonnaies, les indices boursiers et plus de données mises à jour",
+    "lastUpdate": "Dernière mise à jour",
+    "updatedMinutesAgo": "Mis à jour il y a {minutes} minutes",
+    "loading": "Chargement des données...",
+    "error": "Erreur lors du chargement des données",
+    "retry": "Réessayer",
+    "divisas": "Taux de Change",
+    "crypto": "Cryptomonnaies",
+    "indicadores": "Indicateurs Économiques",
+    "indices": "Indices Boursiers",
+    "commodities": "Matières Premières",
+    "today": "Aujourd'hui",
+    "price": "Prix",
+    "change24h": "Changement 24h",
+    "marketCap": "Cap. de marché",
+    "volume": "Volume",
+    "value": "Valeur",
+    "comingSoon": "Bientôt disponible",
+    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les devises et cryptos sont actives. Les indices boursiers et matières premières arrivent bientôt."
   }
 }

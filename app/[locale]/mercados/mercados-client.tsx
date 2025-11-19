@@ -1,0 +1,393 @@
+/**
+ * Client Component para Dashboard de Mercados
+ * Maneja el fetching de datos y el estado de los widgets
+ */
+
+"use client"
+
+import { useEffect, useState } from "react"
+import type { Locale } from "@/config/i18n.config"
+import { DivisasWidget } from "@/components/mercados/divisas-widget"
+import { CryptoWidget } from "@/components/mercados/crypto-widget"
+import { IndicesWidget } from "@/components/mercados/indices-widget"
+import { IndicadoresWidget } from "@/components/mercados/indicadores-widget"
+import { CommoditiesWidget } from "@/components/mercados/commodities-widget"
+import type {
+  DivisasResponse,
+  CryptoResponse,
+  IndicesResponse,
+  IndicadoresResponse,
+  CommoditiesResponse,
+} from "@/lib/mercados/types"
+import { RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { AdSenseSpace } from "@/components/adsense-space"
+
+interface MercadosClientProps {
+  locale: Locale
+  dictionary: any
+}
+
+interface MarketData {
+  divisas: DivisasResponse
+  crypto: CryptoResponse
+  indices: IndicesResponse
+  indicadores: IndicadoresResponse
+  commodities: CommoditiesResponse
+}
+
+export function MercadosClient({ locale, dictionary }: MercadosClientProps) {
+  const [data, setData] = useState<MarketData | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [lastUpdate, setLastUpdate] = useState<Date | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const fetchData = async (showRefreshing = false) => {
+    if (showRefreshing) setRefreshing(true)
+    try {
+      const response = await fetch("/api/mercados")
+      if (!response.ok) throw new Error("Failed to fetch market data")
+
+      const marketData = await response.json()
+      setData(marketData)
+      setLastUpdate(new Date())
+      setError(null)
+    } catch (err) {
+      console.error("Error fetching market data:", err)
+      setError(err instanceof Error ? err.message : "Unknown error")
+    } finally {
+      setLoading(false)
+      if (showRefreshing) setRefreshing(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchData()
+
+    // Auto-refresh cada 5 minutos
+    const interval = setInterval(() => {
+      fetchData()
+    }, 5 * 60 * 1000)
+
+    return () => clearInterval(interval)
+  }, [])
+
+  const handleRefresh = () => {
+    fetchData(true)
+  }
+
+  // Títulos por idioma
+  const titles = {
+    es: {
+      main: "Mercados Financieros en Tiempo Real",
+      subtitle: "Datos actualizados automáticamente cada 5 minutos",
+      divisas: "Tasas de Cambio",
+      crypto: "Top 10 Criptomonedas",
+      indices: "Índices Bursátiles",
+      indicadores: "Indicadores Económicos",
+      commodities: "Materias Primas",
+      lastUpdate: "Última actualización",
+      refresh: "Actualizar",
+      error: "Error al cargar los datos. Por favor, intenta de nuevo.",
+    },
+    en: {
+      main: "Live Financial Markets",
+      subtitle: "Data automatically updated every 5 minutes",
+      divisas: "Exchange Rates",
+      crypto: "Top 10 Cryptocurrencies",
+      indices: "Stock Indices",
+      indicadores: "Economic Indicators",
+      commodities: "Commodities",
+      lastUpdate: "Last updated",
+      refresh: "Refresh",
+      error: "Error loading data. Please try again.",
+    },
+    pt: {
+      main: "Mercados Financeiros ao Vivo",
+      subtitle: "Dados atualizados automaticamente a cada 5 minutos",
+      divisas: "Taxas de Câmbio",
+      crypto: "Top 10 Criptomoedas",
+      indices: "Índices de Ações",
+      indicadores: "Indicadores Econômicos",
+      commodities: "Matérias Primas",
+      lastUpdate: "Última atualização",
+      refresh: "Atualizar",
+      error: "Erro ao carregar dados. Por favor, tente novamente.",
+    },
+    fr: {
+      main: "Marchés Financiers en Direct",
+      subtitle: "Données mises à jour automatiquement toutes les 5 minutes",
+      divisas: "Taux de Change",
+      crypto: "Top 10 Cryptomonnaies",
+      indices: "Indices Boursiers",
+      indicadores: "Indicateurs Économiques",
+      commodities: "Matières Premières",
+      lastUpdate: "Dernière mise à jour",
+      refresh: "Actualiser",
+      error: "Erreur lors du chargement des données. Veuillez réessayer.",
+    },
+    it: {
+      main: "Mercati Finanziari Live",
+      subtitle: "Dati aggiornati automaticamente ogni 5 minuti",
+      divisas: "Tassi di Cambio",
+      crypto: "Top 10 Criptovalute",
+      indices: "Indici Azionari",
+      indicadores: "Indicatori Economici",
+      commodities: "Materie Prime",
+      lastUpdate: "Ultimo aggiornamento",
+      refresh: "Aggiorna",
+      error: "Errore nel caricamento dei dati. Riprova.",
+    },
+  }
+
+  const t = titles[locale] || titles.es
+
+  if (error && !data) {
+    return (
+      <main className="flex-1">
+        <div className="container mx-auto px-4 py-16">
+          <div className="text-center">
+            <p className="text-destructive mb-4">{t.error}</p>
+            <Button onClick={handleRefresh}>
+              <RefreshCw className="mr-2 h-4 w-4" />
+              {t.refresh}
+            </Button>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  return (
+    <main className="flex-1">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <h1 className="text-3xl md:text-4xl font-bold mb-2">{t.main}</h1>
+              <p className="text-base md:text-lg opacity-90">{t.subtitle}</p>
+            </div>
+
+            <div className="flex flex-col items-start md:items-end gap-2">
+              {lastUpdate && (
+                <div className="text-sm opacity-90">
+                  {t.lastUpdate}: {lastUpdate.toLocaleTimeString(locale, {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </div>
+              )}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleRefresh}
+                disabled={refreshing}
+              >
+                <RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
+                {t.refresh}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AdSense Space - Top */}
+      <section className="container mx-auto px-4 py-4">
+        <AdSenseSpace size="leaderboard" className="mx-auto" />
+      </section>
+
+      {/* Widgets Grid */}
+      <section className="container mx-auto px-4 py-8">
+        <div className="grid gap-6">
+          {/* Row 1: Divisas + Crypto */}
+          <div className="grid lg:grid-cols-2 gap-6">
+            <DivisasWidget
+              rates={data?.divisas.rates || []}
+              title={t.divisas}
+              loading={loading}
+            />
+            <CryptoWidget
+              assets={data?.crypto.assets || []}
+              title={t.crypto}
+              loading={loading}
+            />
+          </div>
+
+          {/* AdSense Space - Middle */}
+          <div className="flex justify-center py-4">
+            <AdSenseSpace size="rectangle" />
+          </div>
+
+          {/* Row 2: Indicadores Económicos (Full Width) */}
+          <IndicadoresWidget
+            indicators={data?.indicadores.indicators || []}
+            title={t.indicadores}
+            loading={loading}
+          />
+
+          {/* Row 3: Índices + Commodities */}
+          <div className="grid lg:grid-cols-2 gap-6">
+            <IndicesWidget
+              indices={data?.indices.indices || []}
+              title={t.indices}
+              loading={loading}
+            />
+            <CommoditiesWidget
+              commodities={data?.commodities.commodities || []}
+              title={t.commodities}
+              loading={loading}
+            />
+          </div>
+        </div>
+
+        {/* AdSense Space - Bottom */}
+        <div className="mt-8 flex justify-center">
+          <AdSenseSpace size="rectangle" />
+        </div>
+
+        {/* Info Notice */}
+        <div className="mt-8 p-4 bg-muted rounded-lg text-sm text-muted-foreground text-center">
+          ✅ {locale === "es" && "Todos los datos se actualizan automáticamente cada 5 minutos. Divisas, criptomonedas, índices bursátiles, indicadores económicos y materias primas están activos."}
+          {locale === "en" && "All data is automatically updated every 5 minutes. Currency, cryptocurrency, stock indices, economic indicators, and commodities data are active."}
+          {locale === "pt" && "Todos os dados são atualizados automaticamente a cada 5 minutos. Dados de moedas, cripto, índices de ações, indicadores econômicos e commodities estão ativos."}
+          {locale === "fr" && "Toutes les données sont mises à jour automatiquement toutes les 5 minutes. Les devises, cryptos, indices boursiers, indicateurs économiques et matières premières sont actifs."}
+          {locale === "it" && "Tutti i dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute, crypto, indici azionari, indicatori economici e materie prime sono attivi."}
+        </div>
+
+        {/* Data Sources & Credits (Required by API Terms of Use) */}
+        <div className="mt-4 p-4 border border-border rounded-lg text-xs text-muted-foreground space-y-2">
+          <p className="font-semibold">
+            {locale === "es" && "Fuentes de Datos:"}
+            {locale === "en" && "Data Sources:"}
+            {locale === "pt" && "Fontes de Dados:"}
+            {locale === "fr" && "Sources de Données:"}
+            {locale === "it" && "Fonti di Dati:"}
+          </p>
+          <ul className="space-y-1 list-disc list-inside">
+            <li>
+              {locale === "es" && (
+                <>
+                  Indicadores Económicos: Datos provistos por{" "}
+                  <a
+                    href="https://fred.stlouisfed.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    FRED (Federal Reserve Economic Data)
+                  </a>
+                </>
+              )}
+              {locale === "en" && (
+                <>
+                  Economic Indicators: Data provided by{" "}
+                  <a
+                    href="https://fred.stlouisfed.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    FRED (Federal Reserve Economic Data)
+                  </a>
+                  . By using this application, you agree to the{" "}
+                  <a
+                    href="https://fred.stlouisfed.org/docs/api/terms_of_use.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    FRED API Terms of Use
+                  </a>
+                  .
+                </>
+              )}
+              {(locale === "pt" || locale === "fr" || locale === "it") && (
+                <>
+                  Economic Indicators: Data provided by{" "}
+                  <a
+                    href="https://fred.stlouisfed.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    FRED (Federal Reserve Economic Data)
+                  </a>
+                  . By using this application, you agree to the{" "}
+                  <a
+                    href="https://fred.stlouisfed.org/docs/api/terms_of_use.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    FRED API Terms of Use
+                  </a>
+                  .
+                </>
+              )}
+            </li>
+            <li>
+              {locale === "es" && "Criptomonedas: CoinGecko API (gratis)"}
+              {locale === "en" && "Cryptocurrencies: CoinGecko API (free)"}
+              {locale === "pt" && "Criptomoedas: CoinGecko API (grátis)"}
+              {locale === "fr" && "Cryptomonnaies: CoinGecko API (gratuit)"}
+              {locale === "it" && "Criptovalute: CoinGecko API (gratuito)"}
+            </li>
+            <li>
+              {locale === "es" && "Divisas: Frankfurter API (gratis)"}
+              {locale === "en" && "Exchange Rates: Frankfurter API (free)"}
+              {locale === "pt" && "Taxas de Câmbio: Frankfurter API (grátis)"}
+              {locale === "fr" && "Taux de Change: Frankfurter API (gratuit)"}
+              {locale === "it" && "Tassi di Cambio: Frankfurter API (gratuito)"}
+            </li>
+            <li>
+              {locale === "es" && (
+                <>
+                  Índices Bursátiles y Materias Primas: Datos provistos por{" "}
+                  <a
+                    href="https://www.alphavantage.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    Alpha Vantage API
+                  </a>
+                  {" "}
+                </>
+              )}
+              {locale === "en" && (
+                <>
+                  Stock Indices and Commodities: Data provided by{" "}
+                  <a
+                    href="https://www.alphavantage.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    Alpha Vantage API
+                  </a>
+                  {" "}
+                </>
+              )}
+              {(locale === "pt" || locale === "fr" || locale === "it") && (
+                <>
+                  Stock Indices and Commodities: Data provided by{" "}
+                  <a
+                    href="https://www.alphavantage.co"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 hover:underline"
+                  >
+                    Alpha Vantage API
+                  </a>
+                  {" "}
+                </>
+              )}
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  )
+}
