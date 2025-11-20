@@ -34,25 +34,28 @@ export async function getNews({
   category,
   locale = "es",
   limit = 10,
+  page,
 }: {
   category?: NoticiaCategoria
   locale?: string
   limit?: number
-}): Promise<NewsDataArticle[]> {
+  page?: string
+}): Promise<{ articles: NewsDataArticle[]; nextPage?: string }> {
   const apiKey = process.env.NEWSDATA_API_KEY
 
   if (!apiKey) {
     console.error("❌ NEWSDATA_API_KEY no está configurada")
-    return []
+    return { articles: [] }
   }
 
-  // Generar clave de caché
-  const cacheKey = `news_${category || "all"}_${locale}_${limit}`
+  // Generar clave de caché (incluye page para diferentes páginas)
+  const cacheKey = `news_${category || "all"}_${locale}_${limit}_${page || "first"}`
 
   // Verificar caché
   const cached = cache.get(cacheKey)
   if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
-    return cached.data
+    // Para respuestas en caché, no tenemos nextPage, así que solo retornamos los artículos
+    return { articles: cached.data }
   }
 
   try {
@@ -68,6 +71,11 @@ export async function getNews({
       params.append("category", category)
     }
 
+    // Agregar parámetro de página si existe
+    if (page) {
+      params.append("page", page)
+    }
+
     const url = `https://newsdata.io/api/1/latest?${params.toString()}`
 
     const response = await fetch(url, {
@@ -76,7 +84,7 @@ export async function getNews({
 
     if (!response.ok) {
       console.error(`❌ NewsData API error: ${response.status}`)
-      return []
+      return { articles: [] }
     }
 
     const data: NewsDataResponse = await response.json()
@@ -88,13 +96,16 @@ export async function getNews({
         timestamp: Date.now(),
       })
 
-      return data.results
+      return {
+        articles: data.results,
+        nextPage: data.nextPage,
+      }
     }
 
-    return []
+    return { articles: [] }
   } catch (error) {
     console.error("❌ Error fetching news:", error)
-    return []
+    return { articles: [] }
   }
 }
 
@@ -112,10 +123,10 @@ export async function getAllCategoriesNews(
   ]
 
   const results = await Promise.all(
-    categories.map(async (category) => ({
-      category,
-      articles: await getNews({ category, locale, limit: 6 }),
-    }))
+    categories.map(async (category) => {
+      const { articles } = await getNews({ category, locale, limit: 10 })
+      return { category, articles }
+    })
   )
 
   return results.reduce(

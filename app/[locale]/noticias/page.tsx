@@ -5,7 +5,6 @@
 
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
-import { NewsCard } from "@/components/noticias/news-card"
 import { NewsFilters } from "@/components/noticias/news-filters"
 import { NewsGridSkeleton } from "@/components/noticias/news-skeleton"
 import { getAllCategoriesNews } from "@/lib/noticias/api-client"
@@ -64,7 +63,6 @@ async function NewsContent({ locale, dict }: { locale: Locale; dict: any }) {
       const dateB = new Date(b.pubDate).getTime()
       return dateB - dateA // Más recientes primero
     })
-    .slice(0, 12) // Máximo 12 noticias en portada
 
   if (allNews.length === 0) {
     return (
@@ -74,17 +72,19 @@ async function NewsContent({ locale, dict }: { locale: Locale; dict: any }) {
     )
   }
 
+  // Importar el componente de paginación
+  const { NewsListWithPagination } = await import(
+    "@/components/noticias/news-list-pagination"
+  )
+
+  // Mostrar solo las primeras 10 noticias inicialmente
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {allNews.map((article) => (
-        <NewsCard
-          key={article.article_id}
-          article={article}
-          locale={locale}
-          dict={dict}
-        />
-      ))}
-    </div>
+    <NewsListWithPagination
+      initialNews={allNews.slice(0, 10)}
+      allAvailableNews={allNews}
+      locale={locale}
+      dict={dict}
+    />
   )
 }
 
