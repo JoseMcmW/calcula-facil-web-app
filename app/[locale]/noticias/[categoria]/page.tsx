@@ -123,15 +123,35 @@ export default async function CategoriaPage({
   return (
     <main className="min-h-screen bg-background">
       {/* Header con gradiente y color de categoría */}
-      <section
-        className={`bg-gradient-to-br ${cat.color} text-white py-12`}
-      >
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              {cat.icon} {cat.nombre[locale]}
+      {/* Premium Category Header */}
+      {/* Modern Minimalist Category Header */}
+      <section className="relative overflow-hidden bg-background py-8">
+        {/* Gradient from category color to transparent */}
+        <div className={`absolute inset-0 bg-gradient-to-b ${cat.color}`} />
+
+        {/* Dot Pattern - Primary Color */}
+        <div className="absolute inset-0 opacity-[0.15]"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--primary) 1px, transparent 0)`,
+            backgroundSize: '24px 24px'
+          }}
+        />
+
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-3xl text-center">
+            {/* Badge */}
+            <div className="mb-3 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
+              <span className="mr-2 text-base">{cat.icon}</span>
+              CalculaFácil News
+            </div>
+
+            {/* Title */}
+            <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {cat.nombre[locale]}
             </h1>
-            <p className="text-lg md:text-xl opacity-90">
+
+            {/* Subtitle */}
+            <p className="mx-auto max-w-2xl text-base text-muted-foreground">
               {cat.descripcion[locale]}
             </p>
           </div>
@@ -173,7 +193,7 @@ export default async function CategoriaPage({
       </section>
 
       {/* Footer con atribución */}
-      < section className="container mx-auto px-4 py-8" >
+      <section className="container mx-auto px-4 py-8">
         <div className="text-center text-sm text-muted-foreground">
           <p>
             {dict.noticias.poweredBy}{" "}
@@ -187,7 +207,7 @@ export default async function CategoriaPage({
             </a>
           </p>
         </div>
-      </section >
-    </main >
+      </section>
+    </main>
   )
 }
