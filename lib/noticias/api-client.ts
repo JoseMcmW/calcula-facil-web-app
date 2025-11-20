@@ -52,7 +52,6 @@ export async function getNews({
   // Verificar caché
   const cached = cache.get(cacheKey)
   if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
-    console.log(`✅ Cache hit: ${cacheKey}`)
     return cached.data
   }
 
@@ -70,8 +69,6 @@ export async function getNews({
     }
 
     const url = `https://newsdata.io/api/1/latest?${params.toString()}`
-
-    console.log(`🔍 Fetching news: ${category || "all"} (${locale})`)
 
     const response = await fetch(url, {
       next: { revalidate: 7200 }, // Revalidar cada 2 horas
@@ -91,9 +88,6 @@ export async function getNews({
         timestamp: Date.now(),
       })
 
-      console.log(
-        `✅ Fetched ${data.results.length} articles for ${category || "all"}`
-      )
       return data.results
     }
 
