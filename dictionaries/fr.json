@@ -259,12 +259,12 @@
   },
   "caloriesCalculator": {
     "title": "Calculatrice de Calories",
-    "description": "Calculez votre besoin calorique quotidien et vos macronutriments",
+    "description": "Calculez votre apport calorique quotidien",
     "inputs": {
       "gender": "Sexe",
       "male": "Homme",
       "female": "Femme",
-      "age": "Âge (années)",
+      "age": "Âge (ans)",
       "agePlaceholder": "Ex: 30",
       "weight": "Poids (kg)",
       "weightPlaceholder": "Ex: 70",
@@ -286,14 +286,14 @@
       "gain": "Prendre du poids (+0.5 kg/semaine)"
     },
     "buttons": {
-      "calculate": "Calculer les Calories"
+      "calculate": "Calculer Calories"
     },
     "results": {
       "dailyCalories": "Calories quotidiennes recommandées:",
       "kcalPerDay": "kcal/jour",
-      "bmr": "Votre MB (Métabolisme de Base):",
+      "bmr": "Votre BMR (Taux Métabolique de Base):",
       "kcal": "kcal",
-      "macronutrients": "Distribution des macronutriments:",
+      "macronutrients": "Répartition des macronutriments:",
       "proteins": "Protéines:",
       "carbs": "Glucides:",
       "fats": "Lipides:"
@@ -302,9 +302,9 @@
   },
   "tipCalculator": {
     "title": "Calculatrice de Pourboire",
-    "description": "Calculez le pourboire et divisez l'addition entre les personnes",
+    "description": "Calculez les pourboires et divisez les factures",
     "inputs": {
-      "billAmount": "Montant de l'addition ($)",
+      "billAmount": "Montant de la facture ($)",
       "billAmountPlaceholder": "Ex: 100",
       "tipPercentage": "Pourboire (%)",
       "tipPercentagePlaceholder": "Ex: 15",
@@ -324,7 +324,7 @@
     "results": {
       "totalWithTip": "Total avec pourboire:",
       "tip": "Pourboire:",
-      "originalBill": "Addition originale:",
+      "originalBill": "Facture originale:",
       "perPerson": "Par personne:",
       "total": "Total:",
       "tipPerPerson": "Pourboire:"
@@ -332,7 +332,7 @@
   },
   "speedConverter": {
     "title": "Convertisseur de Vitesse",
-    "description": "Convertissez entre différentes unités de vitesse",
+    "description": "Convertissez km/h, mph, m/s et plus",
     "inputs": {
       "speed": "Vitesse",
       "speedPlaceholder": "Entrez la vitesse",
@@ -351,13 +351,13 @@
       "context": "Contexte:",
       "soundVelocity": "Vitesse du son: ~343 m/s (1 Mach)",
       "highwayLimit": "Limite autoroute: ~100-120 km/h",
-      "walkingSpeed": "Vitesse de marche typique: ~5 km/h",
-      "runningSpeed": "Vitesse de course typique: ~12-15 km/h"
+      "walkingSpeed": "Vitesse de marche: ~5 km/h",
+      "runningSpeed": "Vitesse de course: ~12-15 km/h"
     }
   },
   "loanCalculator": {
     "title": "Calculatrice de Prêt",
-    "description": "Calculez les mensualités et le tableau d'amortissement de votre prêt",
+    "description": "Calculez les paiements et l'amortissement",
     "inputs": {
       "loanAmount": "Montant du prêt ($)",
       "loanAmountPlaceholder": "Ex: 10000",
@@ -367,12 +367,12 @@
       "termPlaceholder": "Ex: 36"
     },
     "buttons": {
-      "calculate": "Calculer le Prêt"
+      "calculate": "Calculer Prêt"
     },
     "results": {
-      "monthlyPayment": "Mensualité:",
+      "monthlyPayment": "Paiement mensuel:",
       "totalToPay": "Total à payer:",
-      "totalInterest": "Total des intérêts:",
+      "totalInterest": "Intérêt total:",
       "amortizationTable": "Tableau d'amortissement (12 premiers mois):",
       "showing": "Affichage de 12 sur",
       "months": "mois"
@@ -380,13 +380,13 @@
     "tableHeaders": {
       "month": "Mois",
       "payment": "Paiement",
-      "interest": "Intérêts",
-      "principal": "Capital",
+      "interest": "Intérêt",
+      "principal": "Principal",
       "balance": "Solde"
     },
     "pagination": {
-      "showing": "Affichage de",
-      "of": "sur",
+      "showing": "Affichage",
+      "of": "de",
       "months": "mois"
     }
   },
@@ -402,7 +402,7 @@
       "at": "Mis à jour à"
     },
     "loading": "Chargement des données...",
-    "error": "Erreur lors du chargement des données",
+    "error": "Erreur de chargement des données",
     "retry": "Réessayer",
     "divisas": "Taux de Change",
     "crypto": "Cryptomonnaies",
@@ -411,12 +411,12 @@
     "commoditiesLabel": "Matières Premières",
     "today": "Aujourd'hui",
     "price": "Prix",
-    "change24h": "Changement 24h",
-    "marketCap": "Cap. de marché",
+    "change24h": "Var. 24h",
+    "marketCap": "Cap. Marché",
     "volume": "Volume",
     "value": "Valeur",
     "comingSoon": "Bientôt disponible",
-    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les devises et cryptos sont actives. Les indices boursiers et matières premières arrivent bientôt.",
+    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les données sur les devises et les cryptomonnaies sont actives. Indices boursiers et matières premières bientôt disponibles.",
     "commodityNames": {
       "GOLD": "Or",
       "SILVER": "Argent",
@@ -439,10 +439,22 @@
       "FPCPITOTLZGARG": "Inflation Argentine",
       "FPCPITOTLZGBRA": "Inflation Brésil",
       "CPIAUCSL": "Inflation USA",
-      "FEDFUNDS": "Taux des Fonds Fédéraux",
+      "FEDFUNDS": "Taux Fonds Fédéraux",
       "FPCPITOTLZGESP": "Inflation Espagne",
       "FPCPITOTLZGFRA": "Inflation France",
       "FPCPITOTLZGITA": "Inflation Italie"
+    }
+  },
+  "noticias": {
+    "title": "Dernières Nouvelles",
+    "subtitle": "Restez informé avec les dernières nouvelles sur la finance, la santé, la nutrition et la technologie",
+    "poweredBy": "Données fournies par",
+    "noNews": "Aucune nouvelle disponible pour le moment.",
+    "readMore": "Lire l'article complet",
+    "allCategories": "📰 Toutes",
+    "metadata": {
+      "title": "Actualités Finance, Santé, Nutrition & Technologie | CalculaFácil",
+      "description": "Restez informé avec les dernières nouvelles sur la finance, la santé, la nutrition et la technologie. Mises à jour quotidiennes de sources fiables."
     }
   }
 }
