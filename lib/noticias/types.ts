@@ -77,7 +77,7 @@ export const CATEGORIAS: Record<NoticiaCategoria, CategoriaInfo> = {
       it: "Ultime notizie su mercati, economia, investimenti e affari",
     },
     icon: "💰",
-    color: "from-green-500/30 via-green-400/10 to-transparent",
+    color: "from-yellow-500/30 via-yellow-400/10 to-transparent",
   },
   health: {
     id: "health",
@@ -96,7 +96,7 @@ export const CATEGORIAS: Record<NoticiaCategoria, CategoriaInfo> = {
       it: "Notizie su medicina, benessere, prevenzione e salute pubblica",
     },
     icon: "🏥",
-    color: "from-blue-500/30 via-blue-400/10 to-transparent",
+    color: "from-red-500/30 via-red-400/10 to-transparent",
   },
   food: {
     id: "food",
@@ -115,7 +115,7 @@ export const CATEGORIAS: Record<NoticiaCategoria, CategoriaInfo> = {
       it: "Informazioni su alimentazione sana, diete e nutrizione",
     },
     icon: "🥗",
-    color: "from-orange-500/30 via-orange-400/10 to-transparent",
+    color: "from-green-500/30 via-green-400/10 to-transparent",
   },
   technology: {
     id: "technology",

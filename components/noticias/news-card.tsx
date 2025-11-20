@@ -21,9 +21,9 @@ interface NewsCardProps {
 export function NewsCard({ article, locale, dict }: NewsCardProps) {
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
-      {/* Imagen */}
-      {article.image_url && (
-        <div className="relative h-48 w-full bg-muted">
+      {/* Imagen o Placeholder */}
+      <div className="relative h-48 w-full bg-muted">
+        {article.image_url ? (
           <Image
             src={article.image_url}
             alt={article.title}
@@ -31,14 +31,39 @@ export function NewsCard({ article, locale, dict }: NewsCardProps) {
             className="object-cover"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             onError={(e) => {
-              // Si la imagen falla, ocultar el contenedor
+              // Si la imagen falla, mostrar placeholder
               const target = e.target as HTMLElement
               const parent = target.parentElement
-              if (parent) parent.style.display = "none"
+              if (parent) {
+                parent.innerHTML = `
+                  <div class="flex items-center justify-center h-full w-full bg-muted">
+                    <svg class="h-16 w-16 text-muted-foreground/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                `
+              }
             }}
           />
-        </div>
-      )}
+        ) : (
+          // Placeholder cuando no hay imagen
+          <div className="flex items-center justify-center h-full w-full bg-muted">
+            <svg
+              className="h-16 w-16 text-muted-foreground/30"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+        )}
+      </div>
 
       <CardContent className="p-6">
         {/* Categoría badge */}
