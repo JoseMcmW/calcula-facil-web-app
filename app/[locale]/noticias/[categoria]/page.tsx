@@ -80,7 +80,7 @@ async function CategoryNewsContent({
   dict: any
 }) {
   // Obtener noticias de la categoría
-  const articles = await getNews({ category: categoria, locale, limit: 10 })
+  const { articles } = await getNews({ category: categoria, locale, limit: 10 })
 
   if (articles.length === 0) {
     return (
