@@ -259,7 +259,7 @@
   },
   "caloriesCalculator": {
     "title": "Calcolatore di Calorie",
-    "description": "Calcola il tuo fabbisogno calorico giornaliero e i macronutrienti",
+    "description": "Calcola il tuo fabbisogno calorico giornaliero",
     "inputs": {
       "gender": "Sesso",
       "male": "Maschio",
@@ -283,7 +283,7 @@
     "goals": {
       "maintain": "Mantenere il peso",
       "lose": "Perdere peso (-0.5 kg/settimana)",
-      "gain": "Aumentare peso (+0.5 kg/settimana)"
+      "gain": "Aumentare di peso (+0.5 kg/settimana)"
     },
     "buttons": {
       "calculate": "Calcola Calorie"
@@ -291,9 +291,9 @@
     "results": {
       "dailyCalories": "Calorie giornaliere raccomandate:",
       "kcalPerDay": "kcal/giorno",
-      "bmr": "Il tuo MB (Metabolismo Basale):",
+      "bmr": "Il tuo BMR (Tasso Metabolico Basale):",
       "kcal": "kcal",
-      "macronutrients": "Distribuzione macronutrienti:",
+      "macronutrients": "Distribuzione dei macronutrienti:",
       "proteins": "Proteine:",
       "carbs": "Carboidrati:",
       "fats": "Grassi:"
@@ -302,7 +302,7 @@
   },
   "tipCalculator": {
     "title": "Calcolatore di Mancia",
-    "description": "Calcola la mancia e dividi il conto tra le persone",
+    "description": "Calcola mance e divisione del conto",
     "inputs": {
       "billAmount": "Importo del conto ($)",
       "billAmountPlaceholder": "Es: 100",
@@ -350,14 +350,14 @@
       "conversions": "Conversioni:",
       "context": "Contesto:",
       "soundVelocity": "Velocità del suono: ~343 m/s (1 Mach)",
-      "highwayLimit": "Limite autostrada: ~100-120 km/h",
-      "walkingSpeed": "Velocità tipica camminata: ~5 km/h",
-      "runningSpeed": "Velocità tipica corsa: ~12-15 km/h"
+      "highwayLimit": "Limite autostradale: ~100-120 km/h",
+      "walkingSpeed": "Velocità di camminata: ~5 km/h",
+      "runningSpeed": "Velocità di corsa: ~12-15 km/h"
     }
   },
   "loanCalculator": {
     "title": "Calcolatore di Prestito",
-    "description": "Calcola rate e tabella di ammortamento del tuo prestito",
+    "description": "Calcola rate e ammortamento per il tuo prestito",
     "inputs": {
       "loanAmount": "Importo del prestito ($)",
       "loanAmountPlaceholder": "Es: 10000",
@@ -372,31 +372,31 @@
     "results": {
       "monthlyPayment": "Rata mensile:",
       "totalToPay": "Totale da pagare:",
-      "totalInterest": "Totale interessi:",
+      "totalInterest": "Interesse totale:",
       "amortizationTable": "Tabella di ammortamento (primi 12 mesi):",
-      "showing": "Visualizzazione di 12 su",
+      "showing": "Mostrando 12 di",
       "months": "mesi"
     },
     "tableHeaders": {
       "month": "Mese",
       "payment": "Pagamento",
-      "interest": "Interessi",
+      "interest": "Interesse",
       "principal": "Capitale",
       "balance": "Saldo"
     },
     "pagination": {
-      "showing": "Visualizzazione di",
-      "of": "su",
+      "showing": "Mostrando",
+      "of": "di",
       "months": "mesi"
     }
   },
   "mercados": {
     "title": "Mercati Finanziari in Tempo Reale",
-    "description": "Segui i tassi di cambio, criptovalute, indici azionari e altri dati aggiornati",
+    "description": "Segui tassi di cambio, criptovalute, indici azionari e altri dati aggiornati",
     "lastUpdate": "Ultimo aggiornamento",
     "updatedMinutesAgo": "Aggiornato {minutes} minuti fa",
     "updated": {
-      "now": "Aggiornato adesso",
+      "now": "Aggiornato ora",
       "minutesAgo": "Aggiornato {minutes} minuti fa",
       "hoursAgo": "Aggiornato {hours} ore fa",
       "at": "Aggiornato alle"
@@ -411,12 +411,12 @@
     "commoditiesLabel": "Materie Prime",
     "today": "Oggi",
     "price": "Prezzo",
-    "change24h": "Cambio 24h",
-    "marketCap": "Cap. di mercato",
+    "change24h": "Var. 24h",
+    "marketCap": "Cap. Mercato",
     "volume": "Volume",
     "value": "Valore",
-    "comingSoon": "Disponibile presto",
-    "autoUpdate": "I dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute e cripto sono attivi. Indici azionari e materie prime disponibili presto.",
+    "comingSoon": "Prossimamente",
+    "autoUpdate": "I dati vengono aggiornati automaticamente ogni 5 minuti. I dati su valute e criptovalute sono attivi. Indici azionari e materie prime in arrivo.",
     "commodityNames": {
       "GOLD": "Oro",
       "SILVER": "Argento",
@@ -439,22 +439,22 @@
       "FPCPITOTLZGARG": "Inflazione Argentina",
       "FPCPITOTLZGBRA": "Inflazione Brasile",
       "CPIAUCSL": "Inflazione USA",
-      "FEDFUNDS": "Tasso dei Fondi Federali",
+      "FEDFUNDS": "Tasso Fondi Federali",
       "FPCPITOTLZGESP": "Inflazione Spagna",
       "FPCPITOTLZGFRA": "Inflazione Francia",
       "FPCPITOTLZGITA": "Inflazione Italia"
     }
   },
   "noticias": {
-    "title": "📰 Ultime Notizie",
+    "title": "Ultime Notizie",
     "subtitle": "Rimani informato con le ultime notizie su finanza, salute, nutrizione e tecnologia",
     "poweredBy": "Dati forniti da",
     "noNews": "Nessuna notizia disponibile al momento.",
     "readMore": "Leggi l'articolo completo",
     "allCategories": "📰 Tutte",
     "metadata": {
-      "title": "Notizie Finanza, Salute, Nutrizione e Tecnologia | CalculaFácil",
-      "description": "Rimani informato con le ultime notizie su finanza, salute, nutrizione e tecnologia. Aggiornamenti quotidiani da fonti affidabili."
+      "title": "Notizie Finanza, Salute, Nutrizione & Tecnologia | CalculaFácil",
+      "description": "Rimani informato con le ultime notizie su finanza, salute, nutrizione e tecnologia. Aggiornamenti giornalieri da fonti affidabili."
     }
   }
 }

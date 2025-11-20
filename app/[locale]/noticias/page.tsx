@@ -100,13 +100,35 @@ export default async function NoticiasPage({
   return (
     <main className="min-h-screen bg-background">
       {/* Header con gradiente */}
-      <section className="bg-gradient-to-br from-primary via-primary/90 to-primary/80 text-primary-foreground py-12">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+      {/* Premium Header */}
+      {/* Modern Minimalist Header */}
+      <section className="relative overflow-hidden bg-background py-8">
+        {/* Gradient from primary color to transparent */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+
+        {/* Dot Pattern - Primary Color */}
+        <div className="absolute inset-0 opacity-[0.15]"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--primary) 1px, transparent 0)`,
+            backgroundSize: '24px 24px'
+          }}
+        />
+
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-3xl text-center">
+            {/* Badge */}
+            <div className="mb-3 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
+              <span className="mr-2 text-base">📰</span>
+              CalculaFácil News
+            </div>
+
+            {/* Title */}
+            <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {dict.noticias.title}
             </h1>
-            <p className="text-lg md:text-xl opacity-90">
+
+            {/* Subtitle */}
+            <p className="mx-auto max-w-2xl text-base text-muted-foreground">
               {dict.noticias.subtitle}
             </p>
           </div>

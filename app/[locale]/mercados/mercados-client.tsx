@@ -161,18 +161,48 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
 
   return (
     <main className="flex-1">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-12 md:py-16">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2">{t.main}</h1>
-              <p className="text-base md:text-lg opacity-90">{t.subtitle}</p>
+      {/* Modern Minimalist Header */}
+      <section className="relative overflow-hidden bg-background py-8">
+        {/* Gradient from primary color to transparent */}
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+
+        {/* Dot Pattern - Primary Color */}
+        <div className="absolute inset-0 opacity-[0.15]"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--primary) 1px, transparent 0)`,
+            backgroundSize: '24px 24px'
+          }}
+        />
+
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-3xl text-center">
+            {/* Badge */}
+            <div className="mb-3 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
+              <span className="mr-2 flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-1.5 w-1.5 animate-ping rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary"></span>
+              </span>
+              CalculaFácil Markets
             </div>
 
-            <div className="flex flex-col items-start md:items-end gap-2">
+            {/* Title */}
+            <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              {t.main}
+            </h1>
+
+            {/* Subtitle with update info and refresh button */}
+            <p className="mx-auto max-w-2xl text-base text-muted-foreground mb-4">
+              {t.subtitle}
+            </p>
+
+            {/* Update info and refresh button centered */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               {lastUpdate && (
-                <div className="text-sm opacity-90">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full border border-border/50">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  </span>
                   {t.lastUpdate}: {lastUpdate.toLocaleTimeString(locale, {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -180,12 +210,13 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                 </div>
               )}
               <Button
-                variant="secondary"
+                variant="outline"
                 size="sm"
                 onClick={handleRefresh}
                 disabled={refreshing}
+                className="hover:bg-primary hover:text-primary-foreground transition-colors"
               >
-                <RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
+                <RefreshCw className={`mr-2 h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
                 {t.refresh}
               </Button>
             </div>

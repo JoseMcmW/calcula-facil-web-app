@@ -93,13 +93,13 @@ const calculadorasByLocale: Record<Locale, typeof calculadorasEs> = {
 
 const navLabelsByLocale: Record<
   Locale,
-  { menu: string; navigation: string; allCalculators: string; calculators: string; mercados: string; home: string }
+  { menu: string; navigation: string; allCalculators: string; calculators: string; mercados: string; noticias: string; home: string }
 > = {
-  es: { menu: "Abrir menú", navigation: "Navegación", allCalculators: "Todas las Calculadoras", calculators: "Calculadoras", mercados: "Mercados", home: "Inicio" },
-  en: { menu: "Open menu", navigation: "Navigation", allCalculators: "All Calculators", calculators: "Calculators", mercados: "Markets", home: "Home" },
-  pt: { menu: "Abrir menu", navigation: "Navegação", allCalculators: "Todas as Calculadoras", calculators: "Calculadoras", mercados: "Mercados", home: "Início" },
-  fr: { menu: "Ouvrir le menu", navigation: "Navigation", allCalculators: "Toutes les Calculatrices", calculators: "Calculatrices", mercados: "Marchés", home: "Accueil" },
-  it: { menu: "Apri menu", navigation: "Navigazione", allCalculators: "Tutte le Calcolatrici", calculators: "Calcolatrici", mercados: "Mercati", home: "Home" },
+  es: { menu: "Abrir menú", navigation: "Navegación", allCalculators: "Todas las Calculadoras", calculators: "Calculadoras", mercados: "Mercados", noticias: "Noticias", home: "Inicio" },
+  en: { menu: "Open menu", navigation: "Navigation", allCalculators: "All Calculators", calculators: "Calculators", mercados: "Markets", noticias: "News", home: "Home" },
+  pt: { menu: "Abrir menu", navigation: "Navegação", allCalculators: "Todas as Calculadoras", calculators: "Calculadoras", mercados: "Mercados", noticias: "Notícias", home: "Início" },
+  fr: { menu: "Ouvrir le menu", navigation: "Navigation", allCalculators: "Toutes les Calculatrices", calculators: "Calculatrices", mercados: "Marchés", noticias: "Actualités", home: "Accueil" },
+  it: { menu: "Apri menu", navigation: "Navigazione", allCalculators: "Tutte le Calcolatrici", calculators: "Calcolatrici", mercados: "Mercati", noticias: "Notizie", home: "Home" },
 }
 
 export function MobileNav({ locale = "es" }: MobileNavProps) {
@@ -157,6 +157,14 @@ export function MobileNav({ locale = "es" }: MobileNavProps) {
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
                 {labels.mercados}
+              </Link>
+              <Link
+                href={`${baseUrl}/noticias`}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+              >
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
+                {labels.noticias}
               </Link>
             </nav>
 
