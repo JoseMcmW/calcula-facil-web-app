@@ -150,15 +150,40 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
   return (
     <>
       <main className="flex-1">
-        {/* Header Section */}
-        <section className="container mx-auto px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-3xl text-center">
-            <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              {dictionary.calculators.allCalculators}
-            </h1>
-            <p className="mb-8 text-lg text-muted-foreground">
-              {dictionary.calculators.allCalculatorsDescription}
-            </p>
+        {/* Modern Minimalist Header */}
+        <section className="relative overflow-hidden bg-background py-8">
+          {/* Gradient from primary color to transparent */}
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+
+          {/* Dot Pattern - Primary Color */}
+          <div className="absolute inset-0 opacity-[0.15]"
+            style={{
+              backgroundImage: `radial-gradient(circle at 1px 1px, var(--primary) 1px, transparent 0)`,
+              backgroundSize: '24px 24px'
+            }}
+          />
+
+          <div className="container relative z-10 mx-auto px-4">
+            <div className="mx-auto max-w-3xl text-center">
+              {/* Badge */}
+              <div className="mb-3 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
+                <span className="mr-2 flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-1.5 w-1.5 animate-ping rounded-full bg-primary opacity-75"></span>
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary"></span>
+                </span>
+                CalculaFácil Tools
+              </div>
+
+              {/* Title */}
+              <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Todas las Calculadoras
+              </h1>
+
+              {/* Subtitle */}
+              <p className="mx-auto max-w-2xl text-base text-muted-foreground">
+                Catálogo completo de herramientas gratuitas
+              </p>
+            </div>
           </div>
         </section>
 
