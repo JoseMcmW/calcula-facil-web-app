@@ -204,6 +204,14 @@ export function Footer({ locale = "es" }: FooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
+                  href={`${baseUrl}/privacidad`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {texts.privacy}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`${baseUrl}/terminos`}
                   className="text-muted-foreground hover:text-foreground transition-colors"
                 >
