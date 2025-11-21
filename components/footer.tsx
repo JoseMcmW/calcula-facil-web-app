@@ -34,6 +34,7 @@ export function Footer({ locale = "es" }: FooterProps) {
       seeAll: string
       guides: string
       faq: string
+      privacy: string
       terms: string
       copyright: string
       adsSpace: string
@@ -50,6 +51,7 @@ export function Footer({ locale = "es" }: FooterProps) {
       seeAll: "Ver todas →",
       guides: "Guías",
       faq: "Preguntas Frecuentes",
+      privacy: "Política de Privacidad",
       terms: "Términos de Uso",
       copyright: "Todos los derechos reservados.",
       adsSpace: "Espacio para Google AdSense (728x90)",
@@ -65,6 +67,7 @@ export function Footer({ locale = "es" }: FooterProps) {
       seeAll: "View all →",
       guides: "Guides",
       faq: "Frequently Asked Questions",
+      privacy: "Privacy Policy",
       terms: "Terms of Use",
       copyright: "All rights reserved.",
       adsSpace: "Space for Google AdSense (728x90)",
@@ -80,6 +83,7 @@ export function Footer({ locale = "es" }: FooterProps) {
       seeAll: "Ver todas →",
       guides: "Guias",
       faq: "Perguntas Frequentes",
+      privacy: "Política de Privacidade",
       terms: "Termos de Uso",
       copyright: "Todos os direitos reservados.",
       adsSpace: "Espaço para Google AdSense (728x90)",
@@ -95,6 +99,7 @@ export function Footer({ locale = "es" }: FooterProps) {
       seeAll: "Voir tout →",
       guides: "Guides",
       faq: "Questions Fréquemment Posées",
+      privacy: "Politique de Confidentialité",
       terms: "Conditions d'Utilisation",
       copyright: "Tous droits réservés.",
       adsSpace: "Espace pour Google AdSense (728x90)",
@@ -110,6 +115,7 @@ export function Footer({ locale = "es" }: FooterProps) {
       seeAll: "Visualizza tutto →",
       guides: "Guide",
       faq: "Domande Frequenti",
+      privacy: "Informativa sulla Privacy",
       terms: "Termini di Utilizzo",
       copyright: "Tutti i diritti riservati.",
       adsSpace: "Spazio per Google AdSense (728x90)",
@@ -196,6 +202,14 @@ export function Footer({ locale = "es" }: FooterProps) {
           <div>
             <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.legal}</h3>
             <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href={`${baseUrl}/privacidad`}
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {texts.privacy}
+                </Link>
+              </li>
               <li>
                 <Link
                   href={`${baseUrl}/terminos`}
