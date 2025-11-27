@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import type { Locale } from "@/config/i18n.config"
+import { useMounted } from "@/hooks/use-mounted"
 
 interface MobileNavProps {
   locale?: Locale
@@ -104,10 +105,20 @@ const navLabelsByLocale: Record<
 
 export function MobileNav({ locale = "es" }: MobileNavProps) {
   const [open, setOpen] = useState(false)
+  const mounted = useMounted()
   const currentLocale = locale
   const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
   const calculadoras = calculadorasByLocale[currentLocale]
   const labels = navLabelsByLocale[currentLocale]
+
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="icon" className="md:hidden" aria-label={labels.menu} disabled>
+        <Menu className="h-5 w-5" />
+        <span className="sr-only">{labels.menu}</span>
+      </Button>
+    )
+  }
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

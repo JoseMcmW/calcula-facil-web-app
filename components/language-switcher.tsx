@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type { Locale } from "@/config/i18n.config"
+import { useMounted } from "@/hooks/use-mounted"
 
 interface LanguageSwitcherProps {
   currentLocale: Locale
@@ -32,6 +33,7 @@ const languages: { code: Locale; name: string; flag: string }[] = [
 export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   const pathname = usePathname()
   const router = useRouter()
+  const mounted = useMounted()
 
   const handleLanguageChange = (newLocale: Locale) => {
     if (newLocale === currentLocale) return
@@ -51,6 +53,15 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   }
 
   const currentLanguage = languages.find((lang) => lang.code === currentLocale)
+
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="sm" className="gap-2" disabled>
+        <Globe className="h-4 w-4" />
+        <span className="hidden sm:inline text-xs font-medium">{currentLanguage?.flag}</span>
+      </Button>
+    )
+  }
 
   return (
     <DropdownMenu>
