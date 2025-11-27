@@ -40,6 +40,8 @@
     "speedDescription": "Convertissez km/h, mph, m/s et plus",
     "loan": "Calculatrice de Prêt",
     "loanDescription": "Calculez les paiements et l'amortissement",
+    "billSplitter": "Calculateur de Partage d'Addition",
+    "billSplitterDescription": "Divisez les dépenses de restaurant avec l'IA. Scannez votre reçu et attribuez les articles à chaque personne",
     "useCalculator": "Utiliser la Calculatrice",
     "categories": {
       "mathematics": "Mathématiques",
@@ -455,6 +457,120 @@
     "metadata": {
       "title": "Actualités Finance, Santé, Nutrition & Technologie | CalculaFácil",
       "description": "Restez informé avec les dernières nouvelles sur la finance, la santé, la nutrition et la technologie. Mises à jour quotidiennes de sources fiables."
+    }
+  },
+  "billSplitter": {
+    "title": "Diviseur de Note",
+    "subtitle": "Divisez les dépenses facilement avec l'IA",
+    "buttons": {
+      "back": "Retour",
+      "clearAll": "Tout Effacer",
+      "resetAssignments": "Réassigner Tout",
+      "viewSummary": "Voir le Résumé Final",
+      "backToEdit": "Retour à l'Édition",
+      "copyLink": "Copier le Lien pour Partager"
+    },
+    "welcome": {
+      "title": "Comment voulez-vous commencer?",
+      "subtitle": "Sélectionnez une option pour diviser votre note",
+      "manual": "Manuel",
+      "manualDesc": "Ajoutez des articles un par un manuellement",
+      "camera": "Prendre une Photo",
+      "cameraDesc": "Utilisez la caméra pour scanner votre facture",
+      "upload": "Joindre une Image",
+      "uploadDesc": "Sélectionnez une photo de votre appareil",
+      "tip": "Astuce: Vous pouvez scanner votre facture avec la caméra ou ajouter des articles manuellement"
+    },
+    "manual": {
+      "activated": "Mode Manuel Activé",
+      "instructions": "Utilisez les boutons \"+\" ci-dessous pour ajouter des articles et des personnes",
+      "steps": "Étape 1: Ajoutez des articles → Étape 2: Ajoutez des personnes → Étape 3: Faites glisser les articles vers les personnes"
+    },
+    "items": {
+      "title": "Articles Disponibles",
+      "total": "Total:",
+      "allAssigned": "Tous les articles ont été assignés ✓",
+      "addManually": "Ajoutez des articles manuellement avec le bouton \"+\" ci-dessous"
+    },
+    "people": {
+      "title": "Personnes",
+      "item": "article",
+      "items": "articles"
+    },
+    "summary": {
+      "title": "Résumé",
+      "totalItems": "Total d'Articles:",
+      "assignedItems": "Articles Assignés:",
+      "totalAssigned": "Total Assigné:",
+      "complete": "Division Complète!"
+    },
+    "final": {
+      "title": "Résumé Final",
+      "subtitle": "Division des dépenses terminée",
+      "debtTable": "Table des Dettes",
+      "seeDetails": "Voir les détails",
+      "assignedItems": "Articles assignés:",
+      "subtotal": "Sous-total:",
+      "grandTotal": "Total Général:",
+      "linkCopied": "Lien copié dans le presse-papiers! 🔗✂️\n\nToute personne qui ouvre ce lien verra directement le résumé des dépenses."
+    },
+    "info": {
+      "label": "Info:"
+    },
+    "addItemForm": {
+      "addManually": "Ajouter Article Manuellement",
+      "itemName": "Nom de l'article",
+      "price": "Prix",
+      "add": "Ajouter",
+      "cancel": "Annuler"
+    },
+    "addPersonForm": {
+      "addPerson": "Ajouter Personne",
+      "personName": "Nom de la personne",
+      "add": "Ajouter",
+      "cancel": "Annuler"
+    },
+    "personCard": {
+      "dragHere": "Glissez les articles ici",
+      "unassign": "Désassigner l'article",
+      "total": "Total:"
+    },
+    "receiptUploader": {
+      "cameraActive": "Caméra Active",
+      "positionReceipt": "Positionnez votre facture dans le cadre",
+      "capturePhoto": "Capturer la Photo",
+      "cancel": "Annuler",
+      "cameraTips": "Astuces: Assurez-vous que la facture est complète dans le cadre, avec un bon éclairage et sans ombres.",
+      "takePhoto": "1. Prenez une Photo de votre Facture",
+      "attachImage": "1. Joignez une Image de votre Facture",
+      "poweredBy": "Propulsé par Gemini AI",
+      "openWebcam": "Ouvrir la Webcam",
+      "captureYourReceipt": "Capturez votre facture en direct",
+      "selectOption": "Sélectionnez une option ci-dessus",
+      "useWebcamOrFile": "Utilisez votre webcam ou sélectionnez un fichier",
+      "clickToOpenCamera": "Cliquez pour ouvrir la caméra",
+      "cameraWillOpen": "La caméra de votre appareil s'ouvrira automatiquement",
+      "dragOrClick": "Glissez une image ou cliquez pour sélectionner",
+      "fileTypes": "PNG, JPG jusqu'à 10MB",
+      "takeAnother": "Prendre/Télécharger une autre photo",
+      "aiIntelligent": "IA Intelligente: Gemini AI peut lire n'importe quel type de facture, même avec du texte petit, flou ou dans différents formats. Beaucoup plus précis que l'OCR traditionnel!",
+      "photoTips": "Astuces pour de meilleurs résultats:",
+      "ensureGoodLighting": "Assurez un bon éclairage",
+      "keepFlat": "Gardez la facture plate et complète dans le cadre",
+      "avoidShadows": "Évitez les ombres et les reflets",
+      "focusWell": "Faites une bonne mise au point du texte",
+      "pleaseSelectImage": "Veuillez sélectionner une image",
+      "cameraAccessError": "Impossible d'accéder à la caméra.\\n\\nVérifiez que:\\n- Vous avez donné les permissions de caméra au navigateur\\n- Aucune autre application n'utilise la caméra\\n- Votre navigateur prend en charge l'API webcam",
+      "cameraNotReady": "Erreur: Caméra non prête. Réessayez.",
+      "cameraStillLoading": "Erreur: La caméra n'est pas encore prête. Attendez quelques secondes et réessayez.",
+      "captureError": "Erreur lors de la capture de la photo. Réessayez.",
+      "processingError": "Erreur lors du traitement de l'image.",
+      "preparingImage": "Préparation de l'image...",
+      "connectingAI": "Connexion à Gemini AI...",
+      "analyzingReceipt": "🤖 Analyse de la facture avec l'IA...",
+      "completed": "✅ Terminé!",
+      "takesTime": "⏱️ Cela peut prendre 5-10 secondes...",
+      "analyzing": "Analyse avec l'IA..."
     }
   }
 }

@@ -40,6 +40,8 @@
     "speedDescription": "Convierte km/h, mph, m/s y más",
     "loan": "Calculadora de Préstamo",
     "loanDescription": "Calcula cuotas y amortización",
+    "billSplitter": "Divisor de Cuenta",
+    "billSplitterDescription": "Divide gastos de restaurantes con IA. Escanea tu factura y asigna items a cada persona",
     "useCalculator": "Usar calculadora",
     "categories": {
       "mathematics": "Matemáticas",
@@ -457,6 +459,120 @@
     "metadata": {
       "title": "Noticias de Finanzas, Salud, Nutrición y Tecnología | CalculaFácil",
       "description": "Mantente informado con las últimas noticias sobre finanzas, salud, nutrición y tecnología. Actualizaciones diarias de fuentes confiables."
+    }
+  },
+  "billSplitter": {
+    "title": "Divisor de Cuenta",
+    "subtitle": "Divide gastos fácilmente con IA",
+    "buttons": {
+      "back": "Volver",
+      "clearAll": "Limpiar Todo",
+      "resetAssignments": "Reasignar Todo",
+      "viewSummary": "Ver Resumen Final",
+      "backToEdit": "Volver a Editar",
+      "copyLink": "Copiar Link para Compartir"
+    },
+    "welcome": {
+      "title": "¿Cómo deseas comenzar?",
+      "subtitle": "Selecciona una opción para dividir tu cuenta",
+      "manual": "Manual",
+      "manualDesc": "Agrega items uno por uno manualmente",
+      "camera": "Tomar Foto",
+      "cameraDesc": "Usa la cámara para escanear tu factura",
+      "upload": "Adjuntar Imagen",
+      "uploadDesc": "Selecciona una foto de tu dispositivo",
+      "tip": "Consejo: Puedes escanear tu factura con la cámara o agregar items manualmente"
+    },
+    "manual": {
+      "activated": "Modo Manual Activado",
+      "instructions": "Usa los botones \"+\" debajo para agregar items y personas",
+      "steps": "Paso 1: Agrega items → Paso 2: Agrega personas → Paso 3: Arrastra items a personas"
+    },
+    "items": {
+      "title": "Items Disponibles",
+      "total": "Total:",
+      "allAssigned": "Todos los items han sido asignados ✓",
+      "addManually": "Agrega items manualmente con el botón \"+\" debajo"
+    },
+    "people": {
+      "title": "Personas",
+      "item": "item",
+      "items": "items"
+    },
+    "summary": {
+      "title": "Resumen",
+      "totalItems": "Total Items:",
+      "assignedItems": "Items Asignados:",
+      "totalAssigned": "Total Asignado:",
+      "complete": "¡División Completa!"
+    },
+    "final": {
+      "title": "Resumen Final",
+      "subtitle": "División de gastos completada",
+      "debtTable": "Tabla de Deudas",
+      "seeDetails": "Ver detalles",
+      "assignedItems": "Items asignados:",
+      "subtotal": "Subtotal:",
+      "grandTotal": "Total General:",
+      "linkCopied": "¡Link copiado al portapapeles! 🔗✂️\\n\\nCualquiera que abra este link verá directamente el resumen de gastos."
+    },
+    "info": {
+      "label": "Info:"
+    },
+    "addItemForm": {
+      "addManually": "Agregar Item Manualmente",
+      "itemName": "Nombre del item",
+      "price": "Precio",
+      "add": "Agregar",
+      "cancel": "Cancelar"
+    },
+    "addPersonForm": {
+      "addPerson": "Agregar Persona",
+      "personName": "Nombre de la persona",
+      "add": "Agregar",
+      "cancel": "Cancelar"
+    },
+    "personCard": {
+      "dragHere": "Arrastra items aquí",
+      "unassign": "Desasignar item",
+      "total": "Total:"
+    },
+    "receiptUploader": {
+      "cameraActive": "Cámara Activa",
+      "positionReceipt": "Posiciona tu factura en el encuadre",
+      "capturePhoto": "Capturar Foto",
+      "cancel": "Cancelar",
+      "cameraTips": "Tips: Asegúrate de que la factura esté completa dentro del encuadre, con buena iluminación y sin sombras.",
+      "takePhoto": "1. Toma una Foto de tu Factura",
+      "attachImage": "1. Adjunta una Imagen de tu Factura",
+      "poweredBy": "Powered by Gemini AI",
+      "openWebcam": "Abrir Webcam",
+      "captureYourReceipt": "Captura tu factura en vivo",
+      "selectOption": "Selecciona una opción arriba",
+      "useWebcamOrFile": "Usa tu webcam o selecciona un archivo",
+      "clickToOpenCamera": "Haz click para abrir la cámara",
+      "cameraWillOpen": "Se abrirá la cámara de tu dispositivo automáticamente",
+      "dragOrClick": "Arrastra una imagen o haz click para seleccionar",
+      "fileTypes": "PNG, JPG hasta 10MB",
+      "takeAnother": "Tomar/Subir otra foto",
+      "aiIntelligent": "IA Inteligente: Gemini AI puede leer cualquier tipo de factura, incluso con texto pequeño, borroso o en diferentes formatos. ¡Mucho más preciso que OCR tradicional!",
+      "photoTips": "Tips para mejores resultados:",
+      "ensureGoodLighting": "Asegura buena iluminación",
+      "keepFlat": "Mantén la factura plana y completa en el encuadre",
+      "avoidShadows": "Evita sombras y reflejos",
+      "focusWell": "Enfoca bien el texto",
+      "pleaseSelectImage": "Por favor selecciona una imagen",
+      "cameraAccessError": "No se pudo acceder a la cámara.\\n\\nVerifica que:\\n- Has dado permisos de cámara al navegador\\n- No hay otra aplicación usando la cámara\\n- Tu navegador soporta la API de webcam",
+      "cameraNotReady": "Error: Cámara no lista. Inténtalo de nuevo.",
+      "cameraStillLoading": "Error: La cámara aún no está lista. Espera unos segundos e inténtalo de nuevo.",
+      "captureError": "Error al capturar la foto. Inténtalo de nuevo.",
+      "processingError": "Error al procesar la imagen.",
+      "preparingImage": "Preparando imagen...",
+      "connectingAI": "Conectando con Gemini AI...",
+      "analyzingReceipt": "🤖 Analizando factura con IA...",
+      "completed": "✅ ¡Completado!",
+      "takesTime": "⏱️ Esto puede tomar 5-10 segundos...",
+      "analyzing": "Analizando con IA..."
     }
   }
 }

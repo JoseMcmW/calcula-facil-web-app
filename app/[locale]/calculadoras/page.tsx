@@ -112,6 +112,13 @@ const calculadoras: Calculadora[] = [
     icon: PieChart,
     categoryKey: "finance",
   },
+  {
+    id: "divisor-de-cuenta",
+    titleKey: "billSplitter",
+    descriptionKey: "billSplitterDescription",
+    icon: DollarSign,
+    categoryKey: "utilities",
+  },
 ]
 
 export async function generateMetadata({
