@@ -135,15 +135,6 @@ export default async function NoticiasPage({
         </div>
       </section>
 
-      {/* Aviso de idioma para FR e IT */}
-      {(locale === "fr" || locale === "it") && dict.noticias.languageNotice && (
-        <section className="container mx-auto px-4 pt-4">
-          <div className="mx-auto max-w-3xl rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-200">
-            {dict.noticias.languageNotice}
-          </div>
-        </section>
-      )}
-
       {/* Filtros por categoría */}
       <section className="container mx-auto px-4 py-8">
         <NewsFilters locale={locale} baseUrl={baseUrl} dict={dict} />
