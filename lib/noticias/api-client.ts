@@ -10,12 +10,14 @@ import type {
 } from "./types"
 
 // Mapeo de idiomas
+// NOTA: NewsData.io plan gratuito solo soporta algunos idiomas
+// Para idiomas no soportados, usamos inglés como fallback
 const LOCALE_TO_LANGUAGE: Record<string, string> = {
   es: "es",
   en: "en",
   pt: "pt",
-  fr: "fr",
-  it: "it",
+  fr: "en", // Fallback a inglés (francés no disponible en plan gratuito)
+  it: "en", // Fallback a inglés (italiano no disponible en plan gratuito)
 }
 
 // Cache simple en memoria (2 horas)
