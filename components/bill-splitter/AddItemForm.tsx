@@ -7,9 +7,10 @@ import { Input } from '@/components/ui/input';
 
 interface AddItemFormProps {
   onAdd: (name: string, price: number) => void;
+  dictionary?: Record<string, any>;
 }
 
-export default function AddItemForm({ onAdd }: AddItemFormProps) {
+export default function AddItemForm({ onAdd, dictionary }: AddItemFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
@@ -32,15 +33,15 @@ export default function AddItemForm({ onAdd }: AddItemFormProps) {
         onClick={() => setIsOpen(true)}
       >
         <Plus className="w-4 h-4 mr-2" />
-        Agregar Item Manualmente
+        {dictionary?.billSplitter?.addItemForm?.addManually || 'Agregar Item Manualmente'}
       </Button>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-3 p-3 border rounded-lg space-y-2">
+    <form onSubmit={handleSubmit} className="mt-3 p-2 sm:p-3 border rounded-lg space-y-2">
       <Input
-        placeholder="Nombre del item"
+        placeholder={dictionary?.billSplitter?.addItemForm?.itemName || 'Nombre del item'}
         value={name}
         onChange={(e) => setName(e.target.value)}
         autoFocus
@@ -48,25 +49,26 @@ export default function AddItemForm({ onAdd }: AddItemFormProps) {
       <Input
         type="number"
         step="0.01"
-        placeholder="Precio"
+        placeholder={dictionary?.billSplitter?.addItemForm?.price || 'Precio'}
         value={price}
         onChange={(e) => setPrice(e.target.value)}
       />
       <div className="flex gap-2">
-        <Button type="submit" size="sm" className="flex-1">
-          Agregar
+        <Button type="submit" size="sm" className="flex-1 text-xs sm:text-sm">
+          {dictionary?.billSplitter?.addItemForm?.add || 'Agregar'}
         </Button>
         <Button 
           type="button" 
           variant="outline" 
           size="sm"
+          className="text-xs sm:text-sm"
           onClick={() => {
             setIsOpen(false);
             setName('');
             setPrice('');
           }}
         >
-          Cancelar
+          {dictionary?.billSplitter?.addItemForm?.cancel || 'Cancelar'}
         </Button>
       </div>
     </form>

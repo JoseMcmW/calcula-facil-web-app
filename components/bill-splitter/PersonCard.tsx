@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Person, ReceiptItem } from '@/types/bill-splitter';
 import { User, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/bill-splitter/formatNumber';
 
 interface PersonCardProps {
   person: Person;
@@ -12,9 +13,10 @@ interface PersonCardProps {
   total: number;
   onRemove: (id: string) => void;
   onUnassignItem: (itemId: string) => void;
+  dictionary?: Record<string, any>;
 }
 
-export default function PersonCard({ person, items, total, onRemove, onUnassignItem }: PersonCardProps) {
+export default function PersonCard({ person, items, total, onRemove, onUnassignItem, dictionary }: PersonCardProps) {
   const { setNodeRef, isOver } = useDroppable({
     id: person.id,
   });
@@ -23,7 +25,7 @@ export default function PersonCard({ person, items, total, onRemove, onUnassignI
     <motion.div
       ref={setNodeRef}
       className={`
-        p-4 rounded-lg border-2 transition-all
+        p-3 sm:p-4 rounded-lg border-2 transition-all
         ${isOver ? 'border-primary bg-primary/10 shadow-lg' : 'border-border bg-card'}
       `}
       initial={{ scale: 1 }}
@@ -33,10 +35,10 @@ export default function PersonCard({ person, items, total, onRemove, onUnassignI
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded-full flex items-center justify-center text-white"
+            className="w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white"
             style={{ backgroundColor: person.color }}
           >
-            <User className="w-4 h-4" />
+            <User className="w-3 h-3 sm:w-4 sm:h-4" />
           </div>
           <h3 className="font-semibold">{person.name}</h3>
         </div>
@@ -50,21 +52,21 @@ export default function PersonCard({ person, items, total, onRemove, onUnassignI
         </Button>
       </div>
 
-      <div className="space-y-2 mb-3 min-h-[60px]">
+      <div className="space-y-1 sm:space-y-2 mb-3 min-h-[60px]">
         {items.length === 0 ? (
           <p className="text-sm text-muted-foreground italic">
-            Arrastra items aquí
+            {dictionary?.billSplitter?.personCard?.dragHere || 'Arrastra items aquí'}
           </p>
         ) : (
           items.map(item => (
             <div key={item.id} className="flex justify-between items-center text-sm group">
               <span className="flex-1">{item.name}</span>
               <div className="flex items-center gap-2">
-                <span className="font-medium">${item.price.toFixed(2)}</span>
+                <span className="font-medium">${formatCurrency(item.price)}</span>
                 <button
                   onClick={() => onUnassignItem(item.id)}
                   className="opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity p-0.5 hover:bg-destructive/10 rounded"
-                  title="Desasignar item"
+                  title={dictionary?.billSplitter?.personCard?.unassign || 'Desasignar item'}
                 >
                   <X className="w-3 h-3 text-destructive" />
                 </button>
@@ -76,7 +78,7 @@ export default function PersonCard({ person, items, total, onRemove, onUnassignI
 
       <div className="pt-3 border-t">
         <div className="flex justify-between items-center">
-          <span className="font-semibold">Total:</span>
+          <span className="font-semibold">{dictionary?.billSplitter?.personCard?.total || 'Total:'}</span>
           <motion.span 
             className="text-lg font-bold"
             key={total}
@@ -84,7 +86,7 @@ export default function PersonCard({ person, items, total, onRemove, onUnassignI
             animate={{ scale: 1, color: 'inherit' }}
             transition={{ duration: 0.3 }}
           >
-            ${total.toFixed(2)}
+            ${formatCurrency(total)}
           </motion.span>
         </div>
       </div>

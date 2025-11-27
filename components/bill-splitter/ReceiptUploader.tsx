@@ -9,9 +9,10 @@ interface ReceiptUploaderProps {
   onScan: (result: any) => void;
   isScanning: boolean;
   mode: 'camera' | 'upload';
+  dictionary?: Record<string, any>;
 }
 
-export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUploaderProps) {
+export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }: ReceiptUploaderProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -71,7 +72,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
       }, 100);
     } catch (error) {
       console.error('❌ Error accediendo a la cámara:', error);
-      alert('No se pudo acceder a la cámara.\n\nVerifica que:\n- Has dado permisos de cámara al navegador\n- No hay otra aplicación usando la cámara\n- Tu navegador soporta la API de webcam');
+      alert(dictionary?.billSplitter?.receiptUploader?.cameraAccessError || 'No se pudo acceder a la cámara.\n\nVerifica que:\n- Has dado permisos de cámara al navegador\n- No hay otra aplicación usando la cámara\n- Tu navegador soporta la API de webcam');
     }
   };
 
@@ -88,7 +89,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
     
     if (!videoRef.current || !canvasRef.current) {
       console.error('❌ Refs no disponibles');
-      alert('Error: Cámara no lista. Inténtalo de nuevo.');
+      alert(dictionary?.billSplitter?.receiptUploader?.cameraNotReady || 'Error: Cámara no lista. Inténtalo de nuevo.');
       return;
     }
 
@@ -98,7 +99,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
     // Verificar que el video tenga dimensiones
     if (video.videoWidth === 0 || video.videoHeight === 0) {
       console.error('❌ Video no tiene dimensiones');
-      alert('Error: La cámara aún no está lista. Espera unos segundos e inténtalo de nuevo.');
+      alert(dictionary?.billSplitter?.receiptUploader?.cameraStillLoading || 'Error: La cámara aún no está lista. Espera unos segundos e inténtalo de nuevo.');
       return;
     }
     
@@ -120,12 +121,12 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
           handleFileSelect(file);
         } else {
           console.error('❌ No se pudo crear blob');
-          alert('Error al capturar la foto. Inténtalo de nuevo.');
+          alert(dictionary?.billSplitter?.receiptUploader?.captureError || 'Error al capturar la foto. Inténtalo de nuevo.');
         }
       }, 'image/jpeg', 0.95);
     } else {
       console.error('❌ No se pudo obtener contexto 2D');
-      alert('Error al procesar la imagen.');
+      alert(dictionary?.billSplitter?.receiptUploader?.processingError || 'Error al procesar la imagen.');
     }
   };
 
@@ -133,7 +134,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
     try {
       setIsProcessing(true);
       setProgress(10);
-      setLoadingMessage('Preparando imagen...');
+      setLoadingMessage(dictionary?.billSplitter?.receiptUploader?.preparingImage || 'Preparando imagen...');
       
       // Leer la imagen como URL para preview
       const reader = new FileReader();
@@ -146,7 +147,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
       const imageBase64 = await fileToBase64(file);
       
       setProgress(30);
-      setLoadingMessage('Conectando con Gemini AI...');
+      setLoadingMessage(dictionary?.billSplitter?.receiptUploader?.connectingAI || 'Conectando con Gemini AI...');
 
       // Llamar a la API de Gemini
       const response = await fetch('/api/analyze-receipt', {
@@ -161,7 +162,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
       });
 
       setProgress(70);
-      setLoadingMessage('🤖 Analizando factura con IA...');
+      setLoadingMessage(dictionary?.billSplitter?.receiptUploader?.analyzingReceipt || '🤖 Analizando factura con IA...');
 
       const data = await response.json();
 
@@ -171,7 +172,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
 
       console.log('✅ Análisis completado con IA:', data);
       setProgress(100);
-      setLoadingMessage('✅ ¡Completado!');
+      setLoadingMessage(dictionary?.billSplitter?.receiptUploader?.completed || '✅ ¡Completado!');
 
       // Enviar resultado
       setTimeout(() => {
@@ -188,7 +189,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
       setIsProcessing(false);
       onScan({ 
         error: 'Error al procesar la imagen',
-        message: error.message || 'No se pudo analizar la factura con IA. Intenta con otra imagen o agrega los items manualmente.',
+        message: error.message || dictionary?.billSplitter?.receiptUploader?.analyzing || 'No se pudo analizar la factura con IA. Intenta con otra imagen o agrega los items manualmente.',
         details: error.message
       });
     }
@@ -209,7 +210,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
 
   const handleFileSelect = (file: File) => {
     if (!file.type.startsWith('image/')) {
-      alert('Por favor selecciona una imagen');
+      alert(dictionary?.billSplitter?.receiptUploader?.pleaseSelectImage || 'Por favor selecciona una imagen');
       return;
     }
 
@@ -250,9 +251,9 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
           <div>
             <h2 className="text-xl font-semibold flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
-              Cámara Activa
+              {dictionary?.billSplitter?.receiptUploader?.cameraActive || 'Cámara Activa'}
             </h2>
-            <p className="text-sm text-muted-foreground mt-1">Posiciona tu factura en el encuadre</p>
+            <p className="text-sm text-muted-foreground mt-1">{dictionary?.billSplitter?.receiptUploader?.positionReceipt || 'Posiciona tu factura en el encuadre'}</p>
           </div>
           <Button variant="ghost" size="icon" onClick={stopWebcam}>
             <X className="w-5 h-5" />
@@ -279,16 +280,16 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
           <div className="flex gap-2">
             <Button onClick={capturePhoto} className="flex-1" size="lg">
               <Camera className="w-5 h-5 mr-2" />
-              📸 Capturar Foto
+              {dictionary?.billSplitter?.receiptUploader?.capturePhoto || '📸 Capturar Foto'}
             </Button>
             <Button onClick={stopWebcam} variant="outline" size="lg">
-              Cancelar
+              {dictionary?.billSplitter?.receiptUploader?.cancel || 'Cancelar'}
             </Button>
           </div>
 
           <div className="p-3 bg-blue-50 dark:bg-blue-950/50 rounded-lg border border-blue-200 dark:border-blue-800">
             <p className="text-xs text-blue-800 dark:text-blue-200">
-              💡 <strong>Tips:</strong> Asegúrate de que la factura esté completa dentro del encuadre, con buena iluminación y sin sombras.
+              💡 <strong>{dictionary?.billSplitter?.receiptUploader?.cameraTips?.split(':')[0] || 'Tips'}:</strong> {dictionary?.billSplitter?.receiptUploader?.cameraTips?.split(':')[1]?.trim() || 'Asegúrate de que la factura esté completa dentro del encuadre, con buena iluminación y sin sombras.'}
             </p>
           </div>
         </div>
@@ -300,13 +301,13 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
 
   return (
     <Card className="p-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-4 flex-wrap">
         <h2 className="text-xl font-semibold">
-          {mode === 'camera' ? '1. Toma una Foto de tu Factura' : '1. Adjunta una Imagen de tu Factura'}
+          {mode === 'camera' ? (dictionary?.billSplitter?.receiptUploader?.takePhoto || '1. Toma una Foto de tu Factura') : (dictionary?.billSplitter?.receiptUploader?.attachImage || '1. Adjunta una Imagen de tu Factura')}
         </h2>
         <div className="flex items-center gap-2 text-xs bg-gradient-to-r from-purple-500/10 to-blue-500/10 px-3 py-1 rounded-full border border-purple-500/20">
           <Sparkles className="w-3 h-3 text-purple-500" />
-          <span className="font-medium text-purple-600 dark:text-purple-400">Powered by Gemini AI</span>
+          <span className="font-medium text-purple-600 dark:text-purple-400">{dictionary?.billSplitter?.receiptUploader?.poweredBy || 'Powered by Gemini AI'}</span>
         </div>
       </div>
       
@@ -322,8 +323,8 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
                 className="w-full h-auto py-6 flex flex-col gap-2"
               >
                 <Video className="w-10 h-10" />
-                <span className="font-semibold text-lg">Abrir Webcam</span>
-                <span className="text-xs opacity-90">Captura tu factura en vivo</span>
+                <span className="font-semibold text-lg">{dictionary?.billSplitter?.receiptUploader?.openWebcam || 'Abrir Webcam'}</span>
+                <span className="text-xs opacity-90">{dictionary?.billSplitter?.receiptUploader?.captureYourReceipt || 'Captura tu factura en vivo'}</span>
               </Button>
             </div>
           )}
@@ -378,7 +379,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
                 
                 <div>
                   <p className="text-lg font-semibold text-primary mb-2">
-                    {loadingMessage || 'Analizando con IA...'}
+                    {loadingMessage || (dictionary?.billSplitter?.receiptUploader?.analyzing || 'Analizando con IA...')}
                   </p>
                   {progress > 0 && (
                     <div className="w-full max-w-xs mx-auto">
@@ -393,8 +394,8 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
                       <p className="text-sm text-muted-foreground mt-2 font-medium">{progress}%</p>
                     </div>
                   )}
-                  <p className="text-xs text-muted-foreground mt-3">
-                    ⏱️ Esto puede tomar 5-10 segundos...
+                   <p className="text-xs text-muted-foreground mt-3">
+                     {dictionary?.billSplitter?.receiptUploader?.takesTime || '⏱️ Esto puede tomar 5-10 segundos...'}
                   </p>
                 </div>
               </div>
@@ -405,10 +406,10 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
                     <Camera className="w-12 h-12 mx-auto text-muted-foreground" />
                     <div>
                       <p className="font-medium text-lg">
-                        Selecciona una opción arriba
+                        {dictionary?.billSplitter?.receiptUploader?.selectOption || 'Selecciona una opción arriba'}
                       </p>
                       <p className="text-sm text-muted-foreground mt-2">
-                        Usa tu webcam o selecciona un archivo
+                        {dictionary?.billSplitter?.receiptUploader?.useWebcamOrFile || 'Usa tu webcam o selecciona un archivo'}
                       </p>
                     </div>
                   </>
@@ -420,10 +421,10 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
                     </div>
                     <div>
                       <p className="font-medium text-lg">
-                        📸 Haz click para abrir la cámara
+                        {dictionary?.billSplitter?.receiptUploader?.clickToOpenCamera || '📸 Haz click para abrir la cámara'}
                       </p>
                       <p className="text-sm text-muted-foreground mt-2">
-                        Se abrirá la cámara de tu dispositivo automáticamente
+                        {dictionary?.billSplitter?.receiptUploader?.cameraWillOpen || 'Se abrirá la cámara de tu dispositivo automáticamente'}
                       </p>
                     </div>
                   </>
@@ -432,10 +433,10 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
                     <Upload className="w-12 h-12 mx-auto text-muted-foreground" />
                     <div>
                       <p className="font-medium">
-                        Arrastra una imagen o haz click para seleccionar
+                        {dictionary?.billSplitter?.receiptUploader?.dragOrClick || 'Arrastra una imagen o haz click para seleccionar'}
                       </p>
                       <p className="text-sm text-muted-foreground mt-1">
-                        PNG, JPG hasta 10MB
+                        {dictionary?.billSplitter?.receiptUploader?.fileTypes || 'PNG, JPG hasta 10MB'}
                       </p>
                     </div>
                   </>
@@ -482,7 +483,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
             disabled={isProcessing}
             className="w-full"
           >
-            Tomar/Subir otra foto
+            {dictionary?.billSplitter?.receiptUploader?.takeAnother || 'Tomar/Subir otra foto'}
           </Button>
         </div>
       )}
@@ -492,8 +493,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
           <div className="flex items-start gap-2">
             <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
             <p className="text-xs text-purple-800 dark:text-purple-200">
-              <strong>IA Inteligente:</strong> Gemini AI puede leer cualquier tipo de factura, incluso con texto pequeño, 
-              borroso o en diferentes formatos. ¡Mucho más preciso que OCR tradicional!
+              <strong>{dictionary?.billSplitter?.receiptUploader?.aiIntelligent?.split(':')[0] || 'IA Inteligente'}:</strong> {dictionary?.billSplitter?.receiptUploader?.aiIntelligent?.split(':')[1]?.trim() || 'Gemini AI puede leer cualquier tipo de factura, incluso con texto pequeño, borroso o en diferentes formatos. ¡Mucho más preciso que OCR tradicional!'}
             </p>
           </div>
         </div>
@@ -503,12 +503,12 @@ export default function ReceiptUploader({ onScan, isScanning, mode }: ReceiptUpl
             <div className="flex items-start gap-2">
               <Camera className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
               <div className="text-xs text-blue-800 dark:text-blue-200 space-y-1">
-                <p><strong>📸 Tips para mejores resultados:</strong></p>
+                <p><strong>{dictionary?.billSplitter?.receiptUploader?.photoTips || '📸 Tips para mejores resultados'}:</strong></p>
                 <ul className="list-disc list-inside space-y-0.5 ml-2">
-                  <li>Asegura buena iluminación</li>
-                  <li>Mantén la factura plana y completa en el encuadre</li>
-                  <li>Evita sombras y reflejos</li>
-                  <li>Enfoca bien el texto</li>
+                  <li>{dictionary?.billSplitter?.receiptUploader?.ensureGoodLighting || 'Asegura buena iluminación'}</li>
+                  <li>{dictionary?.billSplitter?.receiptUploader?.keepFlat || 'Mantén la factura plana y completa en el encuadre'}</li>
+                  <li>{dictionary?.billSplitter?.receiptUploader?.avoidShadows || 'Evita sombras y reflejos'}</li>
+                  <li>{dictionary?.billSplitter?.receiptUploader?.focusWell || 'Enfoca bien el texto'}</li>
                 </ul>
               </div>
             </div>
