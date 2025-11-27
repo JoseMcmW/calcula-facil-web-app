@@ -20,6 +20,7 @@ const calculadoras = [
   'propina',
   'velocidad',
   'prestamo',
+  'divisor-de-cuenta',
 ]
 
 // Páginas estáticas (sin calculadoras)
