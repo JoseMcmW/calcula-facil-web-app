@@ -19,6 +19,7 @@ import { CalculadoraCalorias } from "@/components/calculadoras/calculadora-calor
 import { CalculadoraPropina } from "@/components/calculadoras/calculadora-propina"
 import { CalculadoraVelocidad } from "@/components/calculadoras/calculadora-velocidad"
 import { CalculadoraPrestamo } from "@/components/calculadoras/calculadora-prestamo"
+import { CalculadoraDivisorCuenta } from "@/components/calculadoras/calculadora-divisor-cuenta"
 import { CalculatorSchema, BreadcrumbSchema } from "@/components/structured-data"
 import type { Metadata } from "next"
 import { getDictionary } from "@/lib/getDictionary"
@@ -87,6 +88,11 @@ const calculadoras = {
     titleKey: "loan",
     descriptionKey: "loanDescription",
     componente: CalculadoraPrestamo,
+  },
+  "divisor-de-cuenta": {
+    titleKey: "billSplitter",
+    descriptionKey: "billSplitterDescription",
+    componente: CalculadoraDivisorCuenta,
   },
 }
 
