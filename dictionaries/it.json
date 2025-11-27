@@ -40,6 +40,8 @@
     "speedDescription": "Converti km/h, mph, m/s e altro",
     "loan": "Calcolatore di Prestito",
     "loanDescription": "Calcola rate e ammortamento",
+    "billSplitter": "Divisore di Conto",
+    "billSplitterDescription": "Dividi le spese del ristorante con l'IA. Scansiona lo scontrino e assegna articoli a ogni persona",
     "useCalculator": "Usa il calcolatore",
     "categories": {
       "mathematics": "Matematica",

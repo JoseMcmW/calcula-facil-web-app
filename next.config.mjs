@@ -3,9 +3,23 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Ensure ads.txt is properly served from public directory
   experimental: {
     scrollRestoration: false,
+  },
+  // Silenciar warning de webpack en Turbopack
+  turbopack: {},
+  // Webpack configuration for canvas (server-side only)
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      // Don't bundle server-only packages on client side
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        canvas: false,
+        'pdf.js-extract': false,
+        mindee: false,
+      };
+    }
+    return config;
   },
   // 301 redirects for URL canonicalization (SEO)
   async redirects() {

@@ -40,6 +40,8 @@
     "speedDescription": "Convert km/h, mph, m/s and more",
     "loan": "Loan Calculator",
     "loanDescription": "Calculate payments and amortization",
+    "billSplitter": "Bill Splitter",
+    "billSplitterDescription": "Split restaurant bills with AI. Scan your receipt and assign items to each person",
     "useCalculator": "Use Calculator",
     "categories": {
       "mathematics": "Mathematics",
