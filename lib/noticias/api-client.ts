@@ -26,6 +26,65 @@ interface CacheEntry {
 
 const cache = new Map<string, CacheEntry>()
 const CACHE_DURATION = 2 * 60 * 60 * 1000 // 2 horas en ms
+const CACHE_DURATION_ON_ERROR = 15 * 60 * 1000 // 15 minutos en caso de error
+
+// Rate limiting: delay entre requests
+let lastRequestTime = 0
+const MIN_REQUEST_INTERVAL = 1000 // 1 segundo entre requests
+
+/**
+ * Añade un delay para evitar rate limits
+ */
+async function waitForRateLimit() {
+  const now = Date.now()
+  const timeSinceLastRequest = now - lastRequestTime
+
+  if (timeSinceLastRequest < MIN_REQUEST_INTERVAL) {
+    const waitTime = MIN_REQUEST_INTERVAL - timeSinceLastRequest
+    await new Promise(resolve => setTimeout(resolve, waitTime))
+  }
+
+  lastRequestTime = Date.now()
+}
+
+/**
+ * Retry con exponential backoff para manejar errores 429
+ */
+async function fetchWithRetry(
+  url: string,
+  maxRetries = 3
+): Promise<Response> {
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      await waitForRateLimit()
+
+      const response = await fetch(url, {
+        next: { revalidate: 7200 }, // Revalidar cada 2 horas
+      })
+
+      // Si es 429 (rate limit), esperar y reintentar
+      if (response.status === 429) {
+        const waitTime = Math.pow(2, attempt) * 2000 // 2s, 4s, 8s
+        console.warn(`⚠️ Rate limit hit (429). Retrying in ${waitTime}ms (attempt ${attempt + 1}/${maxRetries})`)
+
+        if (attempt < maxRetries - 1) {
+          await new Promise(resolve => setTimeout(resolve, waitTime))
+          continue
+        }
+      }
+
+      return response
+    } catch (error) {
+      if (attempt === maxRetries - 1) throw error
+
+      const waitTime = Math.pow(2, attempt) * 1000
+      console.warn(`⚠️ Request failed. Retrying in ${waitTime}ms (attempt ${attempt + 1}/${maxRetries})`)
+      await new Promise(resolve => setTimeout(resolve, waitTime))
+    }
+  }
+
+  throw new Error('Max retries exceeded')
+}
 
 /**
  * Obtiene noticias de NewsData.io con caché
@@ -78,12 +137,21 @@ export async function getNews({
 
     const url = `https://newsdata.io/api/1/latest?${params.toString()}`
 
-    const response = await fetch(url, {
-      next: { revalidate: 7200 }, // Revalidar cada 2 horas
-    })
+    // Usar fetchWithRetry para manejar rate limits
+    const response = await fetchWithRetry(url)
 
     if (!response.ok) {
       console.error(`❌ NewsData API error: ${response.status}`)
+
+      // Si es 429, cachear resultado vacío por 15 minutos para evitar spam
+      if (response.status === 429) {
+        console.warn(`⚠️ Rate limit - caching empty result for ${CACHE_DURATION_ON_ERROR / 60000} minutes`)
+        cache.set(cacheKey, {
+          data: [],
+          timestamp: Date.now() - (CACHE_DURATION - CACHE_DURATION_ON_ERROR), // Expira en 15 min
+        })
+      }
+
       return { articles: [] }
     }
 
@@ -111,6 +179,7 @@ export async function getNews({
 
 /**
  * Obtiene noticias de todas las categorías
+ * IMPORTANTE: Hace requests secuenciales con delay para evitar rate limits
  */
 export async function getAllCategoriesNews(
   locale: string = "es"
@@ -122,12 +191,14 @@ export async function getAllCategoriesNews(
     "technology",
   ]
 
-  const results = await Promise.all(
-    categories.map(async (category) => {
-      const { articles } = await getNews({ category, locale, limit: 10 })
-      return { category, articles }
-    })
-  )
+  // Hacer requests secuencialmente para evitar rate limits
+  // En lugar de Promise.all que hace todo en paralelo
+  const results: Array<{ category: NoticiaCategoria; articles: NewsDataArticle[] }> = []
+
+  for (const category of categories) {
+    const { articles } = await getNews({ category, locale, limit: 10 })
+    results.push({ category, articles })
+  }
 
   return results.reduce(
     (acc, { category, articles }) => {
