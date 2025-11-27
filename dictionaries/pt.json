@@ -458,5 +458,119 @@
       "title": "Notícias de Finanças, Saúde, Nutrição e Tecnologia | CalculaFácil",
       "description": "Mantenha-se informado com as últimas notícias sobre finanças, saúde, nutrição e tecnologia. Atualizações diárias de fontes confiáveis."
     }
+  },
+  "billSplitter": {
+    "title": "Divisor de Conta",
+    "subtitle": "Divida despesas facilmente com IA",
+    "buttons": {
+      "back": "Voltar",
+      "clearAll": "Limpar Tudo",
+      "resetAssignments": "Reatribuir Tudo",
+      "viewSummary": "Ver Resumo Final",
+      "backToEdit": "Voltar a Editar",
+      "copyLink": "Copiar Link para Compartilhar"
+    },
+    "welcome": {
+      "title": "Como você quer começar?",
+      "subtitle": "Selecione uma opção para dividir sua conta",
+      "manual": "Manual",
+      "manualDesc": "Adicione itens um por um manualmente",
+      "camera": "Tirar Foto",
+      "cameraDesc": "Use a câmera para escanear seu recibo",
+      "upload": "Anexar Imagem",
+      "uploadDesc": "Selecione uma foto do seu dispositivo",
+      "tip": "Dica: Você pode escanear seu recibo com a câmera ou adicionar itens manualmente"
+    },
+    "manual": {
+      "activated": "Modo Manual Ativado",
+      "instructions": "Use os botões \"+\" abaixo para adicionar itens e pessoas",
+      "steps": "Passo 1: Adicione itens → Passo 2: Adicione pessoas → Passo 3: Arraste itens para pessoas"
+    },
+    "items": {
+      "title": "Itens Disponíveis",
+      "total": "Total:",
+      "allAssigned": "Todos os itens foram atribuídos ✓",
+      "addManually": "Adicione itens manualmente com o botão \"+\" abaixo"
+    },
+    "people": {
+      "title": "Pessoas",
+      "item": "item",
+      "items": "itens"
+    },
+    "summary": {
+      "title": "Resumo",
+      "totalItems": "Total de Itens:",
+      "assignedItems": "Itens Atribuídos:",
+      "totalAssigned": "Total Atribuído:",
+      "complete": "Divisão Completa!"
+    },
+    "final": {
+      "title": "Resumo Final",
+      "subtitle": "Divisão de despesas concluída",
+      "debtTable": "Tabela de Dívidas",
+      "seeDetails": "Ver detalhes",
+      "assignedItems": "Itens atribuídos:",
+      "subtotal": "Subtotal:",
+      "grandTotal": "Total Geral:",
+      "linkCopied": "Link copiado para a área de transferência! 🔗✂️\\n\\nQualquer pessoa que abrir este link verá o resumo de despesas diretamente."
+    },
+    "info": {
+      "label": "Info:"
+    },
+    "addItemForm": {
+      "addManually": "Adicionar Item Manualmente",
+      "itemName": "Nome do item",
+      "price": "Preço",
+      "add": "Adicionar",
+      "cancel": "Cancelar"
+    },
+    "addPersonForm": {
+      "addPerson": "Adicionar Pessoa",
+      "personName": "Nome da pessoa",
+      "add": "Adicionar",
+      "cancel": "Cancelar"
+    },
+    "personCard": {
+      "dragHere": "Arraste itens aqui",
+      "unassign": "Desatribuir item",
+      "total": "Total:"
+    },
+    "receiptUploader": {
+      "cameraActive": "Câmera Ativa",
+      "positionReceipt": "Posicione seu recibo no enquadramento",
+      "capturePhoto": "Capturar Foto",
+      "cancel": "Cancelar",
+      "cameraTips": "Dicas: Certifique-se de que o recibo esteja completo dentro do enquadramento, com boa iluminação e sem sombras.",
+      "takePhoto": "1. Tire uma Foto do seu Recibo",
+      "attachImage": "1. Anexe uma Imagem do seu Recibo",
+      "poweredBy": "Powered by Gemini AI",
+      "openWebcam": "Abrir Webcam",
+      "captureYourReceipt": "Capture seu recibo ao vivo",
+      "selectOption": "Selecione uma opção acima",
+      "useWebcamOrFile": "Use sua webcam ou selecione um arquivo",
+      "clickToOpenCamera": "Clique para abrir a câmera",
+      "cameraWillOpen": "A câmera do seu dispositivo abrirá automaticamente",
+      "dragOrClick": "Arraste uma imagem ou clique para selecionar",
+      "fileTypes": "PNG, JPG até 10MB",
+      "takeAnother": "Tirar/Enviar outra foto",
+      "aiIntelligent": "IA Inteligente: Gemini AI pode ler qualquer tipo de recibo, mesmo com texto pequeno, borrado ou em diferentes formatos. Muito mais preciso que OCR tradicional!",
+      "photoTips": "Dicas para melhores resultados:",
+      "ensureGoodLighting": "Garanta boa iluminação",
+      "keepFlat": "Mantenha o recibo plano e completo no enquadramento",
+      "avoidShadows": "Evite sombras e reflexos",
+      "focusWell": "Foque bem o texto",
+      "pleaseSelectImage": "Por favor selecione uma imagem",
+      "cameraAccessError": "Não foi possível acessar a câmera.\\n\\nVerifique se:\\n- Você deu permissões de câmera ao navegador\\n- Nenhum outro aplicativo está usando a câmera\\n- Seu navegador suporta a API de webcam",
+      "cameraNotReady": "Erro: Câmera não está pronta. Tente novamente.",
+      "cameraStillLoading": "Erro: A câmera ainda não está pronta. Aguarde alguns segundos e tente novamente.",
+      "captureError": "Erro ao capturar a foto. Tente novamente.",
+      "processingError": "Erro ao processar a imagem.",
+      "preparingImage": "Preparando imagem...",
+      "connectingAI": "Conectando ao Gemini AI...",
+      "analyzingReceipt": "🤖 Analisando recibo com IA...",
+      "completed": "✅ Concluído!",
+      "takesTime": "⏱️ Isso pode levar 5-10 segundos...",
+      "analyzing": "Analisando com IA..."
+    }
   }
 }

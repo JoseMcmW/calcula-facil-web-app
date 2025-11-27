@@ -17,7 +17,8 @@ import { User } from 'lucide-react';
 import { ReceiptItem, Person, Assignment, BillSplitterState } from '@/types/bill-splitter';
 import { calculatePersonTotal, calculateAssignmentsTotal } from '@/lib/bill-splitter/calculations';
 import { isComplete } from '@/lib/bill-splitter/validations';
-import { saveSession, loadSession } from '@/lib/bill-splitter/storage';
+import { saveSession, loadSession, clearSession } from '@/lib/bill-splitter/storage';
+import { formatCurrency } from '@/lib/bill-splitter/formatNumber';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import ReceiptUploader from './ReceiptUploader';
@@ -26,7 +27,12 @@ import PersonCard from './PersonCard';
 import AddItemForm from './AddItemForm';
 import AddPersonForm from './AddPersonForm';
 
-export default function BillSplitterCalculator() {
+interface BillSplitterCalculatorProps {
+  dictionary?: Record<string, any>;
+}
+
+export default function BillSplitterCalculator({ dictionary }: BillSplitterCalculatorProps) {
+  
   // Configurar sensores con mejor activación
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -118,7 +124,7 @@ export default function BillSplitterCalculator() {
       // Si hay duplicados, no cargar la sesión corrupta
       if (hasDuplicates) {
         console.warn('Sesión corrupta detectada con IDs duplicados. Iniciando sesión limpia.');
-        localStorage.removeItem('bill-splitter-session');
+        clearSession();
         return;
       }
       
@@ -164,7 +170,7 @@ export default function BillSplitterCalculator() {
       if (result.error) {
         setState(prev => ({
           ...prev,
-          error: result.message || 'Error al procesar la imagen',
+          error: result.message,
           isScanning: false
         }));
         return;
@@ -294,7 +300,7 @@ export default function BillSplitterCalculator() {
 
   const handleResetSession = () => {
     // Reset completo: limpiar todo y volver a opciones iniciales
-    localStorage.removeItem('bill-splitter-session');
+    clearSession();
     setState({
       receipt: null,
       items: [],
@@ -332,18 +338,18 @@ export default function BillSplitterCalculator() {
       onDragEnd={handleDragEnd}
       modifiers={[snapCenterToCursor]}
     >
-      <div className="max-w-7xl mx-auto p-4 space-y-6">
+      <div className="max-w-7xl mx-auto p-2 sm:p-4 space-y-3 sm:space-y-6">
         {/* Vista de Resumen Final */}
         {showSummary ? (
           <div className="space-y-6">
             <div className="text-center">
-              <h1 className="text-4xl font-bold mb-2">🎉 Resumen Final</h1>
-              <p className="text-muted-foreground">División de gastos completada</p>
+              <h1 className="text-4xl font-bold mb-2">🎉 {dictionary?.billSplitter?.final?.title}</h1>
+              <p className="text-muted-foreground">{dictionary?.billSplitter?.final?.subtitle}</p>
             </div>
 
             <Card className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold">Tabla de Deudas</h2>
+                <h2 className="text-2xl font-bold">{dictionary?.billSplitter?.final?.debtTable}</h2>
                 <div className="flex gap-2">
                   <Button
                     variant="outline"
@@ -359,16 +365,16 @@ export default function BillSplitterCalculator() {
                       const shareData = encodeURIComponent(btoa(dataToShare));
                       const shareUrl = `${baseUrl}?share=${shareData}`;
                       navigator.clipboard.writeText(shareUrl);
-                      alert('¡Link copiado al portapapeles! 🔗✂️\n\nCualquiera que abra este link verá directamente el resumen de gastos.');
+                      alert(dictionary?.billSplitter?.final?.linkCopied);
                     }}
                   >
-                    🔗 Copiar Link para Compartir
+                    🔗 {dictionary?.billSplitter?.buttons?.copyLink}
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => setShowSummary(false)}
                   >
-                    ← Volver a Editar
+                    ← {dictionary?.billSplitter?.buttons?.backToEdit}
                   </Button>
                 </div>
               </div>
@@ -394,33 +400,33 @@ export default function BillSplitterCalculator() {
                           <div>
                             <h3 className="font-bold text-lg">{person.name}</h3>
                             <p className="text-sm text-muted-foreground">
-                              {personItems.length} item{personItems.length !== 1 ? 's' : ''}
+                              {personItems.length} {personItems.length === 1 ? (dictionary?.billSplitter?.people?.item) : (dictionary?.billSplitter?.people?.items)}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
                           <p className="text-2xl font-bold" style={{ color: person.color }}>
-                            ${personTotal.toFixed(2)}
+                            ${formatCurrency(personTotal)}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            🔽 Ver detalles
+                            🔽 {dictionary?.billSplitter?.final?.seeDetails}
                           </p>
                         </div>
                       </summary>
                       
                       <div className="mt-2 p-4 bg-muted/20 rounded-lg">
-                        <h4 className="font-semibold mb-3 text-sm text-muted-foreground">Items asignados:</h4>
+                        <h4 className="font-semibold mb-3 text-sm text-muted-foreground">{dictionary?.billSplitter?.final?.assignedItems}</h4>
                         <div className="space-y-2">
                           {personItems.map(item => (
                             <div key={item.id} className="flex justify-between items-center py-2 px-3 bg-background rounded">
                               <span>{item.name}</span>
-                              <span className="font-medium">${item.price.toFixed(2)}</span>
+                              <span className="font-medium">${formatCurrency(item.price)}</span>
                             </div>
                           ))}
                         </div>
                         <div className="mt-3 pt-3 border-t flex justify-between font-bold">
-                          <span>Subtotal:</span>
-                          <span>${personTotal.toFixed(2)}</span>
+                          <span>{dictionary?.billSplitter?.final?.subtotal}</span>
+                          <span>${formatCurrency(personTotal)}</span>
                         </div>
                       </div>
                     </details>
@@ -431,9 +437,9 @@ export default function BillSplitterCalculator() {
               {/* Total General */}
               <div className="mt-6 pt-6 border-t">
                 <div className="flex justify-between items-center">
-                  <span className="text-xl font-bold">Total General:</span>
+                  <span className="text-xl font-bold">{dictionary?.billSplitter?.final?.grandTotal}</span>
                   <span className="text-3xl font-bold text-primary">
-                    ${state.items.reduce((sum, item) => sum + item.price, 0).toFixed(2)}
+                    ${formatCurrency(state.items.reduce((sum, item) => sum + item.price, 0))}
                   </span>
                 </div>
               </div>
@@ -441,12 +447,12 @@ export default function BillSplitterCalculator() {
           </div>
         ) : (
           <>
-            <div className="text-center relative">
-          <h1 className="text-4xl font-bold mb-2">Bill Splitter</h1>
-          <p className="text-muted-foreground">Divide gastos fácilmente con IA</p>
+            <div className="text-center relative mb-4">
+              <h1 className="text-xl sm:text-2xl font-bold mb-1">{dictionary?.billSplitter?.title}</h1>
+              <p className="text-sm sm:text-base text-muted-foreground">{dictionary?.billSplitter?.subtitle}</p>
           
-          {/* Botones en la esquina superior derecha */}
-          <div className="absolute right-0 top-0 flex gap-2">
+          {/* Botones - stack horizontal en mobile, absolutas en desktop */}
+          <div className="flex flex-wrap gap-2 justify-center mt-3 sm:absolute sm:right-0 sm:top-0 sm:mt-0">
             {/* Botón Volver - visible si hay modo seleccionado */}
             {startMode !== 'none' && (
               <Button
@@ -455,7 +461,7 @@ export default function BillSplitterCalculator() {
                 onClick={() => setStartMode('none')}
                 className="text-xs"
               >
-                ← Volver
+                ← {dictionary?.billSplitter?.buttons?.back}
               </Button>
             )}
             
@@ -467,7 +473,7 @@ export default function BillSplitterCalculator() {
                 onClick={handleResetSession}
                 className="text-xs"
               >
-                🗑️ Limpiar Todo
+                🗑️ {dictionary?.billSplitter?.buttons?.clearAll}
               </Button>
             )}
           </div>
@@ -475,15 +481,15 @@ export default function BillSplitterCalculator() {
 
         {/* Pantalla inicial - selección de modo */}
         {startMode === 'none' && (
-          <Card className="p-8 max-w-2xl mx-auto">
+          <Card className="p-4 sm:p-8 max-w-2xl mx-auto">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold mb-2">👋 ¿Cómo deseas comenzar?</h2>
+              <h2 className="text-2xl font-bold mb-2">👋 {dictionary?.billSplitter?.welcome?.title}</h2>
               <p className="text-muted-foreground">
-                Selecciona una opción para dividir tu cuenta
+                {dictionary?.billSplitter?.welcome?.subtitle}
               </p>
             </div>
             
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {/* Opción 1: Manual */}
               <button
                 onClick={() => setStartMode('manual')}
@@ -493,9 +499,9 @@ export default function BillSplitterCalculator() {
                   <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <span className="text-3xl">✏️</span>
                   </div>
-                  <h3 className="font-semibold text-lg">Manual</h3>
+                  <h3 className="font-semibold text-lg">{dictionary?.billSplitter?.welcome?.manual}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Agrega items uno por uno manualmente
+                    {dictionary?.billSplitter?.welcome?.manualDesc}
                   </p>
                 </div>
               </button>
@@ -509,9 +515,9 @@ export default function BillSplitterCalculator() {
                   <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <span className="text-3xl">📸</span>
                   </div>
-                  <h3 className="font-semibold text-lg">Tomar Foto</h3>
+                  <h3 className="font-semibold text-lg">{dictionary?.billSplitter?.welcome?.camera}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Usa la cámara para escanear tu factura
+                    {dictionary?.billSplitter?.welcome?.cameraDesc}
                   </p>
                 </div>
               </button>
@@ -525,16 +531,16 @@ export default function BillSplitterCalculator() {
                   <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <span className="text-3xl">📄</span>
                   </div>
-                  <h3 className="font-semibold text-lg">Adjuntar Imagen</h3>
+                  <h3 className="font-semibold text-lg">{dictionary?.billSplitter?.welcome?.upload}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Selecciona una foto de tu dispositivo
+                    {dictionary?.billSplitter?.welcome?.uploadDesc}
                   </p>
                 </div>
               </button>
             </div>
 
             <div className="mt-6 text-center text-sm text-muted-foreground">
-              <p>💡 Tip: Puedes escanear tu factura con la cámara o agregar items manualmente</p>
+              <p>💡 {dictionary?.billSplitter?.welcome?.tip}</p>
             </div>
           </Card>
         )}
@@ -545,6 +551,7 @@ export default function BillSplitterCalculator() {
             onScan={handleScanReceipt}
             isScanning={state.isScanning}
             mode={startMode}
+            dictionary={dictionary}
           />
         )}
 
@@ -552,12 +559,12 @@ export default function BillSplitterCalculator() {
         {startMode === 'manual' && state.items.length === 0 && !state.error && (
           <Card className="p-6 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
             <div className="text-center space-y-2">
-              <h2 className="text-xl font-semibold">✏️ Modo Manual Activado</h2>
+              <h2 className="text-xl font-semibold">✏️ {dictionary?.billSplitter?.manual?.activated}</h2>
               <p className="text-sm text-muted-foreground">
-                Usa los botones "+" debajo para agregar items y personas
+                {dictionary?.billSplitter?.manual?.instructions}
               </p>
               <p className="text-xs text-muted-foreground">
-                Paso 1: Agrega items → Paso 2: Agrega personas → Paso 3: Arrastra items a personas → 🎉
+                {dictionary?.billSplitter?.manual?.steps}
               </p>
             </div>
           </Card>
@@ -566,27 +573,27 @@ export default function BillSplitterCalculator() {
         {state.error && (
           <div className="p-4 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg">
             <p className="text-sm text-blue-800 dark:text-blue-200">
-              <strong>Info:</strong> {state.error}
+              <strong>{dictionary?.billSplitter?.info?.label}</strong> {state.error}
             </p>
             <p className="text-xs text-blue-600 dark:text-blue-300 mt-1">
-              💡 Agrega items manualmente con el botón "+" debajo
+              💡 {dictionary?.billSplitter?.items?.addManually}
             </p>
           </div>
         )}
 
         {(startMode === 'manual' || state.items.length > 0) && (
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
             {/* Items Column */}
             <div className="space-y-4">
               <Card className="p-4">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-semibold">2. Items Disponibles</h2>
+                  <h2 className="text-xl font-semibold">{dictionary?.billSplitter?.items?.title}</h2>
                   {/* Total de todos los items */}
                   {state.items.length > 0 && (
                     <div className="text-sm">
-                      <span className="text-muted-foreground">Total: </span>
+                      <span className="text-muted-foreground">{dictionary?.billSplitter?.items?.total} </span>
                       <span className="font-bold text-lg">
-                        ${state.items.reduce((sum, item) => sum + item.price, 0).toFixed(2)}
+                        ${formatCurrency(state.items.reduce((sum, item) => sum + item.price, 0))}
                       </span>
                     </div>
                   )}
@@ -603,13 +610,13 @@ export default function BillSplitterCalculator() {
                   
                   {getAvailableItems().length === 0 && (
                     <p className="text-center text-sm text-muted-foreground py-4">
-                      Todos los items han sido asignados ✓
+                      {dictionary?.billSplitter?.items?.allAssigned}
                     </p>
                   )}
                 </div>
 
                 {/* Add Item Form */}
-                <AddItemForm onAdd={handleAddItem} />
+                <AddItemForm onAdd={handleAddItem} dictionary={dictionary} />
               </Card>
             </div>
 
@@ -617,7 +624,7 @@ export default function BillSplitterCalculator() {
             <div className="space-y-4">
               <Card className="p-4">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-semibold">3. Personas</h2>
+                  <h2 className="text-xl font-semibold">{dictionary?.billSplitter?.people?.title}</h2>
                   {/* Botón Reset Assignments */}
                   {state.assignments.length > 0 && (
                     <Button
@@ -626,7 +633,7 @@ export default function BillSplitterCalculator() {
                       onClick={handleResetAssignments}
                       className="text-xs"
                     >
-                      🔄 Reasignar Todo
+                      🔄 {dictionary?.billSplitter?.buttons?.resetAssignments}
                     </Button>
                   )}
                 </div>
@@ -639,47 +646,48 @@ export default function BillSplitterCalculator() {
                       total={calculatePersonTotal(person.id, state.items, state.assignments)}
                       onRemove={handleRemovePerson}
                       onUnassignItem={handleUnassignItem}
+                      dictionary={dictionary}
                     />
                   ))}
                 </div>
 
                 {/* Add Person Form */}
-                <AddPersonForm onAdd={handleAddPerson} />
+                <AddPersonForm onAdd={handleAddPerson} dictionary={dictionary} />
               </Card>
 
               {/* Summary */}
               {state.items.length > 0 && state.people.length > 0 && (
                 <Card className="p-4 bg-primary/5">
-                  <h3 className="font-semibold mb-3">Resumen</h3>
+                  <h3 className="font-semibold mb-3">{dictionary?.billSplitter?.summary?.title}</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span>Total Items:</span>
+                      <span>{dictionary?.billSplitter?.summary?.totalItems}</span>
                       <span className="font-medium">
-                        ${state.items.reduce((sum, item) => sum + item.price, 0).toFixed(2)}
+                        ${formatCurrency(state.items.reduce((sum, item) => sum + item.price, 0))}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Items Asignados:</span>
+                      <span>{dictionary?.billSplitter?.summary?.assignedItems}</span>
                       <span className="font-medium">
                         {state.items.length - getAvailableItems().length} / {state.items.length}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span>Total Asignado:</span>
+                      <span>{dictionary?.billSplitter?.summary?.totalAssigned}</span>
                       <span className="font-medium">
-                        ${calculateAssignmentsTotal(state.items, state.assignments).toFixed(2)}
+                        ${formatCurrency(calculateAssignmentsTotal(state.items, state.assignments))}
                       </span>
                     </div>
                     {state.isComplete && (
                       <div className="pt-3 border-t space-y-2">
                         <p className="text-center font-semibold text-green-600">
-                          🎉 ¡División Completa!
+                          🎉 {dictionary?.billSplitter?.summary?.complete}
                         </p>
                         <Button
                           onClick={() => setShowSummary(true)}
                           className="w-full"
                         >
-                          Ver Resumen Final →
+                          {dictionary?.billSplitter?.buttons?.viewSummary} →
                         </Button>
                       </div>
                     )}
@@ -701,7 +709,7 @@ export default function BillSplitterCalculator() {
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <p className="font-bold text-primary">{activeItem.name}</p>
             </div>
-            <p className="text-sm text-muted-foreground mt-1">${activeItem.price.toFixed(2)}</p>
+            <p className="text-sm text-muted-foreground mt-1">${formatCurrency(activeItem.price)}</p>
           </div>
         ) : null}
       </DragOverlay>

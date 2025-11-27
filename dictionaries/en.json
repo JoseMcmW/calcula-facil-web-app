@@ -458,5 +458,119 @@
       "title": "Finance, Health, Nutrition & Technology News | CalculaFácil",
       "description": "Stay informed with the latest news on finance, health, nutrition and technology. Daily updates from trusted sources."
     }
+  },
+  "billSplitter": {
+    "title": "Bill Splitter",
+    "subtitle": "Split expenses easily with AI",
+    "buttons": {
+      "back": "Back",
+      "clearAll": "Clear All",
+      "resetAssignments": "Reassign All",
+      "viewSummary": "View Final Summary",
+      "backToEdit": "Back to Edit",
+      "copyLink": "Copy Link to Share"
+    },
+    "welcome": {
+      "title": "How do you want to start?",
+      "subtitle": "Select an option to split your bill",
+      "manual": "Manual",
+      "manualDesc": "Add items one by one manually",
+      "camera": "Take Photo",
+      "cameraDesc": "Use camera to scan your receipt",
+      "upload": "Attach Image",
+      "uploadDesc": "Select a photo from your device",
+      "tip": "Tip: You can scan your receipt with camera or add items manually"
+    },
+    "manual": {
+      "activated": "Manual Mode Activated",
+      "instructions": "Use the \"+\" buttons below to add items and people",
+      "steps": "Step 1: Add items → Step 2: Add people → Step 3: Drag items to people"
+    },
+    "items": {
+      "title": "Available Items",
+      "total": "Total:",
+      "allAssigned": "All items have been assigned ✓",
+      "addManually": "Add items manually with the \"+\" button below"
+    },
+    "people": {
+      "title": "People",
+      "item": "item",
+      "items": "items"
+    },
+    "summary": {
+      "title": "Summary",
+      "totalItems": "Total Items:",
+      "assignedItems": "Assigned Items:",
+      "totalAssigned": "Total Assigned:",
+      "complete": "Split Complete!"
+    },
+    "final": {
+      "title": "Final Summary",
+      "subtitle": "Expense splitting completed",
+      "debtTable": "Debt Table",
+      "seeDetails": "See details",
+      "assignedItems": "Assigned items:",
+      "subtotal": "Subtotal:",
+      "grandTotal": "Grand Total:",
+      "linkCopied": "Link copied to clipboard! 🔗✂️\n\nAnyone who opens this link will see the expense summary directly."
+    },
+    "info": {
+      "label": "Info:"
+    },
+    "addItemForm": {
+      "addManually": "Add Item Manually",
+      "itemName": "Item name",
+      "price": "Price",
+      "add": "Add",
+      "cancel": "Cancel"
+    },
+    "addPersonForm": {
+      "addPerson": "Add Person",
+      "personName": "Person's name",
+      "add": "Add",
+      "cancel": "Cancel"
+    },
+    "personCard": {
+      "dragHere": "Drag items here",
+      "unassign": "Unassign item",
+      "total": "Total:"
+    },
+    "receiptUploader": {
+      "cameraActive": "Camera Active",
+      "positionReceipt": "Position your receipt in the frame",
+      "capturePhoto": "Capture Photo",
+      "cancel": "Cancel",
+      "cameraTips": "Tips: Make sure the receipt is complete within the frame, with good lighting and no shadows.",
+      "takePhoto": "1. Take a Photo of your Receipt",
+      "attachImage": "1. Attach an Image of your Receipt",
+      "poweredBy": "Powered by Gemini AI",
+      "openWebcam": "Open Webcam",
+      "captureYourReceipt": "Capture your receipt live",
+      "selectOption": "Select an option above",
+      "useWebcamOrFile": "Use your webcam or select a file",
+      "clickToOpenCamera": "Click to open the camera",
+      "cameraWillOpen": "Your device's camera will open automatically",
+      "dragOrClick": "Drag an image or click to select",
+      "fileTypes": "PNG, JPG up to 10MB",
+      "takeAnother": "Take/Upload another photo",
+      "aiIntelligent": "Intelligent AI: Gemini AI can read any type of receipt, even with small, blurry text or in different formats. Much more accurate than traditional OCR!",
+      "photoTips": "Tips for better results:",
+      "ensureGoodLighting": "Ensure good lighting",
+      "keepFlat": "Keep receipt flat and complete in frame",
+      "avoidShadows": "Avoid shadows and reflections",
+      "focusWell": "Focus the text well",
+      "pleaseSelectImage": "Please select an image",
+      "cameraAccessError": "Could not access camera.\\n\\nCheck that:\\n- You have given camera permissions to the browser\\n- No other application is using the camera\\n- Your browser supports the webcam API",
+      "cameraNotReady": "Error: Camera not ready. Try again.",
+      "cameraStillLoading": "Error: Camera is not ready yet. Wait a few seconds and try again.",
+      "captureError": "Error capturing photo. Try again.",
+      "processingError": "Error processing image.",
+      "preparingImage": "Preparing image...",
+      "connectingAI": "Connecting to Gemini AI...",
+      "analyzingReceipt": "🤖 Analyzing receipt with AI...",
+      "completed": "✅ Completed!",
+      "takesTime": "⏱️ This may take 5-10 seconds...",
+      "analyzing": "Analyzing with AI..."
+    }
   }
 }

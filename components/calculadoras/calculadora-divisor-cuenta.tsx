@@ -2,6 +2,10 @@
 
 import BillSplitterCalculator from '../bill-splitter/BillSplitterCalculator';
 
-export function CalculadoraDivisorCuenta() {
-  return <BillSplitterCalculator />;
+interface CalculadoraDivisorCuentaProps {
+  dictionary?: Record<string, any>;
+}
+
+export function CalculadoraDivisorCuenta({ dictionary }: CalculadoraDivisorCuentaProps) {
+  return <BillSplitterCalculator dictionary={dictionary} />;
 }

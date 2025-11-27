@@ -1,6 +1,6 @@
 import { BillSplitterState } from '@/types/bill-splitter';
 
-const STORAGE_KEY = 'bill_splitter_current_session';
+const STORAGE_KEY = 'bill-splitter-session';
 
 export const saveSession = (state: BillSplitterState): void => {
   try {

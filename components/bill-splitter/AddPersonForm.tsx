@@ -7,9 +7,10 @@ import { Input } from '@/components/ui/input';
 
 interface AddPersonFormProps {
   onAdd: (name: string) => void;
+  dictionary?: Record<string, any>;
 }
 
-export default function AddPersonForm({ onAdd }: AddPersonFormProps) {
+export default function AddPersonForm({ onAdd, dictionary }: AddPersonFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
 
@@ -30,33 +31,34 @@ export default function AddPersonForm({ onAdd }: AddPersonFormProps) {
         onClick={() => setIsOpen(true)}
       >
         <UserPlus className="w-4 h-4 mr-2" />
-        Agregar Persona
+        {dictionary?.billSplitter?.addPersonForm?.addPerson || 'Agregar Persona'}
       </Button>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-3 p-3 border rounded-lg space-y-2">
+    <form onSubmit={handleSubmit} className="mt-3 p-2 sm:p-3 border rounded-lg space-y-2">
       <Input
-        placeholder="Nombre de la persona"
+        placeholder={dictionary?.billSplitter?.addPersonForm?.personName || 'Nombre de la persona'}
         value={name}
         onChange={(e) => setName(e.target.value)}
         autoFocus
       />
       <div className="flex gap-2">
-        <Button type="submit" size="sm" className="flex-1">
-          Agregar
+        <Button type="submit" size="sm" className="flex-1 text-xs sm:text-sm">
+          {dictionary?.billSplitter?.addPersonForm?.add || 'Agregar'}
         </Button>
         <Button 
           type="button" 
           variant="outline" 
           size="sm"
+          className="text-xs sm:text-sm"
           onClick={() => {
             setIsOpen(false);
             setName('');
           }}
         >
-          Cancelar
+          {dictionary?.billSplitter?.addPersonForm?.cancel || 'Cancelar'}
         </Button>
       </div>
     </form>

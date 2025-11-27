@@ -4,6 +4,46 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+// Función auxiliar para esperar (delay)
+const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+// Función para hacer retry con exponential backoff
+async function retryWithBackoff<T>(
+  fn: () => Promise<T>,
+  maxRetries: number = 3,
+  baseDelay: number = 2000
+): Promise<T> {
+  let lastError: any;
+  
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (error: any) {
+      lastError = error;
+      
+      // Si es un error 503 (servicio sobrecargado) o 429 (rate limit), hacer retry
+      const isRetryableError = 
+        error.message?.includes('503') || 
+        error.message?.includes('overloaded') ||
+        error.message?.includes('429') ||
+        error.message?.includes('rate limit');
+      
+      // Si no es un error que permita retry, o es el último intento, lanzar error
+      if (!isRetryableError || attempt === maxRetries - 1) {
+        throw error;
+      }
+      
+      // Calcular delay con exponential backoff: 2s, 4s, 8s
+      const delay = baseDelay * Math.pow(2, attempt);
+      console.log(`⏳ Servicio sobrecargado. Reintentando en ${delay/1000}s... (Intento ${attempt + 2}/${maxRetries})`);
+      
+      await sleep(delay);
+    }
+  }
+  
+  throw lastError;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -65,16 +105,20 @@ Salida: 3 items separados de { "name": "Coca Cola", "price": 2.00, "quantity": 1
 
 Ahora analiza la factura:`;
 
-    // Llamar a Gemini con la imagen
-    const result = await model.generateContent([
-      prompt,
-      {
-        inlineData: {
-          data: imageBase64,
-          mimeType: mimeType || 'image/jpeg'
+    // Llamar a Gemini con la imagen (con retry automático)
+    console.log('📸 Enviando imagen a Gemini AI...');
+    
+    const result = await retryWithBackoff(async () => {
+      return await model.generateContent([
+        prompt,
+        {
+          inlineData: {
+            data: imageBase64,
+            mimeType: mimeType || 'image/jpeg'
+          }
         }
-      }
-    ]);
+      ]);
+    });
 
     const response = await result.response;
     const text = response.text();
@@ -207,8 +251,20 @@ Ahora analiza la factura:`;
       );
     }
 
-    // Error de quota
-    if (error.message?.includes('quota') || error.message?.includes('rate limit')) {
+    // Error 503 - Servicio sobrecargado (después de intentos)
+    if (error.message?.includes('503') || error.message?.includes('overloaded')) {
+      return NextResponse.json(
+        { 
+          error: 'Servicio temporalmente no disponible',
+          message: 'El servicio de Gemini AI está experimentando alta demanda. Ya intentamos 3 veces automáticamente. Por favor espera 30 segundos y vuelve a intentar.',
+          details: error.message 
+        },
+        { status: 503 }
+      );
+    }
+
+    // Error de quota / rate limit
+    if (error.message?.includes('quota') || error.message?.includes('rate limit') || error.message?.includes('429')) {
       return NextResponse.json(
         { 
           error: 'Límite de requests excedido',

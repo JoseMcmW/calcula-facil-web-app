@@ -458,5 +458,119 @@
       "title": "Notizie Finanza, Salute, Nutrizione & Tecnologia | CalculaFácil",
       "description": "Rimani informato con le ultime notizie su finanza, salute, nutrizione e tecnologia. Aggiornamenti giornalieri da fonti affidabili."
     }
+  },
+  "billSplitter": {
+    "title": "Divisore di Conto",
+    "subtitle": "Dividi le spese facilmente con l'IA",
+    "buttons": {
+      "back": "Indietro",
+      "clearAll": "Cancella Tutto",
+      "resetAssignments": "Riassegna Tutto",
+      "viewSummary": "Vedi Riepilogo Finale",
+      "backToEdit": "Torna a Modificare",
+      "copyLink": "Copia Link per Condividere"
+    },
+    "welcome": {
+      "title": "Come vuoi iniziare?",
+      "subtitle": "Seleziona un'opzione per dividere il conto",
+      "manual": "Manuale",
+      "manualDesc": "Aggiungi articoli uno per uno manualmente",
+      "camera": "Scatta Foto",
+      "cameraDesc": "Usa la fotocamera per scansionare lo scontrino",
+      "upload": "Allega Immagine",
+      "uploadDesc": "Seleziona una foto dal tuo dispositivo",
+      "tip": "Suggerimento: Puoi scansionare lo scontrino con la fotocamera o aggiungere articoli manualmente"
+    },
+    "manual": {
+      "activated": "Modalità Manuale Attivata",
+      "instructions": "Usa i pulsanti \"+\" sotto per aggiungere articoli e persone",
+      "steps": "Passo 1: Aggiungi articoli → Passo 2: Aggiungi persone → Passo 3: Trascina articoli alle persone"
+    },
+    "items": {
+      "title": "Articoli Disponibili",
+      "total": "Totale:",
+      "allAssigned": "Tutti gli articoli sono stati assegnati ✓",
+      "addManually": "Aggiungi articoli manualmente con il pulsante \"+\" sotto"
+    },
+    "people": {
+      "title": "Persone",
+      "item": "articolo",
+      "items": "articoli"
+    },
+    "summary": {
+      "title": "Riepilogo",
+      "totalItems": "Totale Articoli:",
+      "assignedItems": "Articoli Assegnati:",
+      "totalAssigned": "Totale Assegnato:",
+      "complete": "Divisione Completa!"
+    },
+    "final": {
+      "title": "Riepilogo Finale",
+      "subtitle": "Divisione delle spese completata",
+      "debtTable": "Tabella dei Debiti",
+      "seeDetails": "Vedi dettagli",
+      "assignedItems": "Articoli assegnati:",
+      "subtotal": "Subtotale:",
+      "grandTotal": "Totale Generale:",
+      "linkCopied": "Link copiato negli appunti! 🔗✂️\\n\\nChiunque apra questo link vedrà direttamente il riepilogo delle spese."
+    },
+    "info": {
+      "label": "Info:"
+    },
+    "addItemForm": {
+      "addManually": "Aggiungi Articolo Manualmente",
+      "itemName": "Nome dell'articolo",
+      "price": "Prezzo",
+      "add": "Aggiungi",
+      "cancel": "Annulla"
+    },
+    "addPersonForm": {
+      "addPerson": "Aggiungi Persona",
+      "personName": "Nome della persona",
+      "add": "Aggiungi",
+      "cancel": "Annulla"
+    },
+    "personCard": {
+      "dragHere": "Trascina articoli qui",
+      "unassign": "Disassegna articolo",
+      "total": "Totale:"
+    },
+    "receiptUploader": {
+      "cameraActive": "Fotocamera Attiva",
+      "positionReceipt": "Posiziona lo scontrino nell'inquadratura",
+      "capturePhoto": "Cattura Foto",
+      "cancel": "Annulla",
+      "cameraTips": "Suggerimenti: Assicurati che lo scontrino sia completo nell'inquadratura, con buona illuminazione e senza ombre.",
+      "takePhoto": "1. Scatta una Foto del tuo Scontrino",
+      "attachImage": "1. Allega un'Immagine del tuo Scontrino",
+      "poweredBy": "Powered by Gemini AI",
+      "openWebcam": "Apri Webcam",
+      "captureYourReceipt": "Cattura il tuo scontrino in diretta",
+      "selectOption": "Seleziona un'opzione sopra",
+      "useWebcamOrFile": "Usa la tua webcam o seleziona un file",
+      "clickToOpenCamera": "Clicca per aprire la fotocamera",
+      "cameraWillOpen": "La fotocamera del tuo dispositivo si aprirà automaticamente",
+      "dragOrClick": "Trascina un'immagine o clicca per selezionare",
+      "fileTypes": "PNG, JPG fino a 10MB",
+      "takeAnother": "Scatta/Carica un'altra foto",
+      "aiIntelligent": "IA Intelligente: Gemini AI può leggere qualsiasi tipo di scontrino, anche con testo piccolo, sfocato o in diversi formati. Molto più preciso dell'OCR tradizionale!",
+      "photoTips": "Suggerimenti per risultati migliori:",
+      "ensureGoodLighting": "Assicura una buona illuminazione",
+      "keepFlat": "Mantieni lo scontrino piatto e completo nell'inquadratura",
+      "avoidShadows": "Evita ombre e riflessi",
+      "focusWell": "Metti a fuoco bene il testo",
+      "pleaseSelectImage": "Per favore seleziona un'immagine",
+      "cameraAccessError": "Impossibile accedere alla fotocamera.\\n\\nVerifica che:\\n- Hai dato i permessi della fotocamera al browser\\n- Nessun'altra applicazione sta usando la fotocamera\\n- Il tuo browser supporta l'API webcam",
+      "cameraNotReady": "Errore: Fotocamera non pronta. Riprova.",
+      "cameraStillLoading": "Errore: La fotocamera non è ancora pronta. Attendi alcuni secondi e riprova.",
+      "captureError": "Errore durante la cattura della foto. Riprova.",
+      "processingError": "Errore durante l'elaborazione dell'immagine.",
+      "preparingImage": "Preparazione immagine...",
+      "connectingAI": "Connessione a Gemini AI...",
+      "analyzingReceipt": "🤖 Analisi dello scontrino con IA...",
+      "completed": "✅ Completato!",
+      "takesTime": "⏱️ Questo può richiedere 5-10 secondi...",
+      "analyzing": "Analizzando con IA..."
+    }
   }
 }
