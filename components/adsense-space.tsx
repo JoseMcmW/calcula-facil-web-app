@@ -14,162 +14,102 @@ interface AdSenseSpaceProps {
   size?: "leaderboard" | "rectangle" | "sidebar" | "mobile-banner"
   /** Clase CSS adicional */
   className?: string
-  /** Slot de AdSense */
+  /** Slot de AdSense (ID del bloque de anuncios) */
   adSlot?: string
 }
 
 export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdSenseSpaceProps) {
   const publisherId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID
   const isProduction = process.env.NODE_ENV === 'production'
-  const [adLoaded, setAdLoaded] = useState(false)
-  const [adDetected, setAdDetected] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
 
   // Dimensiones según el tipo de anuncio
   const dimensions = {
     leaderboard: { width: 728, height: 90, label: "728x90" },
     rectangle: { width: 300, height: 250, label: "300x250" },
-    sidebar: { width: 160, height: 600, label: "160x600" },
+    sidebar: { width: 300, height: 600, label: "300x600" }, // Updated to standard sidebar size
     "mobile-banner": { width: 320, height: 50, label: "320x50" },
   }
 
-  const { height, label } = dimensions[size]
+  const { height, width, label } = dimensions[size]
 
-  // Push ads cuando el componente se monta en producción
   useEffect(() => {
-    if (!isProduction || !publisherId || !(window as any).adsbygoogle) {
-      return
-    }
+    setIsMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!isMounted || !isProduction || !publisherId || !adSlot) return
 
     try {
-      // Push el ad a AdSense
-      (window as any).adsbygoogle.push({})
-
-      // Buscar el elemento ins con la clase adsbygoogle
-      const insElement = document.querySelector('.adsbygoogle') as HTMLElement | null
-      if (!insElement) {
-        // Si no existe el elemento, marcar como cargado
-        const timer = setTimeout(() => setAdLoaded(true), 500)
-        return () => clearTimeout(timer)
-      }
-
-      // Usar MutationObserver para detectar cuando el ad realmente se ha renderizado
-      let hasDetected = false
-      const observer = new MutationObserver(() => {
-        if (!hasDetected) {
-          // Verificar si el ad se ha renderizado (tiene atributos de data-ad-status o children)
-          const hasAdContent =
-            insElement.hasAttribute('data-ad-status') ||
-            insElement.children.length > 0 ||
-            insElement.style.display !== 'none'
-
-          if (hasAdContent) {
-            hasDetected = true
-            setAdDetected(true)
-            setAdLoaded(true)
-            observer.disconnect()
-          }
-        }
-      })
-
-      // Observar cambios en el elemento y sus atributos
-      observer.observe(insElement, {
-        childList: true,
-        attributes: true,
-        attributeFilter: ['data-ad-status', 'style', 'class'],
-        subtree: true,
-      })
-
-      // Timeout de seguridad: si después de 5000ms no se detecta el ad, ocultamos todo
-      const timeoutId = setTimeout(() => {
-        if (!hasDetected) {
-          // No se detectó ad real - no renderizar nada en producción
-          setAdLoaded(true)
-          observer.disconnect()
-        }
-      }, 5000)
-
-      return () => {
-        clearTimeout(timeoutId)
-        observer.disconnect()
+      // Push el ad a AdSense solo si no se ha hecho ya para este slot específico
+      // Nota: AdSense maneja esto internamente, pero el try-catch protege contra errores
+      if (typeof window !== 'undefined') {
+        ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({})
       }
     } catch (err) {
       console.error('AdSense error:', err)
-      // Si hay error, igual marcamos como cargado para no quedar en skeleton
-      setAdLoaded(true)
     }
-  }, [isProduction, publisherId])
+  }, [isMounted, isProduction, publisherId, adSlot])
+
+  // Si no hay adSlot, mostramos un error en desarrollo o nada en producción
+  if (!adSlot) {
+    if (!isProduction) {
+      return (
+        <div className={`flex items-center justify-center rounded-lg border border-red-500 bg-red-50 p-4 text-red-500 ${className}`}>
+          Error: Falta adSlot ID
+        </div>
+      )
+    }
+    return null
+  }
 
   // En desarrollo, mostrar placeholder
   if (!isProduction || !publisherId) {
     return (
       <div
         className={`flex items-center justify-center rounded-lg border border-dashed border-border bg-muted/30 w-full ${className}`}
-        style={{ minHeight: `${height}px` }}
+        style={{ minHeight: `${height}px`, width: '100%', maxWidth: size === 'leaderboard' ? '100%' : `${width}px` }}
         role="complementary"
         aria-label="Espacio publicitario"
       >
-        <p className="text-xs text-muted-foreground">Google AdSense ({label})</p>
+        <div className="text-center p-4">
+          <p className="font-mono text-sm font-bold">Google AdSense</p>
+          <p className="text-xs text-muted-foreground">{label}</p>
+          <p className="text-[10px] text-muted-foreground mt-1 font-mono">{adSlot}</p>
+        </div>
       </div>
     )
   }
 
-  // En producción: si se cargó el timeout sin detectar ads reales, no renderizar NADA
-  // Esto evita que aparezcan iframes/cuadros blancos vacíos mientras esperas aprobación
-  if (isProduction && adLoaded && !adDetected) {
-    return null
-  }
+  if (!isMounted) return null
 
-  // En producción, mostrar anuncio real con skeleton loading
-  // SOLO renderiza el script e ins element si se detectó ad real O si aún estamos esperando
   return (
-    <>
-      {/* Script de AdSense - se carga solo una vez (solo en producción con ads detectados) */}
-      {adDetected && (
-        <Script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`}
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
-      )}
+    <div
+      className={`relative w-full flex justify-center overflow-hidden bg-muted/5 ${className}`}
+      style={{ minHeight: `${height}px` }}
+    >
+      {/* Script de AdSense - se carga una vez globalmente, pero Next.js lo maneja bien */}
+      <Script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`}
+        strategy="afterInteractive"
+        crossOrigin="anonymous"
+      />
 
-      {/* Contenedor del anuncio - solo renderizar mientras estamos detectando o si ya hay ads */}
-      {!adLoaded && (
-        <div
-          className={`relative w-full rounded-lg overflow-hidden bg-muted/40 ${className}`}
-          style={{ minHeight: `${height}px` }}
-        >
-          {/* Skeleton loading - visible mientras detectamos el ad */}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-muted via-muted/50 to-muted animate-pulse"
-            aria-hidden="true"
-          />
-        </div>
-      )}
-
-      {/* Ad container - solo si se detectó ad real */}
-      {adDetected && (
-        <div
-          className={`relative w-full rounded-lg overflow-hidden bg-muted/40 ${className}`}
-          style={{ minHeight: `${height}px` }}
-        >
-          <div className="w-full h-full">
-            <ins
-              className="adsbygoogle"
-              style={{
-                display: 'block',
-                width: '100%',
-                minHeight: `${height}px`,
-                backgroundColor: 'transparent',
-              }}
-              data-ad-client={publisherId}
-              data-ad-slot={adSlot}
-              data-ad-format="auto"
-              data-full-width-responsive="true"
-            />
-          </div>
-        </div>
-      )}
-    </>
+      {/* Contenedor del anuncio */}
+      <ins
+        className="adsbygoogle"
+        style={{
+          display: 'block',
+          width: '100%',
+          minHeight: `${height}px`,
+          textAlign: 'center',
+        }}
+        data-ad-client={publisherId}
+        data-ad-slot={adSlot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </div>
   )
 }

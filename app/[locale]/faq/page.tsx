@@ -7,6 +7,7 @@
 import type { Locale } from "@/config/i18n.config"
 import { FAQSchema } from "@/components/structured-data"
 import { AdSenseSpace } from "@/components/adsense-space"
+import { ADSENSE_SLOTS } from "@/lib/adsense"
 import {
   Accordion,
   AccordionContent,
@@ -110,7 +111,7 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: Lo
         <section className="border-b border-border py-6">
           <div className="container mx-auto px-4">
             <div className="flex justify-center">
-              <AdSenseSpace size="leaderboard" />
+              <AdSenseSpace size="leaderboard" adSlot={ADSENSE_SLOTS.CONTENT.LEADERBOARD} />
             </div>
           </div>
         </section>
@@ -136,7 +137,7 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: Lo
                   {/* Ads - Rectangle after every 3 FAQs */}
                   {(index + 1) % 3 === 0 && index < faqs.length - 1 && (
                     <div key={`ad-${index}`} className="my-8 flex justify-center">
-                      <AdSenseSpace size="rectangle" />
+                      <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.CONTENT.RECTANGLE} />
                     </div>
                   )}
                 </>
@@ -145,7 +146,7 @@ export default async function FAQPage({ params }: { params: Promise<{ locale: Lo
 
             {/* Ads - Rectangle before Additional Help */}
             <div className="my-8 flex justify-center">
-              <AdSenseSpace size="rectangle" />
+              <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.CONTENT.RECTANGLE} />
             </div>
 
             {/* Additional Help */}

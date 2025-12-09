@@ -7,6 +7,7 @@
 import { notFound } from "next/navigation"
 import type { Locale } from "@/config/i18n.config"
 import { AdSenseSpace } from "@/components/adsense-space"
+import { ADSENSE_SLOTS } from "@/lib/adsense"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { CalculadoraPorcentaje } from "@/components/calculadoras/calculadora-porcentaje"
 import { CalculadoraIMC } from "@/components/calculadoras/calculadora-imc"
@@ -271,7 +272,7 @@ export default async function CalculadoraPage({ params }: Props) {
         {/* AdSense Space after Calculator */}
         <AnimatedSection delay={100}>
           <div className="container mx-auto px-4 py-4">
-            <AdSenseSpace />
+            <AdSenseSpace adSlot={ADSENSE_SLOTS.CALCULATOR_DETAIL.TOP} />
           </div>
         </AnimatedSection>
 
@@ -290,7 +291,7 @@ export default async function CalculadoraPage({ params }: Props) {
         {content && (
           <AnimatedSection delay={300}>
             <div className="container mx-auto px-4 py-4">
-              <AdSenseSpace />
+              <AdSenseSpace adSlot={ADSENSE_SLOTS.CALCULATOR_DETAIL.BOTTOM} />
             </div>
           </AnimatedSection>
         )}

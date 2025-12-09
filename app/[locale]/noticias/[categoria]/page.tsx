@@ -13,6 +13,7 @@ import { getNews } from "@/lib/noticias/api-client"
 import { CATEGORIAS, type NoticiaCategoria } from "@/lib/noticias/types"
 import { Suspense } from "react"
 import { AdSenseSpace } from "@/components/adsense-space"
+import { ADSENSE_SLOTS } from "@/lib/adsense"
 import { getDictionary } from "@/lib/getDictionary"
 
 // Categorías válidas
@@ -186,7 +187,7 @@ export default async function CategoriaPage({
           <aside className="space-y-6">
             {/* AdSense 300x600 */}
             <div className="sticky top-4">
-              <AdSenseSpace size="sidebar" adSlot="YOUR_SLOT_ID" />
+              <AdSenseSpace size="sidebar" adSlot={ADSENSE_SLOTS.NEWS.SIDEBAR} />
             </div>
           </aside>
         </div>
