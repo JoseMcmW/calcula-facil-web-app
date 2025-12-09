@@ -1,6 +1,5 @@
 'use client'
 
-import Script from 'next/script'
 import { useEffect, useState } from 'react'
 
 /**
@@ -89,12 +88,7 @@ export function AdSenseSpace({ size = "rectangle", className = "", adSlot }: AdS
       style={{ minHeight: `${height}px` }}
     >
       {/* Script de AdSense - se carga una vez globalmente, pero Next.js lo maneja bien */}
-      <Script
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${publisherId}`}
-        strategy="afterInteractive"
-        crossOrigin="anonymous"
-      />
+
 
       {/* Contenedor del anuncio */}
       <ins
