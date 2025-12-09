@@ -3,9 +3,20 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { useMounted } from "@/hooks/use-mounted"
 
 export function ThemeToggle() {
   const { setTheme } = useTheme()
+  const mounted = useMounted()
+
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="icon" aria-label="Cambiar tema" disabled>
+        <Sun className="h-5 w-5" />
+        <span className="sr-only">Cambiar tema</span>
+      </Button>
+    )
+  }
 
   return (
     <DropdownMenu>
