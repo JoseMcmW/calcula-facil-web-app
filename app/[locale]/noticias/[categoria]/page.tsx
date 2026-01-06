@@ -12,8 +12,6 @@ import { NewsGridSkeleton } from "@/components/noticias/news-skeleton"
 import { getNews } from "@/lib/noticias/api-client"
 import { CATEGORIAS, type NoticiaCategoria } from "@/lib/noticias/types"
 import { Suspense } from "react"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
 import { getDictionary } from "@/lib/getDictionary"
 
 // Categorías válidas
@@ -171,7 +169,7 @@ export default async function CategoriaPage({
 
       {/* Grid de noticias */}
       <section className="container mx-auto px-4 py-8">
-        <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
+        <div className="grid gap-8">
           {/* Contenido principal */}
           <div>
             <Suspense fallback={<NewsGridSkeleton count={10} />}>
@@ -182,14 +180,6 @@ export default async function CategoriaPage({
               />
             </Suspense>
           </div>
-
-          {/* Sidebar con AdSense */}
-          <aside className="space-y-6">
-            {/* AdSense 300x600 */}
-            <div className="sticky top-4">
-              <AdSenseSpace size="sidebar" adSlot={ADSENSE_SLOTS.NEWS.SIDEBAR} />
-            </div>
-          </aside>
         </div>
       </section>
 

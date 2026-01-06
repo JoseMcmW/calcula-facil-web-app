@@ -5,8 +5,6 @@
 
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
 import { AlertCircle, Scale } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -259,11 +257,6 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
               </p>
             </div>
 
-            {/* Ads - Leaderboard */}
-            <div className="mb-8 flex justify-center">
-              <AdSenseSpace size="leaderboard" adSlot={ADSENSE_SLOTS.CONTENT.LEADERBOARD} />
-            </div>
-
             {/* Introduction */}
             <Card className="mb-6">
               <CardContent className="pt-6">
@@ -295,19 +288,8 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
                     <p className="text-muted-foreground leading-relaxed">{section.content}</p>
                   </CardContent>
                 </Card>
-                {/* Ads - Rectangle after every 2 sections */}
-                {(index + 1) % 2 === 0 && index < sections.length - 1 && (
-                  <div key={`ad-${index}`} className="mb-8 flex justify-center">
-                    <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.CONTENT.RECTANGLE} />
-                  </div>
-                )}
               </>
             ))}
-
-            {/* Ads - Rectangle before Contact */}
-            <div className="mb-8 flex justify-center">
-              <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.CONTENT.RECTANGLE} />
-            </div>
 
             {/* Contact */}
             <Card className="mb-6 bg-muted/50">

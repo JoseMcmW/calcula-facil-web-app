@@ -8,8 +8,6 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Calculator } from "lucide-react"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
 import type { Locale } from "@/config/i18n.config"
 
 interface FooterProps {
@@ -220,13 +218,6 @@ export function Footer({ locale = "es" }: FooterProps) {
                 </Link>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Espacio para Google AdSense */}
-        <div className="mt-8 border-t border-border pt-8">
-          <div className="flex justify-center">
-            <AdSenseSpace size="leaderboard" adSlot={ADSENSE_SLOTS.FOOTER.LEADERBOARD} />
           </div>
         </div>
 
