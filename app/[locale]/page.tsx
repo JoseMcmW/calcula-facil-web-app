@@ -10,8 +10,6 @@ import type { Metadata } from "next"
 import { ArrowRight, Calculator, TrendingUp, Heart, DollarSign, Percent, Scale } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { OrganizationSchema, WebSiteSchema } from "@/components/structured-data"
 import { getDictionary } from "@/lib/getDictionary"
@@ -149,11 +147,6 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
           </div>
         </section>
 
-        {/* Espacio para AdSense - Leaderboard */}
-        <section className="container mx-auto px-4 py-4">
-          <AdSenseSpace size="leaderboard" className="mx-auto max-w-4xl" adSlot={ADSENSE_SLOTS.HOME.LEADERBOARD} />
-        </section>
-
         {/* Calculadoras Populares */}
         <section id="populares" className="container mx-auto px-4 py-16">
           <div className="mb-12 text-center animate-fade-in">
@@ -234,11 +227,6 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
               })}
             </div>
           </div>
-        </section>
-
-        {/* Espacio para AdSense - Rectangle */}
-        <section className="container mx-auto px-4 py-8">
-          <AdSenseSpace size="rectangle" className="mx-auto" adSlot={ADSENSE_SLOTS.HOME.RECTANGLE} />
         </section>
 
         {/* Legal Disclaimer */}

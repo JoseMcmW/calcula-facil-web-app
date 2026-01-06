@@ -1,9 +1,7 @@
 import type { Metadata } from "next"
 import { getDictionary } from "@/lib/getDictionary"
 import type { Locale } from "@/config/i18n.config"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params
@@ -277,11 +275,6 @@ Creemos en la transparencia total. Esta política describe exactamente cómo fun
         <p className="text-sm text-muted-foreground">{pageContent.lastUpdated}</p>
       </div>
 
-      {/* AdSense Leaderboard */}
-      <div className="mb-8 flex justify-center">
-        <AdSenseSpace size="leaderboard" adSlot={ADSENSE_SLOTS.CONTENT.LEADERBOARD} />
-      </div>
-
       <Card className="mb-8">
         <CardContent className="pt-6">
           <p className="text-muted-foreground leading-relaxed">{pageContent.intro}</p>
@@ -305,11 +298,6 @@ Creemos en la transparencia total. Esta política describe exactamente cómo fun
             </CardContent>
           </Card>
         ))}
-      </div>
-
-      {/* AdSense Rectangle */}
-      <div className="my-8 flex justify-center">
-        <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.CONTENT.RECTANGLE} />
       </div>
 
       <Card className="mt-8 bg-muted/50">
