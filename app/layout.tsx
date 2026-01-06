@@ -5,7 +5,6 @@ import { Inter, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { ThemeProvider } from "@/components/theme-provider"
-import { AutoAds } from "@/components/auto-ads"
 import "./globals.css"
 
 // Configuración de fuentes optimizadas
@@ -132,15 +131,32 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
           <Analytics />
-          <AutoAds />
         </ThemeProvider>
-        {/* Google AdSense Script */}
-        <Script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID}`}
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        {/* Google AdSense Script - Only in production */}
+        {process.env.NODE_ENV === 'production' && (
+          <>
+            <Script
+              id="adsbygoogle-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.adsbygoogle = window.adsbygoogle || [];
+                  (adsbygoogle = window.adsbygoogle || []).push({
+                    google_ad_client: "${process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID ? 'ca-pub-' + process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID : ''}",
+                    enable_page_level_ads: true
+                  });
+                `,
+              }}
+            />
+            <Script
+              id="adsbygoogle-js"
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+              crossOrigin="anonymous"
+              strategy="afterInteractive"
+            />
+          </>
+        )}
       </body>
     </html>
   )
