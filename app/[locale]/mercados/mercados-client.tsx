@@ -21,8 +21,6 @@ import type {
 } from "@/lib/mercados/types"
 import { RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
 
 interface MercadosClientProps {
   locale: Locale
@@ -225,11 +223,6 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
         </div>
       </section>
 
-      {/* AdSense Space - Top */}
-      <section className="container mx-auto px-4 py-4">
-        <AdSenseSpace size="leaderboard" className="mx-auto" adSlot={ADSENSE_SLOTS.MARKETS.LEADERBOARD} />
-      </section>
-
       {/* Widgets Grid */}
       <section className="container mx-auto px-4 py-8">
         <div className="grid gap-6">
@@ -249,11 +242,6 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
               locale={locale}
               translations={translations.mercados}
             />
-          </div>
-
-          {/* AdSense Space - Middle */}
-          <div className="flex justify-center py-4">
-            <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.MARKETS.RECTANGLE} />
           </div>
 
           {/* Row 2: Indicadores Económicos (Full Width) */}
@@ -282,11 +270,6 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
               translations={translations.mercados}
             />
           </div>
-        </div>
-
-        {/* AdSense Space - Bottom */}
-        <div className="mt-8 flex justify-center">
-          <AdSenseSpace size="rectangle" adSlot={ADSENSE_SLOTS.MARKETS.RECTANGLE} />
         </div>
 
         {/* Info Notice */}
