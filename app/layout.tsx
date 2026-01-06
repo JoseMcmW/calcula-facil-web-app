@@ -5,6 +5,7 @@ import { Inter, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { GoogleAnalytics } from "@/components/google-analytics"
 import { ThemeProvider } from "@/components/theme-provider"
+import { AutoAds } from "@/components/auto-ads"
 import "./globals.css"
 
 // Configuración de fuentes optimizadas
@@ -131,6 +132,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
           <Analytics />
+          <AutoAds />
         </ThemeProvider>
         {/* Google AdSense Script */}
         <Script

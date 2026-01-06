@@ -21,8 +21,6 @@ import {
 } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { AdSenseSpace } from "@/components/adsense-space"
-import { ADSENSE_SLOTS } from "@/lib/adsense"
 import { getDictionary } from "@/lib/getDictionary"
 
 // Tipo para definir calculadoras
@@ -195,11 +193,6 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
           </div>
         </section>
 
-        {/* AdSense Space */}
-        <section className="container mx-auto px-4 py-4">
-          <AdSenseSpace size="leaderboard" className="mx-auto max-w-4xl" adSlot={ADSENSE_SLOTS.CALCULATORS_LIST.LEADERBOARD} />
-        </section>
-
         {/* Calculadoras por categoría */}
         {categorias.map((categoria) => {
           const calcPorCategoria = calculadoras.filter((c) => c.categoryKey === categoria)
@@ -243,11 +236,6 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
             </section>
           )
         })}
-
-        {/* AdSense Space */}
-        <section className="container mx-auto px-4 py-8">
-          <AdSenseSpace size="rectangle" className="mx-auto" adSlot={ADSENSE_SLOTS.CALCULATORS_LIST.RECTANGLE} />
-        </section>
       </main>
     </>
   )
