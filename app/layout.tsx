@@ -96,10 +96,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION, // Replace with actual verification code
-  },
-  other: {
-    "google-site-verification": "process.env.GOOGLE_SITE_VERIFICATION", // Replace with actual
+    google: process.env.GOOGLE_SITE_VERIFICATION,
   },
 }
 
