@@ -22,6 +22,7 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { getDictionary } from "@/lib/getDictionary"
+import { ItemListSchema, BreadcrumbSchema } from "@/components/structured-data"
 
 // Tipo para definir calculadoras
 type Calculadora = {
@@ -153,8 +154,28 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
   // Agrupar calculadoras por categoría
   const categorias = Array.from(new Set(calculadoras.map((c) => c.categoryKey)))
 
+  // Preparar items para el schema de ItemList
+  const itemListItems = calculadoras.map((calc) => ({
+    name: String(dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators]),
+    description: String(dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators]),
+    url: `https://calculadorafacilonline.com${baseUrl}/calculadoras/${calc.id}`,
+  }))
+
   return (
     <>
+      {/* Structured Data for SEO */}
+      <BreadcrumbSchema
+        items={[
+          { name: "Inicio", url: `https://calculadorafacilonline.com${baseUrl}` },
+          { name: "Calculadoras", url: `https://calculadorafacilonline.com${baseUrl}/calculadoras` },
+        ]}
+      />
+      <ItemListSchema
+        name={String(dictionary.calculators.allCalculators)}
+        description={String(dictionary.calculators.allCalculatorsDescription)}
+        items={itemListItems}
+      />
+
       <main className="flex-1">
         {/* Modern Minimalist Header */}
         <section className="relative overflow-hidden bg-background py-8">
