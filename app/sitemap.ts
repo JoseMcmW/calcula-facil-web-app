@@ -1,9 +1,9 @@
 import { MetadataRoute } from 'next'
-import { i18n } from '@/config/i18n.config'
+import { i18n, type Locale } from '@/config/i18n.config'
 
 /**
- * Dynamic Sitemap Generator
- * Automatically generates sitemap.xml for all pages in all supported locales
+ * Dynamic Sitemap Generator with hreflang alternates
+ * Optimizado para SEO multiidioma según Google Best Practices
  * https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
  */
 
@@ -34,14 +34,35 @@ const staticPages = [
   '/privacidad',   // Privacy policy
 ]
 
+// Helper para generar alternates hreflang
+function generateAlternates(path: string) {
+  const baseUrl = 'https://calculadorafacilonline.com'
+  const alternates: { hreflang: string; href: string }[] = []
+  
+  for (const locale of i18n.locales) {
+    const localePrefix = locale === i18n.defaultLocale ? '' : `/${locale}`
+    alternates.push({
+      hreflang: locale,
+      href: `${baseUrl}${localePrefix}${path}`,
+    })
+  }
+  
+  // x-default apunta al idioma por defecto (español)
+  alternates.push({
+    hreflang: 'x-default',
+    href: `${baseUrl}${path}`,
+  })
+  
+  return alternates
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://calculadorafacilonline.com'
   const currentDate = new Date()
   const urls: MetadataRoute.Sitemap = []
 
-  // Generate URLs for each locale
+  // Generate URLs for each locale with alternates
   for (const locale of i18n.locales) {
-    // For default locale (es), don't add locale prefix
     const localePrefix = locale === i18n.defaultLocale ? '' : `/${locale}`
 
     // Add static pages for this locale
@@ -51,16 +72,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: currentDate,
         changeFrequency: page === '' ? 'daily' : 'weekly',
         priority: page === '' ? 1.0 : page === '/calculadoras' ? 0.9 : 0.7,
+        alternates: {
+          languages: Object.fromEntries(
+            i18n.locales.map((loc) => [
+              loc,
+              `${baseUrl}${loc === i18n.defaultLocale ? '' : `/${loc}`}${page}`,
+            ])
+          ) as Record<Locale | 'x-default', string>,
+        },
       })
     }
 
-    // Add calculator pages for this locale
+    // Add calculator pages for this locale with alternates
     for (const slug of calculadoras) {
+      const calcPath = `/calculadoras/${slug}`
       urls.push({
-        url: `${baseUrl}${localePrefix}/calculadoras/${slug}`,
+        url: `${baseUrl}${localePrefix}${calcPath}`,
         lastModified: currentDate,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
+        alternates: {
+          languages: Object.fromEntries(
+            i18n.locales.map((loc) => [
+              loc,
+              `${baseUrl}${loc === i18n.defaultLocale ? '' : `/${loc}`}${calcPath}`,
+            ])
+          ) as Record<Locale | 'x-default', string>,
+        },
       })
     }
   }

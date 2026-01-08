@@ -175,3 +175,67 @@ export function HowToSchema({ name, description, steps }: HowToSchemaProps) {
   return <StructuredData data={schema} />
 }
 
+// ItemList Schema (for calculators list page - improves SEO)
+interface ItemListItem {
+  name: string
+  description: string
+  url: string
+}
+
+interface ItemListSchemaProps {
+  name: string
+  description: string
+  items: ItemListItem[]
+}
+
+export function ItemListSchema({ name, description, items }: ItemListSchemaProps) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": name,
+    "description": description,
+    "numberOfItems": items.length,
+    "itemListElement": items.map((item, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": item.name,
+        "description": item.description,
+        "url": item.url,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+        },
+      },
+    })),
+  }
+
+  return <StructuredData data={schema} />
+}
+
+// CollectionPage Schema (for main calculators page)
+interface CollectionPageSchemaProps {
+  name: string
+  description: string
+  url: string
+}
+
+export function CollectionPageSchema({ name, description, url }: CollectionPageSchemaProps) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": name,
+    "description": description,
+    "url": url,
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": [],
+    },
+  }
+
+  return <StructuredData data={schema} />
+}
