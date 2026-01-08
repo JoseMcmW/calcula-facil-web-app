@@ -132,30 +132,15 @@ export default function RootLayout({
           {children}
           <Analytics />
         </ThemeProvider>
-        {/* Google AdSense Script - Only in production */}
+        {/* Google AdSense Script - Anuncios Automáticos */}
         {process.env.NODE_ENV === 'production' && (
-          <>
-            <Script
-              id="adsbygoogle-init"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.adsbygoogle = window.adsbygoogle || [];
-                  (adsbygoogle = window.adsbygoogle || []).push({
-                    google_ad_client: "${process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID ? 'ca-pub-' + process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ID : ''}",
-                    enable_page_level_ads: true
-                  });
-                `,
-              }}
-            />
-            <Script
-              id="adsbygoogle-js"
-              async
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-              crossOrigin="anonymous"
-              strategy="afterInteractive"
-            />
-          </>
+          <Script
+            id="adsbygoogle-js"
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030077595594237"
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
         )}
       </body>
     </html>
