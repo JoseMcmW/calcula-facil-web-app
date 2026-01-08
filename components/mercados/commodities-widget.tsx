@@ -8,6 +8,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { Commodity } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
+import type { DictionaryMercados } from "@/types/dictionary"
 import { TrendingUp, TrendingDown, Minus } from "lucide-react"
 
 interface CommoditiesWidgetProps {
@@ -17,7 +18,7 @@ interface CommoditiesWidgetProps {
   lastUpdate?: string
   isLoading?: boolean
   locale?: string
-  translations?: any
+  translations?: DictionaryMercados
 }
 
 // Mapeo de símbolos a emojis
@@ -51,7 +52,8 @@ export function CommoditiesWidget({ commodities, title = "Materias Primas", load
 
   // Helper function to get translated commodity name
   const getCommodityName = (symbol: string): string => {
-    return translations?.commodityNames?.[symbol] || symbol
+    const commodityNames = translations?.commodityNames as Record<string, string> | undefined
+    return commodityNames?.[symbol] || symbol
   }
   const displayLoading = loading || isLoading
   if (displayLoading) {

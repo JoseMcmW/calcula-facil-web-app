@@ -9,6 +9,7 @@ import {
   Star,
   HelpCircle,
   Calculator,
+  type LucideIcon,
 } from 'lucide-react'
 import type { CalculatorContent } from '@/lib/mdx-utils'
 import type { Locale } from '@/config/i18n.config'
@@ -32,7 +33,7 @@ export function CalculatorContentRenderer({
   const sections = content.content.split(/(?=^## )/gm).filter(Boolean)
 
   // Map section titles to icons
-  const sectionIcons: Record<string, any> = {
+  const sectionIcons: Record<string, LucideIcon> = {
     '¿Qué es': Info,
     'Cómo Usar': ListChecks,
     'Cómo usar': ListChecks,

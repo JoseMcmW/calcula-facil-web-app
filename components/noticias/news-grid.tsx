@@ -5,11 +5,12 @@
 
 import { NewsCard } from "./news-card"
 import type { NewsDataArticle } from "@/lib/noticias/types"
+import type { Dictionary } from "@/types/dictionary"
 
 interface NewsGridProps {
   articles: NewsDataArticle[]
   locale: string
-  dict: any
+  dict: Dictionary
 }
 
 export function NewsGrid({ articles, locale, dict }: NewsGridProps) {

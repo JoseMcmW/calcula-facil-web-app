@@ -10,12 +10,13 @@ import { ExternalLink, Calendar, Building2 } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { NewsDataArticle } from "@/lib/noticias/types"
+import type { Dictionary } from "@/types/dictionary"
 import { formatNewsDate, getShortDescription } from "@/lib/noticias/api-client"
 
 interface NewsCardProps {
   article: NewsDataArticle
   locale: string
-  dict: any // Dictionary object with translations
+  dict: Dictionary
 }
 
 export function NewsCard({ article, locale, dict }: NewsCardProps) {

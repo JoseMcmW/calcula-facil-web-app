@@ -5,6 +5,7 @@
 
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
+import type { Dictionary } from "@/types/dictionary"
 import { notFound } from "next/navigation"
 import { NewsCard } from "@/components/noticias/news-card"
 import { NewsFilters } from "@/components/noticias/news-filters"
@@ -76,7 +77,7 @@ async function CategoryNewsContent({
 }: {
   categoria: NoticiaCategoria
   locale: Locale
-  dict: any
+  dict: Dictionary
 }) {
   // Obtener noticias de la categoría
   const { articles } = await getNews({ category: categoria, locale, limit: 10 })
@@ -126,7 +127,7 @@ export default async function CategoriaPage({
       {/* Modern Minimalist Category Header */}
       <section className="relative overflow-hidden bg-background py-8">
         {/* Gradient from category color to transparent */}
-        <div className={`absolute inset-0 bg-gradient-to-b ${cat.color}`} />
+        <div className={`absolute inset-0 bg-linear-to-b ${cat.color}`} />
 
         {/* Dot Pattern - Primary Color */}
         <div className="absolute inset-0 opacity-[0.15]"

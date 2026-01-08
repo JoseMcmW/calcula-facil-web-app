@@ -6,8 +6,11 @@
 
 import type React from "react"
 
+// JSON-LD schema type - using unknown for flexibility with schema.org structures
+type JsonLdSchema = Record<string, unknown>
+
 interface StructuredDataProps {
-  data: Record<string, any>
+  data: JsonLdSchema
 }
 
 export function StructuredData({ data }: StructuredDataProps) {

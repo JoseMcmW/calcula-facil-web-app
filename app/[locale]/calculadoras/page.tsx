@@ -180,7 +180,7 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
         {/* Modern Minimalist Header */}
         <section className="relative overflow-hidden bg-background py-8">
           {/* Gradient from primary color to transparent */}
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/5 to-transparent" />
 
           {/* Dot Pattern - Primary Color */}
           <div className="absolute inset-0 opacity-[0.15]"

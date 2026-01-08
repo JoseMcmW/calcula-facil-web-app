@@ -10,6 +10,8 @@ import type { ExchangeRate } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
 import { TrendingUp, TrendingDown, Minus } from "lucide-react"
 
+import type { DictionaryMercados } from "@/types/dictionary"
+
 interface DivisasWidgetProps {
   rates: ExchangeRate[]
   title?: string
@@ -17,7 +19,7 @@ interface DivisasWidgetProps {
   lastUpdate?: string
   isLoading?: boolean
   locale?: string
-  translations?: any
+  translations?: DictionaryMercados
 }
 
 export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = false, isLoading, locale = "es", translations }: DivisasWidgetProps) {

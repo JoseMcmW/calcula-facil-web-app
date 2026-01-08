@@ -13,11 +13,13 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
+import type { Dictionary } from "@/types/dictionary"
+
 // Popular currencies for better UX
 const POPULAR_CURRENCIES = ["ARS", "AUD", "BRL", "CAD", "CHF", "CLP", "CNY", "COP", "EUR", "GBP",  "JPY", "MXN", "NZD", "PEN", "UYU", "USD"];
 
 interface CalculadoraConversorDivisasProps {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 const CURRENCY_NAMES: Record<string, string> = {

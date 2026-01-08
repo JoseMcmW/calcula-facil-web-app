@@ -3,6 +3,7 @@
 import { useDroppable } from '@dnd-kit/core';
 import { motion } from 'framer-motion';
 import { Person, ReceiptItem } from '@/types/bill-splitter';
+import type { Dictionary } from '@/types/dictionary';
 import { User, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/bill-splitter/formatNumber';
@@ -13,7 +14,7 @@ interface PersonCardProps {
   total: number;
   onRemove: (id: string) => void;
   onUnassignItem: (itemId: string) => void;
-  dictionary?: Record<string, any>;
+  dictionary?: Dictionary;
 }
 
 export default function PersonCard({ person, items, total, onRemove, onUnassignItem, dictionary }: PersonCardProps) {

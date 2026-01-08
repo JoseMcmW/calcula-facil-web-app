@@ -8,6 +8,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { CryptoAsset } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent, formatLargeNumber } from "@/lib/mercados/types"
+import type { DictionaryMercados } from "@/types/dictionary"
 import { TrendingUp, TrendingDown } from "lucide-react"
 import Image from "next/image"
 
@@ -18,7 +19,7 @@ interface CryptoWidgetProps {
   lastUpdate?: string
   isLoading?: boolean
   locale?: string
-  translations?: any
+  translations?: DictionaryMercados
 }
 
 export function CryptoWidget({ assets, title = "Criptomonedas", loading = false, isLoading, locale = "es", translations }: CryptoWidgetProps) {

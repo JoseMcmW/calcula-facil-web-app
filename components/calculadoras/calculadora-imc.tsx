@@ -18,8 +18,10 @@ type IMCCategoria = {
   descripcion: string
 }
 
+import type { Dictionary } from "@/types/dictionary"
+
 interface Props {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 export function CalculadoraIMC({ dictionary }: Props) {

@@ -14,7 +14,7 @@ import {
 import { snapCenterToCursor } from '@dnd-kit/modifiers';
 import confetti from 'canvas-confetti';
 import { User } from 'lucide-react';
-import { ReceiptItem, Person, Assignment, BillSplitterState } from '@/types/bill-splitter';
+import { ReceiptItem, Person, Assignment, BillSplitterState, Receipt } from '@/types/bill-splitter';
 import { calculatePersonTotal, calculateAssignmentsTotal } from '@/lib/bill-splitter/calculations';
 import { isComplete } from '@/lib/bill-splitter/validations';
 import { saveSession, loadSession, clearSession } from '@/lib/bill-splitter/storage';
@@ -26,9 +26,18 @@ import DraggableItem from './DraggableItem';
 import PersonCard from './PersonCard';
 import AddItemForm from './AddItemForm';
 import AddPersonForm from './AddPersonForm';
+import type { Dictionary } from '@/types/dictionary';
+
+// Tipo para el resultado del escaneo OCR
+interface ScanResult {
+  success?: boolean;
+  receipt?: Receipt;
+  error?: string;
+  message?: string;
+}
 
 interface BillSplitterCalculatorProps {
-  dictionary?: Record<string, any>;
+  dictionary?: Dictionary;
 }
 
 export default function BillSplitterCalculator({ dictionary }: BillSplitterCalculatorProps) {
@@ -162,7 +171,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
     });
   };
 
-  const handleScanReceipt = async (result: any) => {
+  const handleScanReceipt = async (result: ScanResult) => {
     setState(prev => ({ ...prev, isScanning: true, error: null }));
 
     try {
@@ -170,7 +179,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
       if (result.error) {
         setState(prev => ({
           ...prev,
-          error: result.message,
+          error: result.message ?? result.error ?? 'Error desconocido',
           isScanning: false
         }));
         return;
@@ -178,15 +187,16 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
 
       // Resultado exitoso
       if (result.success && result.receipt) {
+        const receipt = result.receipt;
         setState(prev => ({
           ...prev,
-          receipt: result.receipt,
-          items: result.receipt.items,
+          receipt: receipt,
+          items: receipt.items,
           isScanning: false
         }));
       }
-    } catch (error: any) {
-      console.error('Error procesando resultado OCR:', error);
+    } catch (err) {
+      console.error('Error procesando resultado OCR:', err);
       setState(prev => ({
         ...prev,
         error: 'Error inesperado al procesar la factura',
@@ -493,7 +503,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
               {/* Opción 1: Manual */}
               <button
                 onClick={() => setStartMode('manual')}
-                className="group relative overflow-hidden rounded-lg border-2 border-border hover:border-primary transition-all p-6 text-center bg-gradient-to-br from-background to-muted/20 hover:scale-105"
+                className="group relative overflow-hidden rounded-lg border-2 border-border hover:border-primary transition-all p-6 text-center bg-linear-to-br from-background to-muted/20 hover:scale-105"
               >
                 <div className="space-y-3">
                   <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -509,7 +519,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
               {/* Opción 2: Cámara */}
               <button
                 onClick={() => setStartMode('camera')}
-                className="group relative overflow-hidden rounded-lg border-2 border-border hover:border-primary transition-all p-6 text-center bg-gradient-to-br from-background to-muted/20 hover:scale-105"
+                className="group relative overflow-hidden rounded-lg border-2 border-border hover:border-primary transition-all p-6 text-center bg-linear-to-br from-background to-muted/20 hover:scale-105"
               >
                 <div className="space-y-3">
                   <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -525,7 +535,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
               {/* Opción 3: Adjuntar */}
               <button
                 onClick={() => setStartMode('upload')}
-                className="group relative overflow-hidden rounded-lg border-2 border-border hover:border-primary transition-all p-6 text-center bg-gradient-to-br from-background to-muted/20 hover:scale-105"
+                className="group relative overflow-hidden rounded-lg border-2 border-border hover:border-primary transition-all p-6 text-center bg-linear-to-br from-background to-muted/20 hover:scale-105"
               >
                 <div className="space-y-3">
                   <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -557,7 +567,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
 
         {/* Mensaje de bienvenida modo manual */}
         {startMode === 'manual' && state.items.length === 0 && !state.error && (
-          <Card className="p-6 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20">
+          <Card className="p-6 bg-linear-to-br from-primary/5 to-primary/10 border-primary/20">
             <div className="text-center space-y-2">
               <h2 className="text-xl font-semibold">✏️ {dictionary?.billSplitter?.manual?.activated}</h2>
               <p className="text-sm text-muted-foreground">
@@ -704,7 +714,7 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
       {/* DragOverlay mejorado con snapCenterToCursor */}
       <DragOverlay>
         {activeItem ? (
-          <div className="bg-gradient-to-br from-primary/20 to-primary/10 border-2 border-primary shadow-2xl rounded-lg p-4 cursor-grabbing backdrop-blur-sm">
+          <div className="bg-linear-to-br from-primary/20 to-primary/10 border-2 border-primary shadow-2xl rounded-lg p-4 cursor-grabbing backdrop-blur-sm">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <p className="font-bold text-primary">{activeItem.name}</p>

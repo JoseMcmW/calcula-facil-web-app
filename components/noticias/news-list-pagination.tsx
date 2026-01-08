@@ -3,6 +3,7 @@
 import { useState } from "react"
 import type { Locale } from "@/config/i18n.config"
 import type { NewsDataArticle } from "@/lib/noticias/types"
+import type { Dictionary } from "@/types/dictionary"
 import { NewsCard } from "./news-card"
 import { Button } from "@/components/ui/button"
 import { Loader2 } from "lucide-react"
@@ -11,7 +12,7 @@ interface NewsListWithPaginationProps {
   initialNews: NewsDataArticle[]
   allAvailableNews: NewsDataArticle[]
   locale: Locale
-  dict: any
+  dict: Dictionary
 }
 
 export function NewsListWithPagination({
