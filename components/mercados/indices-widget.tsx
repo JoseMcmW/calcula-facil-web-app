@@ -8,6 +8,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { StockIndex } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
+import type { DictionaryMercados } from "@/types/dictionary"
 import { TrendingUp, TrendingDown, Minus } from "lucide-react"
 
 interface IndicesWidgetProps {
@@ -15,7 +16,7 @@ interface IndicesWidgetProps {
   title: string
   loading?: boolean
   locale?: string
-  translations?: any
+  translations?: DictionaryMercados
 }
 
 // Mapeo de países a banderas emoji

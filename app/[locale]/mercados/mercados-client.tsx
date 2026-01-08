@@ -19,12 +19,13 @@ import type {
   IndicadoresResponse,
   CommoditiesResponse,
 } from "@/lib/mercados/types"
+import type { Dictionary } from "@/types/dictionary"
 import { RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface MercadosClientProps {
   locale: Locale
-  translations: any
+  translations: Dictionary
 }
 
 interface MarketData {
@@ -163,7 +164,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
       {/* Modern Minimalist Header */}
       <section className="relative overflow-hidden bg-background py-8">
         {/* Gradient from primary color to transparent */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/5 to-transparent" />
 
         {/* Dot Pattern - Primary Color */}
         <div className="absolute inset-0 opacity-[0.15]"

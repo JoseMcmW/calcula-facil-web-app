@@ -5,9 +5,10 @@
  */
 
 import { AlertCircle } from "lucide-react"
+import type { Dictionary } from "@/types/dictionary"
 
 interface LegalDisclaimerProps {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 export function LegalDisclaimer({ dictionary }: LegalDisclaimerProps) {

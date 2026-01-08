@@ -5,12 +5,13 @@
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { CATEGORIAS, type NoticiaCategoria } from "@/lib/noticias/types"
+import type { Dictionary } from "@/types/dictionary"
 
 interface NewsFiltersProps {
   currentCategory?: NoticiaCategoria
   locale: string
   baseUrl: string
-  dict: any // Dictionary object with translations
+  dict: Dictionary
 }
 
 export function NewsFilters({

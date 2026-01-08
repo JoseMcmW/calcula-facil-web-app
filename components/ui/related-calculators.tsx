@@ -2,11 +2,12 @@ import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Calculator, ArrowRight } from 'lucide-react'
 import type { Locale } from '@/config/i18n.config'
+import type { ReactNode } from 'react'
 
 interface RelatedCalculator {
   slug: string
   title: string
-  icon?: any
+  icon?: ReactNode
 }
 
 interface RelatedCalculatorsProps {

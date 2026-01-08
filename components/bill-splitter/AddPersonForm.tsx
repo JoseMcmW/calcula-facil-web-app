@@ -4,10 +4,11 @@ import { useState } from 'react';
 import { UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import type { Dictionary } from '@/types/dictionary';
 
 interface AddPersonFormProps {
   onAdd: (name: string) => void;
-  dictionary?: Record<string, any>;
+  dictionary?: Dictionary;
 }
 
 export default function AddPersonForm({ onAdd, dictionary }: AddPersonFormProps) {

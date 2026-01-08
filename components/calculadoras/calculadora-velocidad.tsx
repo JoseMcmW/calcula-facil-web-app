@@ -10,9 +10,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import type { Dictionary } from "@/types/dictionary"
 
 interface Props {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 // Conversiones a m/s (metros por segundo) como base
@@ -66,7 +67,8 @@ export function CalculadoraVelocidad({ dictionary }: Props) {
       "mach": "mach"
     }
     const key = mapeo[unidad] || unidad
-    return t.units[key] || unidad
+    const units = t.units as Record<string, string>
+    return units[key] || unidad
   }
 
   const convertir = () => {
