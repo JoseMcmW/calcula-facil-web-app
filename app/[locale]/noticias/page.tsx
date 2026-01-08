@@ -5,6 +5,7 @@
 
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
+import type { Dictionary } from "@/types/dictionary"
 import { NewsFilters } from "@/components/noticias/news-filters"
 import { NewsGridSkeleton } from "@/components/noticias/news-skeleton"
 import { getAllCategoriesNews } from "@/lib/noticias/api-client"
@@ -49,7 +50,7 @@ export async function generateMetadata({
   }
 }
 
-async function NewsContent({ locale, dict }: { locale: Locale; dict: any }) {
+async function NewsContent({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   // Obtener noticias de todas las categorías
   const newsbyCategory = await getAllCategoriesNews(locale)
 
@@ -102,7 +103,7 @@ export default async function NoticiasPage({
       {/* Modern Minimalist Header */}
       <section className="relative overflow-hidden bg-background py-8">
         {/* Gradient from primary color to transparent */}
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/5 to-transparent" />
 
         {/* Dot Pattern - Primary Color */}
         <div className="absolute inset-0 opacity-[0.15]"

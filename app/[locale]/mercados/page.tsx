@@ -1,7 +1,7 @@
 /**
  * Dashboard de Mercados Financieros
  * Página principal con datos en tiempo real
- * 
+ *
  * Incluye:
  * - Divisas principales
  * - Top 10 Criptomonedas

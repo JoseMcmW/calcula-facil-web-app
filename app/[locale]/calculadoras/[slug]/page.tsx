@@ -213,7 +213,7 @@ export default async function CalculadoraPage({ params }: Props) {
         {/* Modern Minimalist Header - Same style as Mercado */}
         <section className="relative overflow-hidden bg-background py-8">
           {/* Gradient from primary color to transparent */}
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/5 to-transparent" />
 
           {/* Dot Pattern - Primary Color */}
           <div

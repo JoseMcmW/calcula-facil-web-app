@@ -1,8 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import type { ReceiptItem } from '@/types/bill-splitter';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+// Tipo para los items parseados de Gemini
+interface GeminiParsedItem {
+  name: string;
+  price: number;
+  quantity?: number;
+}
+
+// Función auxiliar para obtener mensaje de error
+function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  return String(error);
+}
 
 // Función auxiliar para esperar (delay)
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -13,20 +27,21 @@ async function retryWithBackoff<T>(
   maxRetries: number = 3,
   baseDelay: number = 2000
 ): Promise<T> {
-  let lastError: any;
+  let lastError: unknown;
   
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
       return await fn();
-    } catch (error: any) {
+    } catch (error) {
       lastError = error;
+      const errorMessage = getErrorMessage(error);
       
       // Si es un error 503 (servicio sobrecargado) o 429 (rate limit), hacer retry
       const isRetryableError = 
-        error.message?.includes('503') || 
-        error.message?.includes('overloaded') ||
-        error.message?.includes('429') ||
-        error.message?.includes('rate limit');
+        errorMessage.includes('503') || 
+        errorMessage.includes('overloaded') ||
+        errorMessage.includes('429') ||
+        errorMessage.includes('rate limit');
       
       // Si no es un error que permita retry, o es el último intento, lanzar error
       if (!isRetryableError || attempt === maxRetries - 1) {
@@ -166,10 +181,10 @@ Ahora analiza la factura:`;
     }
 
     // Procesar items: Si quantity > 1, crear items separados
-    const processedItems: any[] = [];
+    const processedItems: ReceiptItem[] = [];
     let itemIdCounter = 0;
 
-    parsedData.items.forEach((item: any) => {
+    (parsedData.items as GeminiParsedItem[]).forEach((item: GeminiParsedItem) => {
       const quantity = item.quantity || 1;
       const totalPrice = item.price || 0;
       const pricePerUnit = quantity > 1 ? totalPrice / quantity : totalPrice;
@@ -236,40 +251,41 @@ Ahora analiza la factura:`;
       message: `🤖 IA detectó ${processedItems.length} items correctamente (Total: $${calculatedTotal.toFixed(2)})`
     });
 
-  } catch (error: any) {
+  } catch (error) {
+    const errorMessage = getErrorMessage(error);
     console.error('❌ Error en análisis con Gemini:', error);
     
     // Error de API key
-    if (error.message?.includes('API key')) {
+    if (errorMessage.includes('API key')) {
       return NextResponse.json(
         { 
           error: 'API key inválida',
           message: 'Tu API key de Gemini es inválida o expiró. Genera una nueva en https://aistudio.google.com/app/apikey',
-          details: error.message 
+          details: errorMessage 
         },
         { status: 401 }
       );
     }
 
     // Error 503 - Servicio sobrecargado (después de intentos)
-    if (error.message?.includes('503') || error.message?.includes('overloaded')) {
+    if (errorMessage.includes('503') || errorMessage.includes('overloaded')) {
       return NextResponse.json(
         { 
           error: 'Servicio temporalmente no disponible',
           message: 'El servicio de Gemini AI está experimentando alta demanda. Ya intentamos 3 veces automáticamente. Por favor espera 30 segundos y vuelve a intentar.',
-          details: error.message 
+          details: errorMessage 
         },
         { status: 503 }
       );
     }
 
     // Error de quota / rate limit
-    if (error.message?.includes('quota') || error.message?.includes('rate limit') || error.message?.includes('429')) {
+    if (errorMessage.includes('quota') || errorMessage.includes('rate limit') || errorMessage.includes('429')) {
       return NextResponse.json(
         { 
           error: 'Límite de requests excedido',
           message: 'Has alcanzado el límite de requests gratuitos de Gemini (60/minuto). Espera un momento y vuelve a intentar.',
-          details: error.message 
+          details: errorMessage 
         },
         { status: 429 }
       );
@@ -280,7 +296,7 @@ Ahora analiza la factura:`;
       { 
         error: 'Error al analizar factura',
         message: 'Ocurrió un error con Gemini AI. Por favor intenta de nuevo o agrega los items manualmente.',
-        details: error.message 
+        details: errorMessage 
       },
       { status: 500 }
     );

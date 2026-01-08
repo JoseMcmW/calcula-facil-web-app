@@ -9,9 +9,10 @@ import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import type { Dictionary } from "@/types/dictionary"
 
 interface Props {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 export function CalculadoraCientifica({ dictionary }: Props) {

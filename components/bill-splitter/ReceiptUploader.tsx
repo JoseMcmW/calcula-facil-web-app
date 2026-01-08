@@ -4,12 +4,23 @@ import { useState, useRef, useEffect } from 'react';
 import { Upload, Loader2, Camera, Sparkles, Smartphone, X, Video } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import type { Receipt } from '@/types/bill-splitter';
+import type { Dictionary } from '@/types/dictionary';
+
+// Tipo para el resultado del escaneo OCR
+interface ScanResult {
+  success?: boolean;
+  receipt?: Receipt;
+  error?: string;
+  message?: string;
+  details?: string;
+}
 
 interface ReceiptUploaderProps {
-  onScan: (result: any) => void;
+  onScan: (result: ScanResult) => void;
   isScanning: boolean;
   mode: 'camera' | 'upload';
-  dictionary?: Record<string, any>;
+  dictionary?: Dictionary;
 }
 
 export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }: ReceiptUploaderProps) {
@@ -182,15 +193,16 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
         setIsProcessing(false);
       }, 500);
 
-    } catch (error: any) {
-      console.error('❌ Error en análisis con IA:', error);
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Error desconocido';
+      console.error('❌ Error en análisis con IA:', err);
       setProgress(0);
       setLoadingMessage('');
       setIsProcessing(false);
       onScan({ 
         error: 'Error al procesar la imagen',
-        message: error.message || dictionary?.billSplitter?.receiptUploader?.analyzing || 'No se pudo analizar la factura con IA. Intenta con otra imagen o agrega los items manualmente.',
-        details: error.message
+        message: errorMessage || dictionary?.billSplitter?.receiptUploader?.analyzing || 'No se pudo analizar la factura con IA. Intenta con otra imagen o agrega los items manualmente.',
+        details: errorMessage
       });
     }
   };
@@ -305,7 +317,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
         <h2 className="text-xl font-semibold">
           {mode === 'camera' ? (dictionary?.billSplitter?.receiptUploader?.takePhoto || '1. Toma una Foto de tu Factura') : (dictionary?.billSplitter?.receiptUploader?.attachImage || '1. Adjunta una Imagen de tu Factura')}
         </h2>
-        <div className="flex items-center gap-2 text-xs bg-gradient-to-r from-purple-500/10 to-blue-500/10 px-3 py-1 rounded-full border border-purple-500/20">
+        <div className="flex items-center gap-2 text-xs bg-linear-to-r from-purple-500/10 to-blue-500/10 px-3 py-1 rounded-full border border-purple-500/20">
           <Sparkles className="w-3 h-3 text-purple-500" />
           <span className="font-medium text-purple-600 dark:text-purple-400">{dictionary?.billSplitter?.receiptUploader?.poweredBy || 'Powered by Gemini AI'}</span>
         </div>
@@ -385,10 +397,10 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
                     <div className="w-full max-w-xs mx-auto">
                       <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
                         <div 
-                          className="bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 h-3 rounded-full transition-all duration-500 ease-out relative"
+                          className="bg-linear-to-r from-purple-500 via-blue-500 to-purple-500 h-3 rounded-full transition-all duration-500 ease-out relative"
                           style={{ width: `${progress}%` }}
                         >
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
+                          <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
                         </div>
                       </div>
                       <p className="text-sm text-muted-foreground mt-2 font-medium">{progress}%</p>
@@ -463,10 +475,10 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
                       <div className="w-64 mx-auto mt-3">
                         <div className="w-full bg-white/20 rounded-full h-2 overflow-hidden">
                           <div 
-                            className="bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 h-2 rounded-full transition-all duration-500 ease-out relative"
+                            className="bg-linear-to-r from-purple-400 via-blue-400 to-purple-400 h-2 rounded-full transition-all duration-500 ease-out relative"
                             style={{ width: `${progress}%` }}
                           >
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer" />
+                            <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent animate-shimmer" />
                           </div>
                         </div>
                         <p className="text-sm mt-2 font-semibold">{progress}%</p>
@@ -489,7 +501,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
       )}
 
       <div className="mt-4 space-y-2">
-        <div className="p-3 bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-950/50 dark:to-blue-950/50 rounded-lg border border-purple-200 dark:border-purple-800">
+        <div className="p-3 bg-linear-to-r from-purple-50 to-blue-50 dark:from-purple-950/50 dark:to-blue-950/50 rounded-lg border border-purple-200 dark:border-purple-800">
           <div className="flex items-start gap-2">
             <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
             <p className="text-xs text-purple-800 dark:text-purple-200">

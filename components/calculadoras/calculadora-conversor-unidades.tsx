@@ -11,9 +11,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import type { Dictionary } from "@/types/dictionary"
 
 interface Props {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 // Definición de factores de conversión (sin nombres, que vendrán de las traducciones)
@@ -95,7 +96,8 @@ export function CalculadoraConversorUnidades({ dictionary }: Props) {
                         categoria === 'temperatura' ? 'temperature' : 'volume'
 
     const unidadKey = mapeoUnidades[categoria]?.[unidad] || unidad
-    return t.units[categoriaKey]?.[unidadKey] || unidad
+    const unitsCategory = t.units[categoriaKey] as Record<string, string> | undefined
+    return unitsCategory?.[unidadKey] || unidad
   }
 
   const t = dictionary?.unitConverter || {

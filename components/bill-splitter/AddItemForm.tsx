@@ -4,10 +4,11 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import type { Dictionary } from '@/types/dictionary';
 
 interface AddItemFormProps {
   onAdd: (name: string, price: number) => void;
-  dictionary?: Record<string, any>;
+  dictionary?: Dictionary;
 }
 
 export default function AddItemForm({ onAdd, dictionary }: AddItemFormProps) {

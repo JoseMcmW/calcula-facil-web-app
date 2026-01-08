@@ -21,6 +21,20 @@ type NextFetchInit = RequestInit & {
   next?: { revalidate?: number }
 }
 
+// Tipo para la respuesta de CoinGecko
+interface CoinGeckoMarketData {
+  id: string
+  symbol: string
+  name: string
+  current_price: number
+  price_change_24h: number | null
+  price_change_percentage_24h: number | null
+  market_cap: number | null
+  total_volume: number | null
+  circulating_supply: number | null
+  image: string
+}
+
 import {
   CURRENCY_PAIRS,
   TOP_CRYPTO_IDS,
@@ -166,9 +180,9 @@ export async function fetchCryptoData(): Promise<CryptoResponse> {
 
     if (!response.ok) throw new Error("Failed to fetch crypto data")
 
-    const data = await response.json()
+    const data: CoinGeckoMarketData[] = await response.json()
 
-    const assets: CryptoAsset[] = data.map((coin: any) => ({
+    const assets: CryptoAsset[] = data.map((coin: CoinGeckoMarketData) => ({
       id: coin.id,
       symbol: coin.symbol.toUpperCase(),
       name: coin.name,

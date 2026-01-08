@@ -12,32 +12,39 @@ import { IndicadoresWidget } from "@/components/mercados/indicadores-widget"
 import { CommoditiesWidget } from "@/components/mercados/commodities-widget"
 import { RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import type { 
+  ExchangeRate, 
+  CryptoAsset, 
+  EconomicIndicator, 
+  Commodity 
+} from "@/lib/mercados/types"
+import type { Dictionary } from "@/types/dictionary"
 
 interface MarketData {
   divisas: {
     success: boolean
-    rates: any[]
+    rates: ExchangeRate[]
     timestamp: number
   }
   crypto: {
     success: boolean
-    assets: any[]
+    assets: CryptoAsset[]
     timestamp: number
   }
   indicadores: {
     success: boolean
-    indicators: any[]
+    indicators: EconomicIndicator[]
     timestamp: number
   }
   commodities: {
     success: boolean
-    commodities: any[]
+    commodities: Commodity[]
     timestamp: number
   }
 }
 
 interface MercadosClientProps {
-  translations: any
+  translations: Dictionary
   locale: string
 }
 
@@ -79,17 +86,19 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
     fetchData()
   }
 
+  const mercadosT = translations.mercados
+
   return (
     <div className="space-y-8">
       {/* Header con botón de refresh */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold">{translations.title}</h1>
+          <h1 className="text-4xl font-bold">{mercadosT.title}</h1>
           <p className="text-muted-foreground mt-2">
-            {translations.description}
+            {mercadosT.description}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
-            {translations.lastUpdate}: {lastUpdate.toLocaleString(locale)}
+            {mercadosT.lastUpdate}: {lastUpdate.toLocaleString(locale)}
           </p>
         </div>
         <Button
@@ -99,7 +108,7 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
           size="sm"
         >
           <RefreshCw className={`h-4 w-4 mr-2 ${isRefreshing ? "animate-spin" : ""}`} />
-          {translations.refresh}
+          {mercadosT.retry || "Actualizar"}
         </Button>
       </div>
 
@@ -109,7 +118,7 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         lastUpdate={data?.divisas?.timestamp ? new Date(data.divisas.timestamp).toISOString() : undefined}
         isLoading={isLoading}
         locale={locale}
-        translations={translations.mercados}
+        translations={mercadosT}
       />
 
       {/* Widget de Criptomonedas */}
@@ -118,7 +127,7 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         lastUpdate={data?.crypto?.timestamp ? new Date(data.crypto.timestamp).toISOString() : undefined}
         isLoading={isLoading}
         locale={locale}
-        translations={translations.mercados}
+        translations={mercadosT}
       />
 
       {/* Widget de Indicadores Económicos */}
@@ -127,7 +136,7 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         lastUpdate={data?.indicadores?.timestamp ? new Date(data.indicadores.timestamp).toISOString() : undefined}
         isLoading={isLoading}
         locale={locale}
-        translations={translations.mercados}
+        translations={mercadosT}
       />
 
       {/* Widget de Commodities */}
@@ -136,14 +145,14 @@ export function MercadosClient({ translations, locale }: MercadosClientProps) {
         lastUpdate={data?.commodities?.timestamp ? new Date(data.commodities.timestamp).toISOString() : undefined}
         isLoading={isLoading}
         locale={locale}
-        translations={translations.mercados}
+        translations={mercadosT}
       />
 
       {/* Footer info */}
       <div className="border-t pt-6 text-center text-sm text-muted-foreground">
-        <p>{translations.footer.info}</p>
+        <p>{mercadosT.updated?.now || "Datos actualizados automáticamente"}</p>
         <p className="mt-2">
-          {translations.footer.sources}:
+          Fuentes de datos:
           <span className="font-medium ml-1">
             ExchangeRate-API, CoinGecko, FRED
           </span>

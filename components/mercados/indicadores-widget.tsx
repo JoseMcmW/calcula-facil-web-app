@@ -8,6 +8,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { EconomicIndicator } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
+import type { DictionaryMercados } from "@/types/dictionary"
 import { TrendingUp, TrendingDown, Minus } from "lucide-react"
 
 interface IndicadoresWidgetProps {
@@ -17,7 +18,7 @@ interface IndicadoresWidgetProps {
   lastUpdate?: string
   isLoading?: boolean
   locale?: string
-  translations?: any
+  translations?: DictionaryMercados
 }
 
 // Mapeo de países a banderas emoji
@@ -60,7 +61,8 @@ export function IndicadoresWidget({ indicators, title = "Indicadores Económicos
 
   // Helper function to get translated indicator name
   const getIndicatorName = (indicatorId: string): string => {
-    return translations?.indicatorNames?.[indicatorId] || indicatorId
+    const indicatorNames = translations?.indicatorNames as Record<string, string> | undefined
+    return indicatorNames?.[indicatorId] || indicatorId
   }
   const displayLoading = loading || isLoading
   if (displayLoading) {

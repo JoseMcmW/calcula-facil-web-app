@@ -10,9 +10,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
+import type { Dictionary } from "@/types/dictionary"
 
 interface Props {
-  dictionary?: Record<string, any>
+  dictionary?: Dictionary
 }
 
 export function CalculadoraPropina({ dictionary }: Props) {
