@@ -232,6 +232,29 @@
     animation-delay: 600ms;
   }
 
+  /* Respect user's motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-fade-in-up,
+    .animate-scale-in,
+    .animate-slide-in-left,
+    .animate-slide-in-right {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .animate-delay-100,
+    .animate-delay-200,
+    .animate-delay-300,
+    .animate-delay-400,
+    .animate-delay-500,
+    .animate-delay-600 {
+      animation-delay: 0ms;
+    }
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;
