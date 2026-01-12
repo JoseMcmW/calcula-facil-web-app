@@ -48,6 +48,13 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
 
   const calculators = [
     {
+      icon: DollarSign,
+      titleKey: "billSplitter",
+      descriptionKey: "billSplitterDescription",
+      slug: "divisor-de-cuenta",
+      delay: "animate-delay-100",
+    },
+    {
       icon: Percent,
       titleKey: "percentage",
       descriptionKey: "percentageDescription",
