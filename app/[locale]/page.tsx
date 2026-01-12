@@ -10,9 +10,11 @@ import type { Metadata } from "next"
 import { ArrowRight, Calculator, TrendingUp, Heart, DollarSign, Percent, Scale } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { OrganizationSchema, WebSiteSchema } from "@/components/structured-data"
 import { getDictionary } from "@/lib/getDictionary"
+import type { CalculatorConfig } from "@/types/calculator"
 
 export async function generateMetadata({
   params,
@@ -46,13 +48,22 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
   // Base URL based on locale (Spanish has no prefix, others have /{locale})
   const baseUrl = locale === "es" ? "" : `/${locale}`
 
-  const calculators = [
+  const calculators: CalculatorConfig[] = [
+    {
+      icon: DollarSign,
+      titleKey: "billSplitter",
+      descriptionKey: "billSplitterDescription",
+      slug: "divisor-de-cuenta",
+      delay: "animate-delay-100",
+      isAIPowered: true,
+    },
     {
       icon: Percent,
       titleKey: "percentage",
       descriptionKey: "percentageDescription",
       slug: "porcentaje",
       delay: "animate-delay-100",
+      isAIPowered: false,
     },
     {
       icon: Heart,
@@ -60,6 +71,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
       descriptionKey: "bmiDescription",
       slug: "imc",
       delay: "animate-delay-200",
+      isAIPowered: false,
     },
     {
       icon: TrendingUp,
@@ -67,6 +79,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
       descriptionKey: "compoundInterestDescription",
       slug: "interes-compuesto",
       delay: "animate-delay-300",
+      isAIPowered: false,
     },
     {
       icon: DollarSign,
@@ -74,6 +87,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
       descriptionKey: "currencyConverterDescription",
       slug: "conversor-divisas",
       delay: "animate-delay-400",
+      isAIPowered: false,
     },
     {
       icon: Calculator,
@@ -81,6 +95,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
       descriptionKey: "scientificDescription",
       slug: "cientifica",
       delay: "animate-delay-500",
+      isAIPowered: false,
     },
     {
       icon: Scale,
@@ -88,8 +103,12 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
       descriptionKey: "unitConverterDescription",
       slug: "conversor-unidades",
       delay: "animate-delay-600",
+      isAIPowered: false,
     },
   ]
+
+  // Filter AI-powered calculators
+  const aiCalculators = calculators.filter((calc) => calc.isAIPowered === true)
 
   const features = [
     {
@@ -146,6 +165,56 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
             </div>
           </div>
         </section>
+
+        {/* AI-Powered Calculators Section */}
+        {aiCalculators.length > 0 && (
+          <section id="ai-calculators" aria-labelledby="ai-calculators-title" className="container mx-auto px-4 py-16">
+            <div className="mb-12 text-center animate-fade-in">
+              <h2 id="ai-calculators-title" className="mb-4 text-3xl font-bold text-balance">{dictionary.calculators.aiPowered}</h2>
+              <p className="text-muted-foreground text-pretty">{dictionary.calculators.aiPoweredDescription}</p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" role="list">
+              {aiCalculators.map((calc) => {
+                const IconComponent = calc.icon
+                return (
+                  <Card
+                    key={calc.slug}
+                    role="listitem"
+                    className={`group relative transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in-up ${calc.delay}`}
+                  >
+                    <Badge className="absolute top-4 right-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white border-0">
+                      {dictionary.calculators.aiPoweredBadge}
+                    </Badge>
+                    <CardHeader>
+                      <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20">
+                        <IconComponent className="h-6 w-6" />
+                      </div>
+                      <CardTitle className="text-xl">
+                        {String(dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators])}
+                      </CardTitle>
+                      <CardDescription>
+                        {String(dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators])}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <Button
+                        asChild
+                        variant="ghost"
+                        className="w-full justify-start group-hover:text-primary transition-colors"
+                      >
+                        <Link href={`${baseUrl}/calculadoras/${calc.slug}`}>
+                          {dictionary.calculators.useCalculator}
+                          <ArrowRight className="ml-auto h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                )
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Calculadoras Populares */}
         <section id="populares" className="container mx-auto px-4 py-16">
