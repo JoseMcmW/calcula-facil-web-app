@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { locale } = await params
 
   const isSpanish = locale === "es"
-  const baseUrl = "https://calculadorafacilonline.com"
+  const baseUrl = "https://calcula-facil-app.vercel.app"
   const siteUrl = isSpanish ? baseUrl : `${baseUrl}/en`
 
   return {
@@ -93,12 +93,12 @@ export default async function LocaleLayout({
   return (
     <>
       {/* hreflang tags para SEO multiidioma */}
-      <link rel="alternate" hrefLang="es" href="https://calculadorafacilonline.com/" />
-      <link rel="alternate" hrefLang="en" href="https://calculadorafacilonline.com/en" />
-      <link rel="alternate" hrefLang="pt" href="https://calculadorafacilonline.com/pt" />
-      <link rel="alternate" hrefLang="fr" href="https://calculadorafacilonline.com/fr" />
-      <link rel="alternate" hrefLang="it" href="https://calculadorafacilonline.com/it" />
-      <link rel="alternate" hrefLang="x-default" href="https://calculadorafacilonline.com/" />
+      <link rel="alternate" hrefLang="es" href="https://calcula-facil-app.vercel.app/" />
+      <link rel="alternate" hrefLang="en" href="https://calcula-facil-app.vercel.app/en" />
+      <link rel="alternate" hrefLang="pt" href="https://calcula-facil-app.vercel.app/pt" />
+      <link rel="alternate" hrefLang="fr" href="https://calcula-facil-app.vercel.app/fr" />
+      <link rel="alternate" hrefLang="it" href="https://calcula-facil-app.vercel.app/it" />
+      <link rel="alternate" hrefLang="x-default" href="https://calcula-facil-app.vercel.app/" />
 
       <Header locale={locale} />
       {children}

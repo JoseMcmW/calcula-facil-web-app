@@ -36,7 +36,7 @@ const staticPages = [
 
 // Helper para generar alternates hreflang
 function generateAlternates(path: string) {
-  const baseUrl = 'https://calculadorafacilonline.com'
+  const baseUrl = 'https://calcula-facil-app.vercel.app'
   const alternates: { hreflang: string; href: string }[] = []
   
   for (const locale of i18n.locales) {
@@ -57,7 +57,7 @@ function generateAlternates(path: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://calculadorafacilonline.com'
+  const baseUrl = 'https://calcula-facil-app.vercel.app'
   const currentDate = new Date()
   const urls: MetadataRoute.Sitemap = []
 

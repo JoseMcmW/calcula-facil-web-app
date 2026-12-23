@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import type { ReceiptItem } from '@/types/bill-splitter';
+import { getClientIp, rateLimit } from '@/lib/rate-limit';
+import { validateReceiptRequest } from '@/lib/receipt-validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+// Rate limit: 10 análisis por hora por IP (cada uno consume cuota de Gemini).
+// Contador propio para no compartirlo con /api/convert.
+const RATE_LIMIT_CONFIG = {
+  limit: 10,
+  window: 3600000, // 1 hour in milliseconds
+  keyGenerator: (request: Request) => `analyze-receipt:${getClientIp(request) ?? 'unknown'}`,
+};
 
 // Tipo para los items parseados de Gemini
 interface GeminiParsedItem {
@@ -60,16 +70,21 @@ async function retryWithBackoff<T>(
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { imageBase64, mimeType } = body;
+  const rateLimitResult = rateLimit(request, RATE_LIMIT_CONFIG);
+  if (!rateLimitResult.success) {
+    const retryAfter = Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000);
+    return NextResponse.json(
+      { error: 'Límite de solicitudes excedido', remaining: 0, retryAfter },
+      { status: 429, headers: { 'Retry-After': retryAfter.toString() } }
+    );
+  }
 
-    if (!imageBase64) {
-      return NextResponse.json(
-        { error: 'No image provided' },
-        { status: 400 }
-      );
+  try {
+    const upload = await validateReceiptRequest(request);
+    if (!upload.ok) {
+      return NextResponse.json({ error: upload.error }, { status: upload.status });
     }
+    const { imageBase64, mimeType } = upload;
 
     // Validar que la API key esté configurada
     if (!process.env.GEMINI_API_KEY) {
@@ -129,7 +144,7 @@ Ahora analiza la factura:`;
         {
           inlineData: {
             data: imageBase64,
-            mimeType: mimeType || 'image/jpeg'
+            mimeType
           }
         }
       ]);
@@ -260,8 +275,7 @@ Ahora analiza la factura:`;
       return NextResponse.json(
         { 
           error: 'API key inválida',
-          message: 'Tu API key de Gemini es inválida o expiró. Genera una nueva en https://aistudio.google.com/app/apikey',
-          details: errorMessage 
+          message: 'Tu API key de Gemini es inválida o expiró. Genera una nueva en https://aistudio.google.com/app/apikey'
         },
         { status: 401 }
       );
@@ -272,8 +286,7 @@ Ahora analiza la factura:`;
       return NextResponse.json(
         { 
           error: 'Servicio temporalmente no disponible',
-          message: 'El servicio de Gemini AI está experimentando alta demanda. Ya intentamos 3 veces automáticamente. Por favor espera 30 segundos y vuelve a intentar.',
-          details: errorMessage 
+          message: 'El servicio de Gemini AI está experimentando alta demanda. Ya intentamos 3 veces automáticamente. Por favor espera 30 segundos y vuelve a intentar.'
         },
         { status: 503 }
       );
@@ -284,8 +297,7 @@ Ahora analiza la factura:`;
       return NextResponse.json(
         { 
           error: 'Límite de requests excedido',
-          message: 'Has alcanzado el límite de requests gratuitos de Gemini (60/minuto). Espera un momento y vuelve a intentar.',
-          details: errorMessage 
+          message: 'Has alcanzado el límite de requests gratuitos de Gemini (60/minuto). Espera un momento y vuelve a intentar.'
         },
         { status: 429 }
       );
@@ -295,8 +307,7 @@ Ahora analiza la factura:`;
     return NextResponse.json(
       { 
         error: 'Error al analizar factura',
-        message: 'Ocurrió un error con Gemini AI. Por favor intenta de nuevo o agrega los items manualmente.',
-        details: errorMessage 
+        message: 'Ocurrió un error con Gemini AI. Por favor intenta de nuevo o agrega los items manualmente.'
       },
       { status: 500 }
     );

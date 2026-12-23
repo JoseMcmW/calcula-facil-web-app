@@ -43,13 +43,13 @@ export async function generateMetadata({
     title: titles[locale],
     description: descriptions[locale],
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}/faq`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/faq`,
       languages: {
-        es: "https://calculadorafacilonline.com/faq",
-        en: "https://calculadorafacilonline.com/en/faq",
-        pt: "https://calculadorafacilonline.com/pt/faq",
-        fr: "https://calculadorafacilonline.com/fr/faq",
-        it: "https://calculadorafacilonline.com/it/faq",
+        es: "https://calcula-facil-app.vercel.app/faq",
+        en: "https://calcula-facil-app.vercel.app/en/faq",
+        pt: "https://calcula-facil-app.vercel.app/pt/faq",
+        fr: "https://calcula-facil-app.vercel.app/fr/faq",
+        it: "https://calcula-facil-app.vercel.app/it/faq",
       },
     },
   }

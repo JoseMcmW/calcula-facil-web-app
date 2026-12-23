@@ -10,7 +10,7 @@ test.describe("Conversor de Divisas", () => {
   })
 
   test("debe cargar el conversor de divisas", async ({ page }) => {
-    await expect(page.getByRole("heading", { name: /Conversor de Divisas/i })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /Conversor de Divisas/i, level: 1 })).toBeVisible()
     await expect(page.getByLabel(/Cantidad/i)).toBeVisible()
   })
 
@@ -33,7 +33,7 @@ test.describe("Conversor de Divisas", () => {
     await page.getByRole("button", { name: /Convertir/i }).click()
 
     // Verificar que se muestra un resultado
-    await expect(page.getByText(/Resultado:/i)).toBeVisible()
+    await expect(page.getByText("Resultado:", { exact: true })).toBeVisible()
   })
 
   test("debe intercambiar monedas con el botón de intercambio", async ({ page }) => {
@@ -51,7 +51,7 @@ test.describe("Conversor de Divisas", () => {
     await page.getByLabel(/Cantidad/i).fill("50")
     await page.getByRole("button", { name: /Convertir/i }).click()
 
-    await expect(page.getByText(/Tasa de cambio:/i)).toBeVisible()
+    await expect(page.getByText("Tasa de cambio:", { exact: true }).first()).toBeVisible()
   })
 
   test("debe validar input numérico", async ({ page }) => {
@@ -70,10 +70,10 @@ test.describe("Conversor de Divisas", () => {
   test("debe funcionar en diferentes viewports", async ({ page }) => {
     // Desktop
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await expect(page.getByRole("heading", { name: /Conversor de Divisas/i })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /Conversor de Divisas/i, level: 1 })).toBeVisible()
 
     // Mobile
     await page.setViewportSize({ width: 375, height: 667 })
-    await expect(page.getByRole("heading", { name: /Conversor de Divisas/i })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /Conversor de Divisas/i, level: 1 })).toBeVisible()
   })
 })

@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 // Metadata optimizada para SEO
 export const metadata: Metadata = {
-  metadataBase: new URL("https://calculadorafacilonline.com"),
+  metadataBase: new URL("https://calcula-facil-app.vercel.app"),
   title: {
     default: "CalculaFácil - Calculadoras Online Gratuitas | 11 Herramientas Precisas",
     template: "%s | CalculaFácil",
@@ -57,12 +57,12 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://calculadorafacilonline.com",
+    canonical: "https://calcula-facil-app.vercel.app",
   },
   openGraph: {
     type: "website",
     locale: "es_ES",
-    url: "https://calculadorafacilonline.com",
+    url: "https://calcula-facil-app.vercel.app",
     siteName: "CalculaFácil",
     title: "CalculaFácil - Calculadoras Online Gratuitas | 11 Herramientas Precisas",
     description:
