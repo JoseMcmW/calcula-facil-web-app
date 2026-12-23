@@ -109,7 +109,6 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
         {(startMode === 'camera' || startMode === 'upload') && (
           <ReceiptUploader 
             onScan={applyScanResult}
-            isScanning={state.isScanning}
             mode={startMode}
             dictionary={dictionary}
           />
