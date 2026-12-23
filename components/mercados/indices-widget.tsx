@@ -5,6 +5,8 @@
 
 "use client"
 
+import { DATE_LOCALES } from "@/config/date-locales"
+import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { StockIndex } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
@@ -33,15 +35,7 @@ const countryFlags: Record<string, string> = {
 }
 
 export function IndicesWidget({ indices, title, loading, locale = "es", translations }: IndicesWidgetProps) {
-  // Map locale to JavaScript locale string format
-  const localeMap: Record<string, string> = {
-    es: "es-ES",
-    en: "en-US",
-    pt: "pt-BR",
-    fr: "fr-FR",
-    it: "it-IT",
-  }
-  const jsLocale = localeMap[locale] || "es-ES"
+  const jsLocale = DATE_LOCALES[locale as Locale] ?? DATE_LOCALES.es
   if (loading) {
     return (
       <Card>

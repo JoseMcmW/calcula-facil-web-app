@@ -4,7 +4,11 @@
  * Usa rutas dinámicas de Next.js: /[locale]/calculadoras/[slug]
  */
 
+import { localePrefix } from "@/lib/locale-path"
+import type { ComponentType } from "react"
 import { notFound } from "next/navigation"
+import { CALCULATORS, findCalculator, type CalculatorSlug } from "@/lib/calculators"
+import type { Dictionary } from "@/types/dictionary"
 import type { Locale } from "@/config/i18n.config"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { CalculadoraPorcentaje } from "@/components/calculadoras/calculadora-porcentaje"
@@ -31,68 +35,20 @@ import { ScrollToTop as ScrollToTopMount } from "@/components/scroll-to-top-moun
 import { Badge } from "@/components/ui/badge"
 import { Calculator, BookOpen, TrendingUp } from "lucide-react"
 
-// Definición de calculadoras disponibles
-const calculadoras = {
-  porcentaje: {
-    titleKey: "percentage",
-    descriptionKey: "percentageDescription",
-    componente: CalculadoraPorcentaje,
-  },
-  imc: {
-    titleKey: "bmi",
-    descriptionKey: "bmiDescription",
-    componente: CalculadoraIMC,
-  },
-  "interes-compuesto": {
-    titleKey: "compoundInterest",
-    descriptionKey: "compoundInterestDescription",
-    componente: CalculadoraInteresCompuesto,
-  },
-  "conversor-divisas": {
-    titleKey: "currencyConverter",
-    descriptionKey: "currencyConverterDescription",
-    componente: CalculadoraConversorDivisas,
-  },
-  cientifica: {
-    titleKey: "scientific",
-    descriptionKey: "scientificDescription",
-    componente: CalculadoraCientifica,
-  },
-  "conversor-unidades": {
-    titleKey: "unitConverter",
-    descriptionKey: "unitConverterDescription",
-    componente: CalculadoraConversorUnidades,
-  },
-  edad: {
-    titleKey: "age",
-    descriptionKey: "ageDescription",
-    componente: CalculadoraEdad,
-  },
-  calorias: {
-    titleKey: "calories",
-    descriptionKey: "caloriesDescription",
-    componente: CalculadoraCalorias,
-  },
-  propina: {
-    titleKey: "tip",
-    descriptionKey: "tipDescription",
-    componente: CalculadoraPropina,
-  },
-  velocidad: {
-    titleKey: "speed",
-    descriptionKey: "speedDescription",
-    componente: CalculadoraVelocidad,
-  },
-  prestamo: {
-    titleKey: "loan",
-    descriptionKey: "loanDescription",
-    componente: CalculadoraPrestamo,
-  },
-  "divisor-de-cuenta": {
-    titleKey: "billSplitter",
-    descriptionKey: "billSplitterDescription",
-    componente: CalculadoraDivisorCuenta,
-  },
+// Componente de cada calculadora; el resto de datos está en lib/calculators
+const COMPONENTS: Record<CalculatorSlug, ComponentType<{ dictionary: Dictionary }>> = {
+  "porcentaje": CalculadoraPorcentaje,
+  "imc": CalculadoraIMC,
+  "interes-compuesto": CalculadoraInteresCompuesto,
+  "conversor-divisas": CalculadoraConversorDivisas,
+  "cientifica": CalculadoraCientifica,
+  "conversor-unidades": CalculadoraConversorUnidades,
+  "edad": CalculadoraEdad,
+  "calorias": CalculadoraCalorias,
+  "propina": CalculadoraPropina,
+  "velocidad": CalculadoraVelocidad,
+  "prestamo": CalculadoraPrestamo,
+  "divisor-de-cuenta": CalculadoraDivisorCuenta,
 }
 
 type Props = {
@@ -102,12 +58,12 @@ type Props = {
 // Generación de metadata dinámica para SEO
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params
-  const calc = calculadoras[slug as keyof typeof calculadoras]
+  const calc = findCalculator(slug)
   const dictionary = await getDictionary(locale)
 
   if (!calc) {
     return {
-      title: locale === "es" ? "Calculadora no encontrada" : "Calculator not found",
+      title: dictionary.calculators.notFoundTitle,
     }
   }
 
@@ -116,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     calc.descriptionKey as keyof typeof dictionary.calculators
   ] as string
 
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
   const canonicalUrl = `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}`
 
   return {
@@ -142,7 +98,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  const slugs = Object.keys(calculadoras)
+  const slugs = CALCULATORS.map((calculator) => calculator.slug)
   const locales: Locale[] = ["es", "en", "pt", "fr", "it"]
 
   return slugs.flatMap((slug) => locales.map((locale) => ({ slug, locale })))
@@ -151,15 +107,15 @@ export async function generateStaticParams() {
 export default async function CalculadoraPage({ params }: Props) {
   const { slug, locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
-  const calc = calculadoras[slug as keyof typeof calculadoras]
+  const calc = findCalculator(slug)
 
   if (!calc) {
     notFound()
   }
 
-  const Component = calc.componente
+  const Component = COMPONENTS[calc.slug]
   const titulo = dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators] as string
   const descripcion = dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators] as string
 
@@ -200,8 +156,8 @@ export default async function CalculadoraPage({ params }: Props) {
       />
       <BreadcrumbSchema
         items={[
-          { name: "Inicio", url: `https://calcula-facil-app.vercel.app${baseUrl}` },
-          { name: "Calculadoras", url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
+          { name: dictionary.calculators.breadcrumbHome, url: `https://calcula-facil-app.vercel.app${baseUrl}` },
+          { name: dictionary.calculators.breadcrumbCalculators, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
           { name: titulo, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}` },
         ]}
       />
@@ -227,7 +183,7 @@ export default async function CalculadoraPage({ params }: Props) {
           <div className="container relative z-10 mx-auto px-4">
             <div className="mx-auto max-w-3xl text-center">
               {/* Badges */}
-              <div className="mb-3 flex justify-center gap-2">
+              <div className="mb-3 flex flex-wrap justify-center gap-2">
                 <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
                   <span className="mr-2 flex h-1.5 w-1.5">
                     <span className="absolute inline-flex h-1.5 w-1.5 animate-ping rounded-full bg-primary opacity-75"></span>
@@ -274,6 +230,7 @@ export default async function CalculadoraPage({ params }: Props) {
               content={content}
               locale={locale}
               relatedCalculators={relatedCalculators}
+              relatedTitle={dictionary.calculators.related}
             />
           </AnimatedSection>
         )}

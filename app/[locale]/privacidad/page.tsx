@@ -5,32 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params
-  
-  const titles = {
-    es: "Política de Privacidad | CalculaFácil",
-    en: "Privacy Policy | CalculaFácil",
-    pt: "Política de Privacidade | CalculaFácil",
-    fr: "Politique de Confidentialité | CalculaFácil",
-    it: "Informativa sulla Privacy | CalculaFácil"
-  }
+  const { privacyPage } = await getDictionary(locale)
 
-  const descriptions = {
-    es: "Política de privacidad de CalculaFácil. Información sobre cómo recopilamos, usamos y protegemos tus datos personales.",
-    en: "CalculaFácil Privacy Policy. Information about how we collect, use and protect your personal data.",
-    pt: "Política de privacidade da CalculaFácil. Informações sobre como coletamos, usamos e protegemos seus dados pessoais.",
-    fr: "Politique de confidentialité de CalculaFácil. Informations sur la façon dont nous collectons, utilisons et protégeons vos données personnelles.",
-    it: "Informativa sulla privacy di CalculaFácil. Informazioni su come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali."
-  }
 
   return {
-    title: titles[locale],
-    description: descriptions[locale],
+    title: privacyPage.metaTitle,
+    description: privacyPage.metaDescription,
   }
 }
 
-export default async function PrivacidadPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params
-  const dictionary = await getDictionary(locale)
+export default function PrivacidadPage() {
 
   const content = {
     es: {

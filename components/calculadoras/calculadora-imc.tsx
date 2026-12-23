@@ -6,6 +6,7 @@
  * Muestra categoría de salud según el resultado
  */
 
+import { bmi, bmiCategory } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -67,40 +68,23 @@ export function CalculadoraIMC({ dictionary }: Props) {
 
   // Función para determinar la categoría según el IMC
   const obtenerCategoria = (imcValor: number): IMCCategoria => {
-    if (imcValor < 18.5) {
-      return {
-        categoria: t.categories.underweight,
-        color: "text-blue-600 dark:text-blue-400",
-        descripcion: t.categories.underweightDesc,
-      }
-    } else if (imcValor >= 18.5 && imcValor < 25) {
-      return {
-        categoria: t.categories.normal,
-        color: "text-green-600 dark:text-green-400",
-        descripcion: t.categories.normalDesc,
-      }
-    } else if (imcValor >= 25 && imcValor < 30) {
-      return {
-        categoria: t.categories.overweight,
-        color: "text-yellow-600 dark:text-yellow-400",
-        descripcion: t.categories.overweightDesc,
-      }
-    } else {
-      return {
-        categoria: t.categories.obese,
-        color: "text-red-600 dark:text-red-400",
-        descripcion: t.categories.obeseDesc,
-      }
+    const key = bmiCategory(imcValor)
+    const colors = {
+      underweight: "text-blue-600 dark:text-blue-400",
+      normal: "text-green-600 dark:text-green-400",
+      overweight: "text-yellow-600 dark:text-yellow-400",
+      obese: "text-red-600 dark:text-red-400",
     }
+    return { categoria: t.categories[key], color: colors[key], descripcion: t.categories[`${key}Desc`] }
   }
 
   // Calcular IMC
   const calcularIMC = () => {
     const pesoNum = Number.parseFloat(peso)
-    const alturaNum = Number.parseFloat(altura) / 100 // Convertir cm a metros
+    const alturaNum = Number.parseFloat(altura)
 
     if (!isNaN(pesoNum) && !isNaN(alturaNum) && alturaNum > 0) {
-      const imcCalculado = pesoNum / (alturaNum * alturaNum)
+      const imcCalculado = bmi(pesoNum, alturaNum)
       setImc(imcCalculado)
       setCategoria(obtenerCategoria(imcCalculado))
     } else {

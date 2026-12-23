@@ -6,6 +6,7 @@
  * Muestra gráfico de crecimiento a lo largo del tiempo
  */
 
+import { compoundInterest } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -53,21 +54,16 @@ export function CalculadoraInteresCompuesto({ dictionary }: Props) {
   // Calcular interés compuesto: M = C * (1 + r)^t
   const calcular = () => {
     const capitalNum = Number.parseFloat(capital)
-    const tasaNum = Number.parseFloat(tasa) / 100 // Convertir porcentaje a decimal
+    const tasaNum = Number.parseFloat(tasa)
     const tiempoNum = Number.parseInt(tiempo)
 
     if (!isNaN(capitalNum) && !isNaN(tasaNum) && !isNaN(tiempoNum) && tiempoNum > 0) {
-      const montoFinal = capitalNum * Math.pow(1 + tasaNum, tiempoNum)
-      const ganancia = montoFinal - capitalNum
-
-      // Crear desglose año por año
-      const desglose = []
-      for (let i = 0; i <= tiempoNum; i++) {
-        const monto = capitalNum * Math.pow(1 + tasaNum, i)
-        desglose.push({ año: i, monto })
-      }
-
-      setResultado({ montoFinal, ganancia, desglose })
+      const { total, gain, breakdown } = compoundInterest(capitalNum, tasaNum, tiempoNum)
+      setResultado({
+        montoFinal: total,
+        ganancia: gain,
+        desglose: breakdown.map(({ year, amount }) => ({ año: year, monto: amount })),
+      })
     } else {
       setResultado(null)
     }
@@ -147,7 +143,7 @@ export function CalculadoraInteresCompuesto({ dictionary }: Props) {
             {/* Monto final */}
             <div className="rounded-lg bg-primary/10 p-6">
               <p className="text-sm text-muted-foreground">{t.results.finalAmount}</p>
-              <p className="text-4xl font-bold text-primary">
+              <p className="text-2xl sm:text-4xl break-all font-bold text-primary">
                 ${resultado.montoFinal.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </p>
             </div>
@@ -156,13 +152,13 @@ export function CalculadoraInteresCompuesto({ dictionary }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg bg-green-500/10 p-4">
                 <p className="text-sm text-muted-foreground">{t.results.totalGain}</p>
-                <p className="text-2xl font-bold text-green-600 dark:text-green-400">
+                <p className="text-xl sm:text-2xl break-all font-bold text-green-600 dark:text-green-400">
                   ${resultado.ganancia.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="rounded-lg bg-blue-500/10 p-4">
                 <p className="text-sm text-muted-foreground">{t.results.initialCapital}</p>
-                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <p className="text-xl sm:text-2xl break-all font-bold text-blue-600 dark:text-blue-400">
                   $
                   {Number.parseFloat(capital).toLocaleString("es-ES", {
                     minimumFractionDigits: 2,

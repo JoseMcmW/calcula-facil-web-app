@@ -70,10 +70,8 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
   useEffect(() => {
     const fetchCurrencies = async () => {
       try {
-        console.log("Fetching currencies from /api/currencies...")
         const response = await fetch("/api/currencies")
 
-        console.log("Currencies response status:", response.status)
 
         if (!response.ok) {
           const errorText = await response.text()
@@ -82,7 +80,6 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
         }
 
         const data = await response.json()
-        console.log("Currencies data:", data)
 
         if (data.currencies && Array.isArray(data.currencies)) {
           // Filter to show only popular currencies for better UX
@@ -180,7 +177,7 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
           <div className="space-y-2">
             <Label htmlFor="origen">{t.from}</Label>
             <Select value={monedaOrigen} onValueChange={setMonedaOrigen}>
-              <SelectTrigger id="origen">
+              <SelectTrigger id="origen" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -204,7 +201,7 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
           <div className="space-y-2">
             <Label htmlFor="destino">{t.to}</Label>
             <Select value={monedaDestino} onValueChange={setMonedaDestino}>
-              <SelectTrigger id="destino">
+              <SelectTrigger id="destino" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -233,7 +230,7 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
           <div className="space-y-4 animate-fade-in">
             <div className="rounded-lg bg-primary/10 p-6 text-center">
               <p className="text-sm text-muted-foreground">Resultado:</p>
-              <p className="text-4xl font-bold text-primary">
+              <p className="text-2xl sm:text-4xl break-all font-bold text-primary">
                 {resultado.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 6 })}{" "}
                 {monedaDestino}
               </p>

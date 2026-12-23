@@ -5,6 +5,7 @@
  * Calcula propina y división de cuenta entre personas
  */
 
+import { tip } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -65,12 +66,13 @@ export function CalculadoraPropina({ dictionary }: Props) {
 
     if (isNaN(cuentaNum) || isNaN(propinaNum) || isNaN(personasNum) || personasNum <= 0) return
 
-    const propina = (cuentaNum * propinaNum) / 100
-    const total = cuentaNum + propina
-    const porPersona = total / personasNum
-    const propinaPersona = propina / personasNum
-
-    setResultado({ propina, total, porPersona, propinaPersona })
+    const result = tip(cuentaNum, propinaNum, personasNum)
+    setResultado({
+      propina: result.tip,
+      total: result.total,
+      porPersona: result.perPerson,
+      propinaPersona: result.tipPerPerson,
+    })
   }
 
   // Propinas predefinidas
@@ -117,7 +119,7 @@ export function CalculadoraPropina({ dictionary }: Props) {
               step="1"
             />
             {/* Botones de propina rápida */}
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {propinasRapidas.map((p) => (
                 <Button
                   key={p}
@@ -161,7 +163,7 @@ export function CalculadoraPropina({ dictionary }: Props) {
             {/* Total con propina */}
             <div className="rounded-lg bg-primary/10 p-6 text-center">
               <p className="text-sm text-muted-foreground">{t.results.totalWithTip}</p>
-              <p className="text-5xl font-bold text-primary">
+              <p className="text-3xl sm:text-5xl break-all font-bold text-primary">
                 ${resultado.total.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </p>
             </div>
@@ -170,13 +172,13 @@ export function CalculadoraPropina({ dictionary }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg bg-green-500/10 p-4">
                 <p className="text-sm text-muted-foreground">{t.results.tip}</p>
-                <p className="text-2xl font-bold text-green-600 dark:text-green-400">
+                <p className="text-xl sm:text-2xl break-all font-bold text-green-600 dark:text-green-400">
                   ${resultado.propina.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
               </div>
               <div className="rounded-lg bg-blue-500/10 p-4">
                 <p className="text-sm text-muted-foreground">{t.results.originalBill}</p>
-                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <p className="text-xl sm:text-2xl break-all font-bold text-blue-600 dark:text-blue-400">
                   $
                   {Number.parseFloat(cuenta).toLocaleString("es-ES", {
                     minimumFractionDigits: 2,

@@ -1,27 +1,12 @@
 import { MetadataRoute } from 'next'
 import { i18n, type Locale } from '@/config/i18n.config'
+import { CALCULATORS } from '@/lib/calculators'
 
 /**
  * Dynamic Sitemap Generator with hreflang alternates
  * Optimizado para SEO multiidioma según Google Best Practices
  * https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
  */
-
-// Lista de calculadoras disponibles
-const calculadoras = [
-  'porcentaje',
-  'imc',
-  'interes-compuesto',
-  'conversor-divisas',
-  'cientifica',
-  'conversor-unidades',
-  'edad',
-  'calorias',
-  'propina',
-  'velocidad',
-  'prestamo',
-  'divisor-de-cuenta',
-]
 
 // Páginas estáticas (sin calculadoras)
 const staticPages = [
@@ -84,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     // Add calculator pages for this locale with alternates
-    for (const slug of calculadoras) {
+    for (const { slug } of CALCULATORS) {
       const calcPath = `/calculadoras/${slug}`
       urls.push({
         url: `${baseUrl}${localePrefix}${calcPath}`,

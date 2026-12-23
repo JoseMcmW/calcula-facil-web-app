@@ -5,6 +5,7 @@
  * Calcula el requerimiento calórico diario según TMB y nivel de actividad
  */
 
+import { ACTIVITY_FACTORS, dailyCalories } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -79,15 +80,6 @@ export function CalculadoraCalorias({ dictionary }: Props) {
     disclaimer: "* Estos valores son aproximados. Consulta con un nutricionista para un plan personalizado."
   }
 
-  // Niveles de actividad
-  const nivelesActividad: Record<string, { factor: number }> = {
-    sedentario: { factor: 1.2 },
-    ligero: { factor: 1.375 },
-    moderado: { factor: 1.55 },
-    activo: { factor: 1.725 },
-    extremo: { factor: 1.9 },
-  }
-
   const calcular = () => {
     const edadNum = Number.parseInt(edad)
     const pesoNum = Number.parseFloat(peso)
@@ -95,35 +87,20 @@ export function CalculadoraCalorias({ dictionary }: Props) {
 
     if (isNaN(edadNum) || isNaN(pesoNum) || isNaN(alturaNum)) return
 
-    // Calcular TMB (Tasa Metabólica Basal) usando fórmula Mifflin-St Jeor
-    let tmb = 0
-    if (sexo === "hombre") {
-      tmb = 10 * pesoNum + 6.25 * alturaNum - 5 * edadNum + 5
-    } else {
-      tmb = 10 * pesoNum + 6.25 * alturaNum - 5 * edadNum - 161
-    }
-
-    // Aplicar factor de actividad
-    let calorias = tmb * nivelesActividad[actividad].factor
-
-    // Ajustar según objetivo
-    if (objetivo === "perder") {
-      calorias -= 500 // Déficit de 500 calorías
-    } else if (objetivo === "ganar") {
-      calorias += 500 // Superávit de 500 calorías
-    }
-
-    // Calcular macronutrientes (aproximados)
-    const proteinas = (pesoNum * 2).toFixed(0) // 2g por kg de peso
-    const grasas = ((calorias * 0.25) / 9).toFixed(0) // 25% de calorías
-    const carbohidratos = ((calorias - Number.parseFloat(proteinas) * 4 - Number.parseFloat(grasas) * 9) / 4).toFixed(0)
-
+    const result = dailyCalories({
+      sex: sexo,
+      age: edadNum,
+      weightKg: pesoNum,
+      heightCm: alturaNum,
+      activity: actividad as keyof typeof ACTIVITY_FACTORS,
+      goal: objetivo,
+    })
     setResultado({
-      tmb: Math.round(tmb),
-      calorias: Math.round(calorias),
-      proteinas: Number.parseInt(proteinas),
-      carbohidratos: Number.parseInt(carbohidratos),
-      grasas: Number.parseInt(grasas),
+      tmb: result.bmr,
+      calorias: result.calories,
+      proteinas: result.protein,
+      carbohidratos: result.carbs,
+      grasas: result.fat,
     })
   }
 
@@ -194,7 +171,7 @@ export function CalculadoraCalorias({ dictionary }: Props) {
           <div className="space-y-2">
             <Label htmlFor="actividad">{t.inputs.activityLevel}</Label>
             <Select value={actividad} onValueChange={setActividad}>
-              <SelectTrigger id="actividad">
+              <SelectTrigger id="actividad" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -211,7 +188,7 @@ export function CalculadoraCalorias({ dictionary }: Props) {
           <div className="space-y-2">
             <Label htmlFor="objetivo">{t.inputs.goal}</Label>
             <Select value={objetivo} onValueChange={(v) => setObjetivo(v as Objetivo)}>
-              <SelectTrigger id="objetivo">
+              <SelectTrigger id="objetivo" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -233,14 +210,14 @@ export function CalculadoraCalorias({ dictionary }: Props) {
             {/* Calorías diarias */}
             <div className="rounded-lg bg-primary/10 p-6 text-center">
               <p className="text-sm text-muted-foreground">{t.results.dailyCalories}</p>
-              <p className="text-5xl font-bold text-primary">{resultado.calorias}</p>
+              <p className="text-3xl sm:text-5xl break-all font-bold text-primary">{resultado.calorias}</p>
               <p className="mt-1 text-sm text-muted-foreground">{t.results.kcalPerDay}</p>
             </div>
 
             {/* TMB */}
             <div className="rounded-lg bg-muted/50 p-4">
               <p className="text-sm text-muted-foreground">{t.results.bmr}</p>
-              <p className="text-2xl font-bold">{resultado.tmb} {t.results.kcal}</p>
+              <p className="text-xl sm:text-2xl break-all font-bold">{resultado.tmb} {t.results.kcal}</p>
             </div>
 
             {/* Macronutrientes */}
