@@ -52,7 +52,13 @@
       "finance": "Finanzas",
       "conversions": "Conversiones",
       "utilities": "Utilidades"
-    }
+    },
+    "notFoundTitle": "Calculadora no encontrada",
+    "related": "Calculadoras Relacionadas",
+    "allTitle": "Todas las Calculadoras",
+    "allSubtitle": "Catálogo completo de herramientas gratuitas",
+    "breadcrumbHome": "Inicio",
+    "breadcrumbCalculators": "Calculadoras"
   },
   "features": {
     "title": "¿Por qué elegir CalculaFácil?",
@@ -421,7 +427,7 @@
     "volume": "Volumen",
     "value": "Valor",
     "comingSoon": "Próximamente",
-    "autoUpdate": "Los datos se actualizan automáticamente cada 5 minutos. Las divisas y criptomonedas están activas. Los índices bursátiles y commodities estarán disponibles próximamente.",
+    "autoUpdate": "Todos los datos se actualizan automáticamente cada 5 minutos. Divisas, criptomonedas, índices bursátiles, indicadores económicos y materias primas están activos.",
     "commodityNames": {
       "GOLD": "Oro",
       "SILVER": "Plata",
@@ -448,6 +454,15 @@
       "FPCPITOTLZGESP": "Inflación España",
       "FPCPITOTLZGFRA": "Inflación Francia",
       "FPCPITOTLZGITA": "Inflación Italia"
+    },
+    "sources": {
+      "title": "Fuentes de Datos:",
+      "economic": "Indicadores Económicos: Datos provistos por",
+      "accept": "Al usar esta aplicación aceptas los",
+      "fredTerms": "Términos de Uso de la API de FRED",
+      "crypto": "Criptomonedas: CoinGecko API (gratis)",
+      "currencies": "Divisas: Frankfurter API (gratis)",
+      "indices": "Índices Bursátiles y Materias Primas: Datos provistos por"
     }
   },
   "noticias": {
@@ -578,5 +593,19 @@
       "takesTime": "⏱️ Esto puede tomar 5-10 segundos...",
       "analyzing": "Analizando con IA..."
     }
+  },
+  "meta": {
+    "title": "CalculaFácil - Calculadoras Online Gratuitas | 12 Herramientas Precisas",
+    "description": "🔢 Calculadoras online 100% gratuitas: IMC, Porcentaje, Préstamos, Divisas y más. ⚡ Resultados precisos al instante. Sin registro ni instalación. ¡Pruébala ahora!",
+    "keywords": [
+      "calculadora online gratis",
+      "calculadora de porcentaje",
+      "calculadora IMC",
+      "calculadora cientifica online",
+      "conversor de divisas"
+    ],
+    "socialTitle": "CalculaFácil - Calculadoras Online Gratuitas",
+    "socialDescription": "Calculadoras online 100% gratuitas para todas tus necesidades",
+    "ogLocale": "es_ES"
   }
 }

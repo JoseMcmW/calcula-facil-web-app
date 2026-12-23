@@ -36,6 +36,14 @@ interface MarketData {
   commodities: CommoditiesResponse
 }
 
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline">
+      {children}
+    </a>
+  )
+}
+
 export function MercadosClient({ locale, translations }: MercadosClientProps) {
   const [data, setData] = useState<MarketData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -142,6 +150,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
   }
 
   const t = titles[locale] || titles.es
+  const { sources } = translations.mercados
 
   if (error && !data) {
     return (
@@ -275,141 +284,23 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
 
         {/* Info Notice */}
         <div className="mt-8 p-4 bg-muted rounded-lg text-sm text-muted-foreground text-center">
-          ✅ {locale === "es" && "Todos los datos se actualizan automáticamente cada 5 minutos. Divisas, criptomonedas, índices bursátiles, indicadores económicos y materias primas están activos."}
-          {locale === "en" && "All data is automatically updated every 5 minutes. Currency, cryptocurrency, stock indices, economic indicators, and commodities data are active."}
-          {locale === "pt" && "Todos os dados são atualizados automaticamente a cada 5 minutos. Dados de moedas, cripto, índices de ações, indicadores econômicos e commodities estão ativos."}
-          {locale === "fr" && "Toutes les données sont mises à jour automatiquement toutes les 5 minutes. Les devises, cryptos, indices boursiers, indicateurs économiques et matières premières sont actifs."}
-          {locale === "it" && "Tutti i dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute, crypto, indici azionari, indicatori economici e materie prime sono attivi."}
+          ✅ {translations.mercados.autoUpdate}
         </div>
 
         {/* Data Sources & Credits (Required by API Terms of Use) */}
         <div className="mt-4 p-4 border border-border rounded-lg text-xs text-muted-foreground space-y-2">
-          <p className="font-semibold">
-            {locale === "es" && "Fuentes de Datos:"}
-            {locale === "en" && "Data Sources:"}
-            {locale === "pt" && "Fontes de Dados:"}
-            {locale === "fr" && "Sources de Données:"}
-            {locale === "it" && "Fonti di Dati:"}
-          </p>
+          <p className="font-semibold">{sources.title}</p>
           <ul className="space-y-1 list-disc list-inside">
             <li>
-              {locale === "es" && (
-                <>
-                  Indicadores Económicos: Datos provistos por{" "}
-                  <a
-                    href="https://fred.stlouisfed.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    FRED (Federal Reserve Economic Data)
-                  </a>
-                </>
-              )}
-              {locale === "en" && (
-                <>
-                  Economic Indicators: Data provided by{" "}
-                  <a
-                    href="https://fred.stlouisfed.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    FRED (Federal Reserve Economic Data)
-                  </a>
-                  . By using this application, you agree to the{" "}
-                  <a
-                    href="https://fred.stlouisfed.org/docs/api/terms_of_use.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    FRED API Terms of Use
-                  </a>
-                  .
-                </>
-              )}
-              {(locale === "pt" || locale === "fr" || locale === "it") && (
-                <>
-                  Economic Indicators: Data provided by{" "}
-                  <a
-                    href="https://fred.stlouisfed.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    FRED (Federal Reserve Economic Data)
-                  </a>
-                  . By using this application, you agree to the{" "}
-                  <a
-                    href="https://fred.stlouisfed.org/docs/api/terms_of_use.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    FRED API Terms of Use
-                  </a>
-                  .
-                </>
-              )}
+              {sources.economic}{" "}
+              <ExternalLink href="https://fred.stlouisfed.org">FRED (Federal Reserve Economic Data)</ExternalLink>. {sources.accept}{" "}
+              <ExternalLink href="https://fred.stlouisfed.org/docs/api/terms_of_use.html">{sources.fredTerms}</ExternalLink>.
             </li>
+            <li>{sources.crypto}</li>
+            <li>{sources.currencies}</li>
             <li>
-              {locale === "es" && "Criptomonedas: CoinGecko API (gratis)"}
-              {locale === "en" && "Cryptocurrencies: CoinGecko API (free)"}
-              {locale === "pt" && "Criptomoedas: CoinGecko API (grátis)"}
-              {locale === "fr" && "Cryptomonnaies: CoinGecko API (gratuit)"}
-              {locale === "it" && "Criptovalute: CoinGecko API (gratuito)"}
-            </li>
-            <li>
-              {locale === "es" && "Divisas: Frankfurter API (gratis)"}
-              {locale === "en" && "Exchange Rates: Frankfurter API (free)"}
-              {locale === "pt" && "Taxas de Câmbio: Frankfurter API (grátis)"}
-              {locale === "fr" && "Taux de Change: Frankfurter API (gratuit)"}
-              {locale === "it" && "Tassi di Cambio: Frankfurter API (gratuito)"}
-            </li>
-            <li>
-              {locale === "es" && (
-                <>
-                  Índices Bursátiles y Materias Primas: Datos provistos por{" "}
-                  <a
-                    href="https://www.alphavantage.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    Alpha Vantage API
-                  </a>
-                  {" "}
-                </>
-              )}
-              {locale === "en" && (
-                <>
-                  Stock Indices and Commodities: Data provided by{" "}
-                  <a
-                    href="https://www.alphavantage.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    Alpha Vantage API
-                  </a>
-                  {" "}
-                </>
-              )}
-              {(locale === "pt" || locale === "fr" || locale === "it") && (
-                <>
-                  Stock Indices and Commodities: Data provided by{" "}
-                  <a
-                    href="https://www.alphavantage.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 underline"
-                  >
-                    Alpha Vantage API
-                  </a>
-                  {" "}
-                </>
-              )}
+              {sources.indices}{" "}
+              <ExternalLink href="https://www.alphavantage.co">Alpha Vantage API</ExternalLink>
             </li>
           </ul>
         </div>

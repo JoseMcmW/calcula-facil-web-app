@@ -52,7 +52,13 @@
       "finance": "Finanza",
       "conversions": "Conversioni",
       "utilities": "Utilità"
-    }
+    },
+    "notFoundTitle": "Calcolatrice non trovata",
+    "related": "Calcolatrici correlate",
+    "allTitle": "Tutte le Calcolatrici",
+    "allSubtitle": "Catalogo completo di strumenti gratuiti",
+    "breadcrumbHome": "Home",
+    "breadcrumbCalculators": "Calcolatrici"
   },
   "features": {
     "title": "Perché scegliere CalculaFácil?",
@@ -421,7 +427,7 @@
     "volume": "Volume",
     "value": "Valore",
     "comingSoon": "Prossimamente",
-    "autoUpdate": "I dati vengono aggiornati automaticamente ogni 5 minuti. I dati su valute e criptovalute sono attivi. Indici azionari e materie prime in arrivo.",
+    "autoUpdate": "Tutti i dati vengono aggiornati automaticamente ogni 5 minuti. Dati di valute, crypto, indici azionari, indicatori economici e materie prime sono attivi.",
     "commodityNames": {
       "GOLD": "Oro",
       "SILVER": "Argento",
@@ -448,6 +454,15 @@
       "FPCPITOTLZGESP": "Inflazione Spagna",
       "FPCPITOTLZGFRA": "Inflazione Francia",
       "FPCPITOTLZGITA": "Inflazione Italia"
+    },
+    "sources": {
+      "title": "Fonti di Dati:",
+      "economic": "Indicatori economici: dati forniti da",
+      "accept": "Usando questa applicazione accetti i",
+      "fredTerms": "Termini d’uso dell’API FRED",
+      "crypto": "Criptovalute: CoinGecko API (gratuito)",
+      "currencies": "Tassi di Cambio: Frankfurter API (gratuito)",
+      "indices": "Indici azionari e materie prime: dati forniti da"
     }
   },
   "noticias": {
@@ -578,5 +593,19 @@
       "takesTime": "⏱️ Questo può richiedere 5-10 secondi...",
       "analyzing": "Analizzando con IA..."
     }
+  },
+  "meta": {
+    "title": "CalculaFácil - Calcolatrici Online Gratuite | 12 Strumenti Precisi",
+    "description": "🔢 Calcolatrici online 100% gratuite: IMC, percentuale, prestiti, valute e altro. ⚡ Risultati precisi all’istante, senza registrazione né installazione.",
+    "keywords": [
+      "calcolatrice online gratis",
+      "calcolatrice percentuale",
+      "calcolatrice IMC",
+      "calcolatrice scientifica online",
+      "convertitore di valute"
+    ],
+    "socialTitle": "CalculaFácil - Calcolatrici Online Gratuite",
+    "socialDescription": "Calcolatrici online 100% gratuite per tutte le tue esigenze",
+    "ogLocale": "it_IT"
   }
 }

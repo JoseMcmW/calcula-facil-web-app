@@ -4,6 +4,7 @@
  * 12 preguntas en 5 idiomas (es, en, pt, fr, it)
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import type { Locale } from "@/config/i18n.config"
 import { FAQSchema } from "@/components/structured-data"
 import {
@@ -21,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   const titles: Record<Locale, string> = {
     es: "Preguntas Frecuentes (FAQ)",

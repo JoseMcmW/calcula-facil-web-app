@@ -10,6 +10,7 @@
  * - Commodities (oro, petróleo, etc.)
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import { getDictionary } from "@/lib/getDictionary"
@@ -50,7 +51,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
   const metadata = metadataByLocale[locale]
 
   return {

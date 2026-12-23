@@ -4,6 +4,7 @@
  * Usa rutas dinámicas de Next.js: /[locale]/calculadoras/[slug]
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import type { ComponentType } from "react"
 import { notFound } from "next/navigation"
 import { CALCULATORS, findCalculator, type CalculatorSlug } from "@/lib/calculators"
@@ -62,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!calc) {
     return {
-      title: locale === "es" ? "Calculadora no encontrada" : "Calculator not found",
+      title: dictionary.calculators.notFoundTitle,
     }
   }
 
@@ -71,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     calc.descriptionKey as keyof typeof dictionary.calculators
   ] as string
 
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
   const canonicalUrl = `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}`
 
   return {
@@ -106,7 +107,7 @@ export async function generateStaticParams() {
 export default async function CalculadoraPage({ params }: Props) {
   const { slug, locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   const calc = findCalculator(slug)
 
@@ -155,8 +156,8 @@ export default async function CalculadoraPage({ params }: Props) {
       />
       <BreadcrumbSchema
         items={[
-          { name: "Inicio", url: `https://calcula-facil-app.vercel.app${baseUrl}` },
-          { name: "Calculadoras", url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
+          { name: dictionary.calculators.breadcrumbHome, url: `https://calcula-facil-app.vercel.app${baseUrl}` },
+          { name: dictionary.calculators.breadcrumbCalculators, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
           { name: titulo, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}` },
         ]}
       />
@@ -229,6 +230,7 @@ export default async function CalculadoraPage({ params }: Props) {
               content={content}
               locale={locale}
               relatedCalculators={relatedCalculators}
+              relatedTitle={dictionary.calculators.related}
             />
           </AnimatedSection>
         )}

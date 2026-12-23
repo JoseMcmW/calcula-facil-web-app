@@ -4,6 +4,7 @@
  * Incluye hero, calculadoras destacadas y secciones informativas
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
 import type { Metadata } from "next"
@@ -44,7 +45,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   return {
     // La plantilla del layout no se aplica a la página de su mismo segmento
@@ -68,7 +69,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
   const dictionary = await getDictionary(locale)
 
   // Base URL based on locale (Spanish has no prefix, others have /{locale})
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   const aiCalculators = CALCULATORS.filter((calc) => "isAIPowered" in calc)
   const popularCalculators = POPULAR_SLUGS.flatMap((slug) => findCalculator(slug) ?? [])

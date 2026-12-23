@@ -52,7 +52,13 @@
       "finance": "Finance",
       "conversions": "Conversions",
       "utilities": "Utilitaires"
-    }
+    },
+    "notFoundTitle": "Calculatrice introuvable",
+    "related": "Calculatrices associées",
+    "allTitle": "Toutes les calculatrices",
+    "allSubtitle": "Catalogue complet d’outils gratuits",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbCalculators": "Calculatrices"
   },
   "features": {
     "title": "Pourquoi Choisir CalculaFácil?",
@@ -421,7 +427,7 @@
     "volume": "Volume",
     "value": "Valeur",
     "comingSoon": "Bientôt disponible",
-    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les données sur les devises et les cryptomonnaies sont actives. Indices boursiers et matières premières bientôt disponibles.",
+    "autoUpdate": "Toutes les données sont mises à jour automatiquement toutes les 5 minutes. Les devises, cryptos, indices boursiers, indicateurs économiques et matières premières sont actifs.",
     "commodityNames": {
       "GOLD": "Or",
       "SILVER": "Argent",
@@ -448,6 +454,15 @@
       "FPCPITOTLZGESP": "Inflation Espagne",
       "FPCPITOTLZGFRA": "Inflation France",
       "FPCPITOTLZGITA": "Inflation Italie"
+    },
+    "sources": {
+      "title": "Sources de Données :",
+      "economic": "Indicateurs économiques : données fournies par",
+      "accept": "En utilisant cette application, vous acceptez les",
+      "fredTerms": "conditions d’utilisation de l’API FRED",
+      "crypto": "Cryptomonnaies : CoinGecko API (gratuit)",
+      "currencies": "Taux de Change : Frankfurter API (gratuit)",
+      "indices": "Indices boursiers et matières premières : données fournies par"
     }
   },
   "noticias": {
@@ -578,5 +593,19 @@
       "takesTime": "⏱️ Cela peut prendre 5-10 secondes...",
       "analyzing": "Analyse avec l'IA..."
     }
+  },
+  "meta": {
+    "title": "CalculaFácil - Calculatrices en Ligne Gratuites | 12 Outils Précis",
+    "description": "🔢 Calculatrices en ligne 100 % gratuites : IMC, pourcentage, prêts, devises et plus. ⚡ Résultats précis instantanés, sans inscription ni installation.",
+    "keywords": [
+      "calculatrice en ligne gratuite",
+      "calculatrice de pourcentage",
+      "calculatrice IMC",
+      "calculatrice scientifique en ligne",
+      "convertisseur de devises"
+    ],
+    "socialTitle": "CalculaFácil - Calculatrices en Ligne Gratuites",
+    "socialDescription": "Des calculatrices en ligne 100 % gratuites pour tous vos besoins",
+    "ogLocale": "fr_FR"
   }
 }

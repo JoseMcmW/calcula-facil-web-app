@@ -19,6 +19,7 @@ interface CalculatorContentRendererProps {
   content: CalculatorContent
   locale: Locale
   relatedCalculators?: Array<{ slug: string; title: string }>
+  relatedTitle: string
 }
 
 /**
@@ -28,6 +29,7 @@ export function CalculatorContentRenderer({
   content,
   locale,
   relatedCalculators = [],
+  relatedTitle,
 }: CalculatorContentRendererProps) {
   // Split content by ## headings to create sections
   const sections = content.content.split(/(?=^## )/gm).filter(Boolean)
@@ -129,7 +131,7 @@ export function CalculatorContentRenderer({
       {relatedCalculators.length > 0 && (
         <AnimatedSection delay={sections.length * 100} animation="fade-in-up">
           <SectionCard
-            title={locale === 'es' ? 'Calculadoras Relacionadas' : 'Related Calculators'}
+            title={relatedTitle}
             icon={Calculator}
           >
             <RelatedCalculators calculators={relatedCalculators} locale={locale} />

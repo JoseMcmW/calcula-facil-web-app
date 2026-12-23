@@ -3,6 +3,7 @@
  * Página con términos legales con soporte multiidioma (5 idiomas: es, en, pt, fr, it)
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { AlertCircle, Scale } from "lucide-react"
@@ -14,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   const titles: Record<Locale, string> = {
     es: "Términos y Condiciones",

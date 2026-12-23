@@ -4,6 +4,7 @@
  * Organizado por categorías
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
 import type { Metadata } from "next"
@@ -20,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   return {
     title: dictionary.calculators.allCalculators,
@@ -41,7 +42,7 @@ export async function generateMetadata({
 export default async function CalculadorasPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   // Agrupar calculadoras por categoría
   const categorias = Array.from(new Set(CALCULATORS.map((c) => c.category)))
@@ -58,8 +59,8 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
       {/* Structured Data for SEO */}
       <BreadcrumbSchema
         items={[
-          { name: "Inicio", url: `https://calcula-facil-app.vercel.app${baseUrl}` },
-          { name: "Calculadoras", url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
+          { name: dictionary.calculators.breadcrumbHome, url: `https://calcula-facil-app.vercel.app${baseUrl}` },
+          { name: dictionary.calculators.breadcrumbCalculators, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
         ]}
       />
       <ItemListSchema
@@ -95,12 +96,12 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
 
               {/* Title */}
               <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Todas las Calculadoras
+                {dictionary.calculators.allTitle}
               </h1>
 
               {/* Subtitle */}
               <p className="mx-auto max-w-2xl text-base text-muted-foreground">
-                Catálogo completo de herramientas gratuitas
+                {dictionary.calculators.allSubtitle}
               </p>
             </div>
           </div>
