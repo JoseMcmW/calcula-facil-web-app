@@ -712,7 +712,7 @@
       {
         "title": "4. Servidor e hospedagem",
         "paragraphs": [
-          "O site é hospedado na Vercel, que registra dados técnicos de cada requisição, como o endereço IP, o navegador e a página solicitada. Também usamos o endereço IP temporariamente, em memória, para limitar o número de requisições e evitar abusos."
+          "O site é hospedado na Vercel, que registra dados técnicos de cada requisição, como o endereço IP, o navegador e a página solicitada. Também usamos o endereço IP temporariamente para limitar o número de requisições e evitar abusos."
         ],
         "links": [
           {

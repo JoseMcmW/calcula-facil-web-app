@@ -14,7 +14,11 @@ import { localePrefix } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import { getDictionary } from "@/lib/getDictionary"
+import { fetchAllMarketData } from "@/lib/mercados/api-clients"
 import { MercadosClient } from "./mercados-client"
+
+// El HTML se regenera cada 5 minutos con los datos del momento
+export const revalidate = 300
 
 
 export async function generateMetadata({
@@ -63,5 +67,7 @@ export default async function MercadosPage({
   const { locale } = await params
   const dictionary = await getDictionary(locale)
 
-  return <MercadosClient locale={locale} translations={dictionary} />
+  const initialData = await fetchAllMarketData()
+
+  return <MercadosClient locale={locale} translations={dictionary} initialData={initialData} />
 }

@@ -5,6 +5,8 @@
 
 "use client"
 
+import { useMounted } from "@/hooks/use-mounted"
+
 import { DATE_LOCALES } from "@/config/date-locales"
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -25,6 +27,7 @@ interface DivisasWidgetProps {
 }
 
 export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = false, isLoading, locale = "es", translations }: DivisasWidgetProps) {
+  const mounted = useMounted()
   const jsLocale = DATE_LOCALES[locale as Locale] ?? DATE_LOCALES.es
   const displayLoading = loading || isLoading
   if (displayLoading) {
@@ -109,12 +112,12 @@ export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = fals
         </div>
 
         <div className="mt-4 text-xs text-muted-foreground text-center">
-          {rates[0]?.lastUpdate
+          {mounted && rates[0]?.lastUpdate
             ? `${translations?.updated?.at || "Actualizado a las"} ${new Date(rates[0].lastUpdate).toLocaleTimeString(jsLocale, {
                 hour: "2-digit",
                 minute: "2-digit",
               })}`
-            : "N/A"}
+            : mounted ? "N/A" : "\u00a0"}
         </div>
       </CardContent>
     </Card>

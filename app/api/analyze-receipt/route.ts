@@ -10,6 +10,7 @@ export const dynamic = 'force-dynamic';
 // Rate limit: 10 análisis por hora por IP (cada uno consume cuota de Gemini).
 // Contador propio para no compartirlo con /api/convert.
 const RATE_LIMIT_CONFIG = {
+  name: 'analyze-receipt',
   limit: 10,
   window: 3600000, // 1 hour in milliseconds
   keyGenerator: (request: Request) => `analyze-receipt:${getClientIp(request) ?? 'unknown'}`,
@@ -69,7 +70,7 @@ async function retryWithBackoff<T>(
 }
 
 export async function POST(request: NextRequest) {
-  const rateLimitResult = rateLimit(request, RATE_LIMIT_CONFIG);
+  const rateLimitResult = await rateLimit(request, RATE_LIMIT_CONFIG);
   if (!rateLimitResult.success) {
     const retryAfter = Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000);
     return NextResponse.json(

@@ -165,6 +165,7 @@ export function IndicadoresWidget({ indicators, title = "Indicadores Económicos
                   {/* Fecha */}
                   <div className="text-xs text-muted-foreground text-right">
                     {new Date(indicator.date).toLocaleDateString(jsLocale, {
+                      timeZone: "UTC",
                       month: "short",
                       year: "numeric",
                     })}

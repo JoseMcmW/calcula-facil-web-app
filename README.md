@@ -269,14 +269,14 @@ Este proyecto está bajo licencia MIT.
 
 ## 📈 Calidad medida
 
-Medido el 23-12-2026 con Lighthouse 13 sobre un build de producción local, en 7 páginas (inicio, listado, IMC, conversor, divisor de cuenta, mercados y noticias). Las cifras varían entre ejecuciones y con el entorno.
+Medido el 23-12-2026 con Lighthouse 13 sobre un build de producción local, en 7 páginas (inicio, listado, IMC, conversor, divisor de cuenta, mercados y noticias). Las cifras varían entre ejecuciones y con el entorno. La puntuación más baja en móvil es la del divisor de cuenta; Buenas prácticas pierde puntos en local porque el script de Vercel Analytics solo existe en el despliegue.
 
 | Lighthouse | Móvil | Escritorio |
 |---------|-------|-------|
-| Performance | 46–82 | 65–100 |
-| Accesibilidad | 98–100 | 98–100 |
+| Performance | 75–99 | 97–100 |
+| Accesibilidad | 100 | 100 |
 | SEO | 100 | 100 |
-| Buenas prácticas | 73 | 73 |
+| Buenas prácticas | 96 | 96 |
 
 Accesibilidad: axe (reglas WCAG 2.1 A y AA) no reporta errores en 12 páginas en español, en tema claro y oscuro. Las pruebas automáticas cubren solo parte de WCAG y no se ha hecho auditoría manual.
 
