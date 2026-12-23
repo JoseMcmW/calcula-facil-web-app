@@ -670,12 +670,120 @@
       },
       {
         "title": "Confidentialité",
-        "content": "Nous ne collectons pas de données personnelles via nos calculatrices. Tous les calculs sont effectués localement dans votre navigateur. Nous ne partageons pas d'informations avec des tiers."
+        "content": "La plupart des calculs sont effectués dans votre navigateur. L'analyse de reçus, le convertisseur de devises, les statistiques et la publicité font intervenir des tiers. La Politique de Confidentialité précise les données traitées."
       }
     ]
   },
   "privacyPage": {
-    "metaTitle": "Politique de Confidentialité | CalculaFácil",
-    "metaDescription": "Politique de confidentialité de CalculaFácil. Informations sur la façon dont nous collectons, utilisons et protégeons vos données personnelles."
+    "metaTitle": "Politique de Confidentialité",
+    "metaDescription": "Politique de confidentialité de CalculaFácil : données traitées, services externes concernés et moyens de les contrôler.",
+    "title": "Politique de Confidentialité",
+    "lastUpdatedLabel": "Dernière mise à jour : ",
+    "intro": "CalculaFácil est un projet personnel de calculatrices en ligne. Aucun compte ni inscription n'est demandé. Cette page explique quelles informations sont traitées lorsque vous utilisez le site et qui intervient.",
+    "sections": [
+      {
+        "title": "1. Calculatrices",
+        "paragraphs": [
+          "Les calculs sont effectués dans votre navigateur et ce que vous saisissez n'est pas conservé sur notre serveur. Deux exceptions : le convertisseur de devises envoie le montant et les devises à notre serveur, qui interroge un fournisseur de taux de change, et l'analyse de reçus envoie votre photo, comme expliqué ci-dessous."
+        ],
+        "links": []
+      },
+      {
+        "title": "2. Photos de reçus",
+        "paragraphs": [
+          "Si vous utilisez l'analyse par IA du partage d'addition, la photo passe par notre serveur et est envoyée à l'API Gemini de Google pour lire les articles et les prix. Nous ne conservons ni la photo ni le texte lu.",
+          "Google traite ce contenu selon les conditions de l'API Gemini et, selon la formule utilisée, peut s'en servir pour améliorer ses produits. N'envoyez pas de reçus contenant des données de carte, des pièces d'identité ou d'autres informations sensibles. Si vous préférez ne rien envoyer, vous pouvez ajouter les articles à la main."
+        ],
+        "links": [
+          {
+            "label": "Conditions de l'API Gemini",
+            "url": "https://ai.google.dev/gemini-api/terms"
+          }
+        ]
+      },
+      {
+        "title": "3. Données dans votre navigateur",
+        "paragraphs": [
+          "Votre appareil (stockage local) conserve le thème choisi et la session du partage d'addition : articles, noms et répartitions. Vous pouvez les effacer avec l'option de réinitialisation ou en supprimant les données du site dans votre navigateur.",
+          "Les liens de partage d'une addition contiennent ces données dans l'adresse. Toute personne disposant du lien peut les voir, et l'adresse peut figurer dans les journaux du serveur et les statistiques. Évitez d'utiliser des noms complets."
+        ],
+        "links": []
+      },
+      {
+        "title": "4. Serveur et hébergement",
+        "paragraphs": [
+          "Le site est hébergé par Vercel, qui enregistre des données techniques pour chaque requête, comme l'adresse IP, le navigateur et la page demandée. Nous utilisons aussi l'adresse IP temporairement, en mémoire, pour limiter le nombre de requêtes et éviter les abus."
+        ],
+        "links": [
+          {
+            "label": "Politique de confidentialité de Vercel",
+            "url": "https://vercel.com/legal/privacy-policy"
+          }
+        ]
+      },
+      {
+        "title": "5. Statistiques et publicité",
+        "paragraphs": [
+          "Nous utilisons Vercel Web Analytics, qui mesure les visites sans cookies.",
+          "Nous utilisons aussi Google Analytics et chargeons Google AdSense. Ces services de Google peuvent enregistrer des cookies ou des identifiants sur votre appareil et recevoir votre adresse IP, les données du navigateur et les pages consultées, y compris pour afficher des annonces personnalisées. Vous pouvez bloquer les cookies dans votre navigateur, installer le module de désactivation de Google Analytics ou régler vos préférences publicitaires."
+        ],
+        "links": [
+          {
+            "label": "Politique de confidentialité de Vercel Analytics",
+            "url": "https://vercel.com/docs/analytics/privacy-policy"
+          },
+          {
+            "label": "Comment Google utilise les données sur les sites partenaires",
+            "url": "https://policies.google.com/technologies/partner-sites"
+          },
+          {
+            "label": "Module de désactivation de Google Analytics",
+            "url": "https://tools.google.com/dlpage/gaoptout"
+          },
+          {
+            "label": "Préférences publicitaires",
+            "url": "https://myadcenter.google.com/"
+          }
+        ]
+      },
+      {
+        "title": "6. Marchés et actualités",
+        "paragraphs": [
+          "Notre serveur demande les taux, cours et titres à des fournisseurs externes sans leur transmettre vos données. Les images des actualités sont chargées directement depuis les médias qui les publient, qui reçoivent votre adresse IP. En ouvrant un lien externe, la politique de ce site s'applique."
+        ],
+        "links": []
+      },
+      {
+        "title": "7. Vos droits",
+        "paragraphs": [
+          "Vous pouvez demander l'accès, la rectification ou la suppression de vos données, ou vous opposer à leur traitement. Nous n'avons ni comptes ni base de données d'utilisateurs ; les données collectées par Vercel et Google se gèrent aussi avec leurs outils."
+        ],
+        "links": [
+          {
+            "label": "Politique de confidentialité de Google",
+            "url": "https://policies.google.com/privacy"
+          }
+        ]
+      },
+      {
+        "title": "8. Mineurs",
+        "paragraphs": [
+          "Le site ne s'adresse pas aux enfants de moins de 14 ans et ne leur demande aucune donnée. Si vous êtes mineur, utilisez-le sous la surveillance d'un adulte."
+        ],
+        "links": []
+      },
+      {
+        "title": "9. Modifications et contact",
+        "paragraphs": [
+          "Si la façon de traiter les données change, nous mettrons à jour cette page et sa date. Pour toute question sur la confidentialité, vous pouvez contacter l'auteur du projet sur GitHub."
+        ],
+        "links": [
+          {
+            "label": "Profil GitHub de l'auteur",
+            "url": "https://github.com/JoseMcmW"
+          }
+        ]
+      }
+    ]
   }
 }

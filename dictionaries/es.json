@@ -670,12 +670,120 @@
       },
       {
         "title": "Privacidad",
-        "content": "No recopilamos datos personales mediante nuestras calculadoras. Todos los cálculos se realizan localmente en tu navegador. No compartimos información con terceros."
+        "content": "La mayoría de los cálculos se hacen en tu navegador. El análisis de recibos, el conversor de divisas, las estadísticas y la publicidad implican a terceros. La Política de Privacidad explica qué datos se tratan."
       }
     ]
   },
   "privacyPage": {
-    "metaTitle": "Política de Privacidad | CalculaFácil",
-    "metaDescription": "Política de privacidad de CalculaFácil. Información sobre cómo recopilamos, usamos y protegemos tus datos personales."
+    "metaTitle": "Política de Privacidad",
+    "metaDescription": "Política de privacidad de CalculaFácil: qué datos se tratan, qué servicios externos intervienen y cómo controlarlos.",
+    "title": "Política de Privacidad",
+    "lastUpdatedLabel": "Última actualización: ",
+    "intro": "CalculaFácil es un proyecto personal de calculadoras en línea. No pide cuenta ni registro. Aquí se explica qué información se trata al usar el sitio y quién interviene.",
+    "sections": [
+      {
+        "title": "1. Calculadoras",
+        "paragraphs": [
+          "Los cálculos se hacen en tu navegador y lo que escribes no se guarda en nuestro servidor. Hay dos excepciones: el conversor de divisas envía el importe y las monedas a nuestro servidor, que consulta un proveedor de tipos de cambio, y el análisis de recibos envía tu foto, como se explica abajo."
+        ],
+        "links": []
+      },
+      {
+        "title": "2. Fotos de recibos",
+        "paragraphs": [
+          "Si usas el análisis con IA del divisor de cuenta, la foto pasa por nuestro servidor y se envía a la API de Gemini, de Google, para leer los productos y precios. No guardamos la foto ni el texto leído.",
+          "Google trata ese contenido según las condiciones de la API de Gemini y, según el plan contratado, puede usarlo para mejorar sus productos. No subas recibos con datos de tarjetas, documentos u otra información sensible. Si prefieres no enviar nada, puedes añadir los productos a mano."
+        ],
+        "links": [
+          {
+            "label": "Condiciones de la API de Gemini",
+            "url": "https://ai.google.dev/gemini-api/terms"
+          }
+        ]
+      },
+      {
+        "title": "3. Datos en tu navegador",
+        "paragraphs": [
+          "Guardamos en tu dispositivo (almacenamiento local) el tema elegido y la sesión del divisor de cuenta: productos, nombres y repartos. Puedes borrarlos con la opción de reinicio del divisor o borrando los datos del sitio en tu navegador.",
+          "Los enlaces para compartir una cuenta llevan esos datos dentro de la dirección. Cualquiera que tenga el enlace puede verlos, y la dirección puede quedar en los registros del servidor y en las estadísticas. Evita usar nombres completos."
+        ],
+        "links": []
+      },
+      {
+        "title": "4. Servidor y alojamiento",
+        "paragraphs": [
+          "El sitio está alojado en Vercel, que registra datos técnicos de cada petición, como la dirección IP, el navegador y la página solicitada. Además, usamos la dirección IP de forma temporal, en memoria, para limitar el número de peticiones y evitar abusos."
+        ],
+        "links": [
+          {
+            "label": "Política de privacidad de Vercel",
+            "url": "https://vercel.com/legal/privacy-policy"
+          }
+        ]
+      },
+      {
+        "title": "5. Estadísticas y publicidad",
+        "paragraphs": [
+          "Usamos Vercel Web Analytics, que mide visitas sin cookies.",
+          "También usamos Google Analytics y cargamos Google AdSense. Estos servicios de Google pueden guardar cookies o identificadores en tu dispositivo y recibir tu dirección IP, datos del navegador y las páginas que visitas, incluso para mostrar anuncios personalizados. Puedes bloquear las cookies en tu navegador, instalar el complemento de exclusión de Google Analytics o ajustar tus preferencias de anuncios."
+        ],
+        "links": [
+          {
+            "label": "Política de privacidad de Vercel Analytics",
+            "url": "https://vercel.com/docs/analytics/privacy-policy"
+          },
+          {
+            "label": "Cómo usa Google los datos en sitios de terceros",
+            "url": "https://policies.google.com/technologies/partner-sites"
+          },
+          {
+            "label": "Complemento de exclusión de Google Analytics",
+            "url": "https://tools.google.com/dlpage/gaoptout"
+          },
+          {
+            "label": "Preferencias de anuncios",
+            "url": "https://myadcenter.google.com/"
+          }
+        ]
+      },
+      {
+        "title": "6. Mercados y noticias",
+        "paragraphs": [
+          "Las tasas, cotizaciones y titulares los pide nuestro servidor a proveedores externos, sin enviarles datos tuyos. Las imágenes de las noticias se cargan directamente desde los medios que las publican, que reciben tu dirección IP. Al abrir un enlace externo se aplica la política de ese sitio."
+        ],
+        "links": []
+      },
+      {
+        "title": "7. Tus derechos",
+        "paragraphs": [
+          "Puedes pedir acceso, corrección o eliminación de tus datos, u oponerte a su tratamiento. No tenemos cuentas ni base de datos de usuarios; los datos que recogen Vercel y Google se gestionan también con sus herramientas."
+        ],
+        "links": [
+          {
+            "label": "Política de privacidad de Google",
+            "url": "https://policies.google.com/privacy"
+          }
+        ]
+      },
+      {
+        "title": "8. Menores",
+        "paragraphs": [
+          "El sitio no está dirigido a menores de 14 años ni les pide datos. Si eres menor, úsalo con la supervisión de una persona adulta."
+        ],
+        "links": []
+      },
+      {
+        "title": "9. Cambios y contacto",
+        "paragraphs": [
+          "Si cambia la forma de tratar los datos, actualizaremos esta página y su fecha. Para preguntas sobre privacidad puedes contactar al autor del proyecto en GitHub."
+        ],
+        "links": [
+          {
+            "label": "Perfil del autor en GitHub",
+            "url": "https://github.com/JoseMcmW"
+          }
+        ]
+      }
+    ]
   }
 }

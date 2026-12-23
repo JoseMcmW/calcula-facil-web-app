@@ -670,12 +670,120 @@
       },
       {
         "title": "Privacy",
-        "content": "We do not collect personal data through our calculators. All calculations are performed locally in your browser. We do not share information with third parties."
+        "content": "Most calculations run in your browser. Receipt analysis, the currency converter, statistics and advertising involve third parties. The Privacy Policy explains what data is processed."
       }
     ]
   },
   "privacyPage": {
-    "metaTitle": "Privacy Policy | CalculaFácil",
-    "metaDescription": "CalculaFácil Privacy Policy. Information about how we collect, use and protect your personal data."
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "CalculaFácil privacy policy: what data is processed, which external services are involved and how to control them.",
+    "title": "Privacy Policy",
+    "lastUpdatedLabel": "Last updated: ",
+    "intro": "CalculaFácil is a personal project of online calculators. No account or sign-up is required. This page explains what information is processed when you use the site and who is involved.",
+    "sections": [
+      {
+        "title": "1. Calculators",
+        "paragraphs": [
+          "Calculations run in your browser and what you type is not stored on our server. There are two exceptions: the currency converter sends the amount and currencies to our server, which queries an exchange rate provider, and receipt analysis sends your photo, as explained below."
+        ],
+        "links": []
+      },
+      {
+        "title": "2. Receipt photos",
+        "paragraphs": [
+          "If you use the AI analysis in the bill splitter, the photo goes through our server and is sent to Google's Gemini API to read the items and prices. We do not keep the photo or the text read from it.",
+          "Google processes that content under the Gemini API terms and, depending on the plan in use, may use it to improve its products. Do not upload receipts with card details, ID documents or other sensitive information. If you prefer not to send anything, you can add the items by hand."
+        ],
+        "links": [
+          {
+            "label": "Gemini API terms",
+            "url": "https://ai.google.dev/gemini-api/terms"
+          }
+        ]
+      },
+      {
+        "title": "3. Data in your browser",
+        "paragraphs": [
+          "Your device (local storage) keeps the chosen theme and the bill splitter session: items, names and splits. You can delete them with the splitter's reset option or by clearing the site data in your browser.",
+          "Links to share a bill carry that data inside the address. Anyone with the link can see it, and the address may appear in server logs and statistics. Avoid using full names."
+        ],
+        "links": []
+      },
+      {
+        "title": "4. Server and hosting",
+        "paragraphs": [
+          "The site is hosted on Vercel, which records technical data for each request, such as the IP address, browser and page requested. We also use the IP address temporarily, in memory, to limit the number of requests and prevent abuse."
+        ],
+        "links": [
+          {
+            "label": "Vercel privacy policy",
+            "url": "https://vercel.com/legal/privacy-policy"
+          }
+        ]
+      },
+      {
+        "title": "5. Statistics and advertising",
+        "paragraphs": [
+          "We use Vercel Web Analytics, which measures visits without cookies.",
+          "We also use Google Analytics and load Google AdSense. These Google services may store cookies or identifiers on your device and receive your IP address, browser data and the pages you visit, including to show personalised ads. You can block cookies in your browser, install the Google Analytics opt-out add-on or adjust your ad preferences."
+        ],
+        "links": [
+          {
+            "label": "Vercel Analytics privacy policy",
+            "url": "https://vercel.com/docs/analytics/privacy-policy"
+          },
+          {
+            "label": "How Google uses data on partner sites",
+            "url": "https://policies.google.com/technologies/partner-sites"
+          },
+          {
+            "label": "Google Analytics opt-out add-on",
+            "url": "https://tools.google.com/dlpage/gaoptout"
+          },
+          {
+            "label": "Ad preferences",
+            "url": "https://myadcenter.google.com/"
+          }
+        ]
+      },
+      {
+        "title": "6. Markets and news",
+        "paragraphs": [
+          "Our server requests rates, quotes and headlines from external providers without sending them your data. News images load directly from the publishers, who receive your IP address. When you open an external link, that site's policy applies."
+        ],
+        "links": []
+      },
+      {
+        "title": "7. Your rights",
+        "paragraphs": [
+          "You can request access to, correction or deletion of your data, or object to its processing. We have no accounts or user database; data collected by Vercel and Google is also managed with their tools."
+        ],
+        "links": [
+          {
+            "label": "Google privacy policy",
+            "url": "https://policies.google.com/privacy"
+          }
+        ]
+      },
+      {
+        "title": "8. Children",
+        "paragraphs": [
+          "The site is not aimed at children under 14 and does not ask them for data. If you are a minor, use it under adult supervision."
+        ],
+        "links": []
+      },
+      {
+        "title": "9. Changes and contact",
+        "paragraphs": [
+          "If the way data is processed changes, we will update this page and its date. For privacy questions you can contact the project author on GitHub."
+        ],
+        "links": [
+          {
+            "label": "Author's GitHub profile",
+            "url": "https://github.com/JoseMcmW"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -27,3 +27,10 @@ test("cabecera, pie y botón de tema salen en el idioma de la página", async ({
   await expect(page.getByRole("button", { name: "Changer de thème" })).toBeVisible()
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Calculatrice IMC" })).toBeVisible()
 })
+
+test("la política de privacidad sale traducida y describe los servicios de terceros", async ({ page }) => {
+  await page.goto("/fr/privacidad")
+  await expect(page.getByRole("heading", { level: 1, name: "Politique de Confidentialité" })).toBeVisible()
+  await expect(page.getByRole("main").or(page.locator("body")).first()).toContainText("Google AdSense")
+  await expect(page.getByRole("link", { name: "Conditions de l'API Gemini" })).toBeVisible()
+})
