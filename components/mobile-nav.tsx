@@ -113,7 +113,7 @@ export function MobileNav({ locale = "es" }: MobileNavProps) {
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" className="md:hidden" aria-label={labels.menu} disabled>
+      <Button variant="ghost" size="icon" className="lg:hidden" aria-label={labels.menu} disabled>
         <Menu className="h-5 w-5" />
         <span className="sr-only">{labels.menu}</span>
       </Button>
@@ -123,7 +123,7 @@ export function MobileNav({ locale = "es" }: MobileNavProps) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden" aria-label={labels.menu}>
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label={labels.menu}>
           <Menu className="h-5 w-5" />
           <span className="sr-only">{labels.menu}</span>
         </Button>
@@ -141,7 +141,7 @@ export function MobileNav({ locale = "es" }: MobileNavProps) {
         </SheetHeader>
 
         <ScrollArea className="my-4 h-[calc(100vh-8rem)] pb-10">
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 px-3">
             {/* Navegación principal */}
             <nav className="flex flex-col gap-2">
               <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{labels.navigation}</h3>

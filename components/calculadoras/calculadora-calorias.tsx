@@ -171,7 +171,7 @@ export function CalculadoraCalorias({ dictionary }: Props) {
           <div className="space-y-2">
             <Label htmlFor="actividad">{t.inputs.activityLevel}</Label>
             <Select value={actividad} onValueChange={setActividad}>
-              <SelectTrigger id="actividad">
+              <SelectTrigger id="actividad" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -188,7 +188,7 @@ export function CalculadoraCalorias({ dictionary }: Props) {
           <div className="space-y-2">
             <Label htmlFor="objetivo">{t.inputs.goal}</Label>
             <Select value={objetivo} onValueChange={(v) => setObjetivo(v as Objetivo)}>
-              <SelectTrigger id="objetivo">
+              <SelectTrigger id="objetivo" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -210,14 +210,14 @@ export function CalculadoraCalorias({ dictionary }: Props) {
             {/* Calorías diarias */}
             <div className="rounded-lg bg-primary/10 p-6 text-center">
               <p className="text-sm text-muted-foreground">{t.results.dailyCalories}</p>
-              <p className="text-5xl font-bold text-primary">{resultado.calorias}</p>
+              <p className="text-3xl sm:text-5xl break-all font-bold text-primary">{resultado.calorias}</p>
               <p className="mt-1 text-sm text-muted-foreground">{t.results.kcalPerDay}</p>
             </div>
 
             {/* TMB */}
             <div className="rounded-lg bg-muted/50 p-4">
               <p className="text-sm text-muted-foreground">{t.results.bmr}</p>
-              <p className="text-2xl font-bold">{resultado.tmb} {t.results.kcal}</p>
+              <p className="text-xl sm:text-2xl break-all font-bold">{resultado.tmb} {t.results.kcal}</p>
             </div>
 
             {/* Macronutrientes */}

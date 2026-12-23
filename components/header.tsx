@@ -84,7 +84,7 @@ export function Header({ locale = "es" }: HeaderProps) {
         </Link>
 
         {/* Navegación */}
-        <nav className="hidden items-center gap-6 md:flex" role="navigation" aria-label={`${currentLocale === "es" ? "Navegación" : "Navigation"} principal`}>
+        <nav className="hidden items-center gap-6 lg:flex" role="navigation" aria-label={`${currentLocale === "es" ? "Navegación" : "Navigation"} principal`}>
           <Link
             href={baseUrl || "/"}
             className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
@@ -116,7 +116,7 @@ export function Header({ locale = "es" }: HeaderProps) {
           <LanguageSwitcher currentLocale={currentLocale} />
           <ThemeToggle />
           <MobileNav locale={currentLocale} />
-          <Button asChild variant="default" size="sm" className="hidden md:inline-flex">
+          <Button asChild variant="default" size="sm" className="hidden lg:inline-flex">
             <Link href={`${baseUrl}/calculadoras`}>{labels.seeCalculators}</Link>
           </Button>
         </div>

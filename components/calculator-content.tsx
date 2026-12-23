@@ -113,8 +113,11 @@ export function CalculatorContentRenderer({
                   td: ({ children }) => (
                     <td className="border border-border px-4 py-2">{children}</td>
                   ),
+                  pre: ({ children }) => (
+                    <pre className="my-4 whitespace-pre-wrap wrap-anywhere">{children}</pre>
+                  ),
                   code: ({ children }) => (
-                    <code className="rounded bg-muted px-2 py-1 text-sm font-mono">
+                    <code className="rounded bg-muted px-2 py-1 text-sm font-mono wrap-anywhere">
                       {children}
                     </code>
                   ),

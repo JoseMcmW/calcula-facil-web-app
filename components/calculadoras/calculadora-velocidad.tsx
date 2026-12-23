@@ -113,7 +113,7 @@ export function CalculadoraVelocidad({ dictionary }: Props) {
                 if (valor) convertir()
               }}
             >
-              <SelectTrigger id="unidad">
+              <SelectTrigger id="unidad" className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -135,7 +135,7 @@ export function CalculadoraVelocidad({ dictionary }: Props) {
               <div key={unidad} className="rounded-lg bg-muted/50 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">{obtenerNombreUnidad(unidad)}</span>
-                  <span className="text-2xl font-bold text-primary">{valorConvertido}</span>
+                  <span className="text-xl sm:text-2xl break-all font-bold text-primary">{valorConvertido}</span>
                 </div>
               </div>
             ))}

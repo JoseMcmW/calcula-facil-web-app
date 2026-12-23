@@ -155,7 +155,7 @@ export function CalculadoraPrestamo({ dictionary }: Props) {
             {/* Cuota mensual */}
             <div className="rounded-lg bg-primary/10 p-6 text-center">
               <p className="text-sm text-muted-foreground">{t.results.monthlyPayment}</p>
-              <p className="text-5xl font-bold text-primary">
+              <p className="text-3xl sm:text-5xl break-all font-bold text-primary">
                 $
                 {resultado.cuotaMensual.toLocaleString("es-ES", {
                   minimumFractionDigits: 2,
@@ -168,7 +168,7 @@ export function CalculadoraPrestamo({ dictionary }: Props) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg bg-blue-500/10 p-4">
                 <p className="text-sm text-muted-foreground">{t.results.totalToPay}</p>
-                <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
+                <p className="text-xl sm:text-2xl break-all font-bold text-blue-600 dark:text-blue-400">
                   $
                   {resultado.totalPagado.toLocaleString("es-ES", {
                     minimumFractionDigits: 2,
@@ -178,7 +178,7 @@ export function CalculadoraPrestamo({ dictionary }: Props) {
               </div>
               <div className="rounded-lg bg-orange-500/10 p-4">
                 <p className="text-sm text-muted-foreground">{t.results.totalInterest}</p>
-                <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">
+                <p className="text-xl sm:text-2xl break-all font-bold text-orange-600 dark:text-orange-400">
                   $
                   {resultado.totalInteres.toLocaleString("es-ES", {
                     minimumFractionDigits: 2,
@@ -191,8 +191,8 @@ export function CalculadoraPrestamo({ dictionary }: Props) {
             {/* Tabla de amortización (primeros 12 meses) */}
             <div className="rounded-lg bg-muted/50 p-4">
               <p className="mb-3 text-sm font-semibold">{t.results.amortizationTable}</p>
-              <div className="max-h-80 space-y-2 overflow-y-auto text-xs">
-                <div className="grid grid-cols-5 gap-2 border-b pb-2 font-semibold">
+              <div className="max-h-80 overflow-auto text-xs">
+                <div className="grid min-w-md grid-cols-5 gap-2 border-b pb-2 font-semibold">
                   <span>{t.tableHeaders.month}</span>
                   <span className="text-right">{t.tableHeaders.payment}</span>
                   <span className="text-right">{t.tableHeaders.interest}</span>
@@ -200,7 +200,7 @@ export function CalculadoraPrestamo({ dictionary }: Props) {
                   <span className="text-right">{t.tableHeaders.balance}</span>
                 </div>
                 {resultado.tablaMortizacion.slice(0, 12).map((cuota) => (
-                  <div key={cuota.mes} className="grid grid-cols-5 gap-2 border-b border-border/30 pb-2">
+                  <div key={cuota.mes} className="grid min-w-md grid-cols-5 gap-2 border-b border-border/30 py-1">
                     <span>{cuota.mes}</span>
                     <span className="text-right font-mono">
                       ${cuota.cuota.toLocaleString("es-ES", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}

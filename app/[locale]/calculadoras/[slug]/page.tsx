@@ -183,7 +183,7 @@ export default async function CalculadoraPage({ params }: Props) {
           <div className="container relative z-10 mx-auto px-4">
             <div className="mx-auto max-w-3xl text-center">
               {/* Badges */}
-              <div className="mb-3 flex justify-center gap-2">
+              <div className="mb-3 flex flex-wrap justify-center gap-2">
                 <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary backdrop-blur-sm">
                   <span className="mr-2 flex h-1.5 w-1.5">
                     <span className="absolute inline-flex h-1.5 w-1.5 animate-ping rounded-full bg-primary opacity-75"></span>

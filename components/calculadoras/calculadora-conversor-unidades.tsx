@@ -195,11 +195,11 @@ export function CalculadoraConversorUnidades({ dictionary }: Props) {
       </CardHeader>
       <CardContent>
         <Tabs value={categoriaActual} onValueChange={cambiarCategoria} className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="longitud">{t.tabs.length}</TabsTrigger>
-            <TabsTrigger value="peso">{t.tabs.weight}</TabsTrigger>
-            <TabsTrigger value="temperatura">{t.tabs.temperature}</TabsTrigger>
-            <TabsTrigger value="volumen">{t.tabs.volume}</TabsTrigger>
+          <TabsList className="grid h-auto w-full grid-cols-4">
+            <TabsTrigger value="longitud" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tabs.length}</TabsTrigger>
+            <TabsTrigger value="peso" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tabs.weight}</TabsTrigger>
+            <TabsTrigger value="temperatura" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tabs.temperature}</TabsTrigger>
+            <TabsTrigger value="volumen" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tabs.volume}</TabsTrigger>
           </TabsList>
 
           <TabsContent value={categoriaActual} className="space-y-4">
@@ -220,7 +220,7 @@ export function CalculadoraConversorUnidades({ dictionary }: Props) {
             <div className="space-y-2">
               <Label htmlFor="origen">{t.inputs.from}</Label>
               <Select value={unidadOrigen} onValueChange={setUnidadOrigen}>
-                <SelectTrigger id="origen">
+                <SelectTrigger id="origen" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -237,7 +237,7 @@ export function CalculadoraConversorUnidades({ dictionary }: Props) {
             <div className="space-y-2">
               <Label htmlFor="destino">{t.inputs.to}</Label>
               <Select value={unidadDestino} onValueChange={setUnidadDestino}>
-                <SelectTrigger id="destino">
+                <SelectTrigger id="destino" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -254,7 +254,7 @@ export function CalculadoraConversorUnidades({ dictionary }: Props) {
             {resultado && (
               <div className="rounded-lg bg-primary/10 p-6 text-center animate-fade-in">
                 <p className="text-sm text-muted-foreground">{t.results.result}</p>
-                <p className="text-4xl font-bold text-primary">{resultado}</p>
+                <p className="text-2xl sm:text-4xl break-all font-bold text-primary">{resultado}</p>
                 <p className="mt-2 text-sm text-muted-foreground">
                   {obtenerNombreUnidad(categoriaActual, unidadDestino)}
                 </p>

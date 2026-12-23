@@ -25,9 +25,9 @@ export default function SummaryView({ state, onBack, onCopyLink, dictionary }: S
             </div>
 
             <Card className="p-6">
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">{dictionary?.billSplitter?.final?.debtTable}</h2>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button
                     variant="outline"
                     onClick={onCopyLink}
@@ -51,7 +51,7 @@ export default function SummaryView({ state, onBack, onCopyLink, dictionary }: S
                   
                   return (
                     <details key={person.id} className="group">
-                      <summary className="flex items-center justify-between p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors"
+                      <summary className="flex flex-wrap items-center justify-between gap-2 p-4 rounded-lg border-2 cursor-pointer hover:bg-muted/50 transition-colors"
                         style={{ borderColor: person.color }}
                       >
                         <div className="flex items-center gap-3">
@@ -68,7 +68,7 @@ export default function SummaryView({ state, onBack, onCopyLink, dictionary }: S
                             </p>
                           </div>
                         </div>
-                        <div className="text-right">
+                        <div className="ml-auto text-right">
                           <p className="text-2xl font-bold" style={{ color: person.color }}>
                             ${formatCurrency(personTotal)}
                           </p>
@@ -82,7 +82,7 @@ export default function SummaryView({ state, onBack, onCopyLink, dictionary }: S
                         <h4 className="font-semibold mb-3 text-sm text-muted-foreground">{dictionary?.billSplitter?.final?.assignedItems}</h4>
                         <div className="space-y-2">
                           {personItems.map(item => (
-                            <div key={item.id} className="flex justify-between items-center py-2 px-3 bg-background rounded">
+                            <div key={item.id} className="flex justify-between items-center gap-3 py-2 px-3 bg-background rounded">
                               <span>{item.name}</span>
                               <span className="font-medium">${formatCurrency(item.price)}</span>
                             </div>
@@ -100,7 +100,7 @@ export default function SummaryView({ state, onBack, onCopyLink, dictionary }: S
 
               {/* Total General */}
               <div className="mt-6 pt-6 border-t">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap justify-between items-center gap-2">
                   <span className="text-xl font-bold">{dictionary?.billSplitter?.final?.grandTotal}</span>
                   <span className="text-3xl font-bold text-primary">
                     ${formatCurrency(sumPrices(state.items))}
