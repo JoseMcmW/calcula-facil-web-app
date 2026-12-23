@@ -670,12 +670,107 @@
       },
       {
         "title": "Privacy",
-        "content": "Non raccogliamo dati personali attraverso le nostre calcolatrici. Tutti i calcoli vengono eseguiti localmente nel tuo browser. Non condividiamo informazioni con terze parti."
+        "content": "La maggior parte dei calcoli viene eseguita nel tuo browser. L'analisi degli scontrini, il convertitore di valute e le statistiche di visita coinvolgono terzi. L'Informativa sulla Privacy spiega quali dati vengono trattati."
       }
     ]
   },
   "privacyPage": {
-    "metaTitle": "Informativa sulla Privacy | CalculaFácil",
-    "metaDescription": "Informativa sulla privacy di CalculaFácil. Informazioni su come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali."
+    "metaTitle": "Informativa sulla Privacy",
+    "metaDescription": "Informativa sulla privacy di CalculaFácil: quali dati vengono trattati, quali servizi esterni intervengono e come controllarli.",
+    "title": "Informativa sulla Privacy",
+    "lastUpdatedLabel": "Ultimo aggiornamento: ",
+    "intro": "CalculaFácil è un progetto personale di calcolatrici online. Non richiede account né registrazione. Qui spieghiamo quali informazioni vengono trattate quando usi il sito e chi è coinvolto.",
+    "sections": [
+      {
+        "title": "1. Calcolatrici",
+        "paragraphs": [
+          "I calcoli vengono eseguiti nel tuo browser e ciò che scrivi non viene salvato sul nostro server. Ci sono due eccezioni: il convertitore di valute invia importo e valute al nostro server, che interroga un fornitore di tassi di cambio, e l'analisi degli scontrini invia la tua foto, come spiegato sotto."
+        ],
+        "links": []
+      },
+      {
+        "title": "2. Foto degli scontrini",
+        "paragraphs": [
+          "Se usi l'analisi con IA del divisore del conto, la foto passa dal nostro server e viene inviata all'API Gemini di Google per leggere articoli e prezzi. Non conserviamo la foto né il testo letto.",
+          "Google tratta quel contenuto secondo i termini dell'API Gemini e, a seconda del piano in uso, può usarlo per migliorare i propri prodotti. Non caricare scontrini con dati di carte, documenti o altre informazioni sensibili. Se preferisci non inviare nulla, puoi aggiungere gli articoli a mano."
+        ],
+        "links": [
+          {
+            "label": "Termini dell'API Gemini",
+            "url": "https://ai.google.dev/gemini-api/terms"
+          }
+        ]
+      },
+      {
+        "title": "3. Dati nel tuo browser",
+        "paragraphs": [
+          "Sul tuo dispositivo (archiviazione locale) restano il tema scelto e la sessione del divisore del conto: articoli, nomi e ripartizioni. Puoi cancellarli con l'opzione di azzeramento o eliminando i dati del sito dal browser.",
+          "I link per condividere un conto contengono quei dati nell'indirizzo. Chiunque abbia il link può vederli, e l'indirizzo può comparire nei registri del server e nelle statistiche. Evita di usare nomi completi."
+        ],
+        "links": []
+      },
+      {
+        "title": "4. Server e hosting",
+        "paragraphs": [
+          "Il sito è ospitato su Vercel, che registra dati tecnici di ogni richiesta, come indirizzo IP, browser e pagina richiesta. Usiamo inoltre l'indirizzo IP temporaneamente, in memoria, per limitare il numero di richieste ed evitare abusi."
+        ],
+        "links": [
+          {
+            "label": "Informativa sulla privacy di Vercel",
+            "url": "https://vercel.com/legal/privacy-policy"
+          }
+        ]
+      },
+      {
+        "title": "5. Statistiche",
+        "paragraphs": [
+          "Usiamo Vercel Web Analytics, che misura le visite senza cookie. Il sito non mostra pubblicità e non usa cookie di tracciamento."
+        ],
+        "links": [
+          {
+            "label": "Informativa sulla privacy di Vercel Analytics",
+            "url": "https://vercel.com/docs/analytics/privacy-policy"
+          }
+        ]
+      },
+      {
+        "title": "6. Mercati e notizie",
+        "paragraphs": [
+          "Il nostro server richiede tassi, quotazioni e titoli a fornitori esterni senza inviare loro i tuoi dati. Le immagini delle notizie vengono caricate direttamente dalle testate che le pubblicano, che ricevono il tuo indirizzo IP. Aprendo un link esterno si applica l'informativa di quel sito."
+        ],
+        "links": []
+      },
+      {
+        "title": "7. I tuoi diritti",
+        "paragraphs": [
+          "Puoi chiedere l'accesso, la rettifica o la cancellazione dei tuoi dati, o opporti al trattamento. Non abbiamo account né database di utenti; i dati raccolti da Vercel e Google si gestiscono anche con i loro strumenti."
+        ],
+        "links": [
+          {
+            "label": "Informativa sulla privacy di Google",
+            "url": "https://policies.google.com/privacy"
+          }
+        ]
+      },
+      {
+        "title": "8. Minori",
+        "paragraphs": [
+          "Il sito non è rivolto ai minori di 14 anni e non chiede loro dati. Se sei minorenne, usalo con la supervisione di un adulto."
+        ],
+        "links": []
+      },
+      {
+        "title": "9. Modifiche e contatti",
+        "paragraphs": [
+          "Se cambia il modo di trattare i dati, aggiorneremo questa pagina e la sua data. Per domande sulla privacy puoi contattare l'autore del progetto su GitHub."
+        ],
+        "links": [
+          {
+            "label": "Profilo GitHub dell'autore",
+            "url": "https://github.com/JoseMcmW"
+          }
+        ]
+      }
+    ]
   }
 }

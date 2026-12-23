@@ -49,8 +49,7 @@
 - ✅ **SEO Avanzado** - Sitemap multilingüe con hreflang, robots.txt, structured data (JSON-LD)
 - ✅ **Multi-idioma** - Soporte para 5 idiomas con i18n
 - ✅ **OG Images Dinámicas** - Vercel OG para previsualizaciones en redes
-- ✅ **Google Analytics 4** - Rastreo de usuarios y comportamiento
-- ✅ **Google AdSense Ready** - Espacios optimizados para monetización
+- ✅ **Sin publicidad ni cookies de seguimiento** - Visitas medidas con Vercel Web Analytics
 - ✅ **Responsive Design** - Mobile-first, optimizado para todos los dispositivos
 - ✅ **Accesibilidad** - Sin errores en las comprobaciones automáticas WCAG 2.1 A/AA de axe (ver [Calidad medida](#-calidad-medida))
 - ✅ **Tema Oscuro/Claro** - Soporte automático para modo oscuro
@@ -118,12 +117,6 @@ pnpm run dev
 Crear `.env.local` basado en `.env.example`:
 
 ```env
-# Google Analytics (opcional)
-NEXT_PUBLIC_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
-
-# Google AdSense (opcional)
-NEXT_PUBLIC_GOOGLE_ADSENSE_ID=ca-pub-XXXXXXXXXXXXXXXX
-
 # Unirate API (para conversión de divisas)
 UNIRATE_API_KEY=your_api_key
 

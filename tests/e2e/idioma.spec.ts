@@ -27,3 +27,21 @@ test("cabecera, pie y botón de tema salen en el idioma de la página", async ({
   await expect(page.getByRole("button", { name: "Changer de thème" })).toBeVisible()
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Calculatrice IMC" })).toBeVisible()
 })
+
+test("la política de privacidad sale traducida y describe los servicios de terceros", async ({ page }) => {
+  await page.goto("/fr/privacidad")
+  await expect(page.getByRole("heading", { level: 1, name: "Politique de Confidentialité" })).toBeVisible()
+  await expect(page.getByRole("main").or(page.locator("body")).first()).toContainText("Vercel Web Analytics")
+  await expect(page.getByRole("link", { name: "Conditions de l'API Gemini" })).toBeVisible()
+})
+
+test("la web no carga Google Analytics ni AdSense", async ({ page }) => {
+  const trackers: string[] = []
+  page.on("request", (request) => {
+    if (/googletagmanager|google-analytics|googlesyndication|doubleclick/.test(request.url())) trackers.push(request.url())
+  })
+  await page.goto("/es")
+  await page.waitForLoadState("networkidle")
+  expect(trackers).toEqual([])
+  await expect(page.locator('script[src*="googletagmanager"], script[src*="adsbygoogle"]')).toHaveCount(0)
+})
