@@ -57,13 +57,13 @@ export async function generateMetadata({
     title: metadata.title,
     description: metadata.description,
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}/mercados`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/mercados`,
       languages: {
-        es: "https://calculadorafacilonline.com/mercados",
-        en: "https://calculadorafacilonline.com/en/mercados",
-        pt: "https://calculadorafacilonline.com/pt/mercados",
-        fr: "https://calculadorafacilonline.com/fr/mercados",
-        it: "https://calculadorafacilonline.com/it/mercados",
+        es: "https://calcula-facil-app.vercel.app/mercados",
+        en: "https://calcula-facil-app.vercel.app/en/mercados",
+        pt: "https://calcula-facil-app.vercel.app/pt/mercados",
+        fr: "https://calcula-facil-app.vercel.app/fr/mercados",
+        it: "https://calcula-facil-app.vercel.app/it/mercados",
       },
     },
     openGraph: {
@@ -71,7 +71,7 @@ export async function generateMetadata({
       description: metadata.description,
       type: "website",
       locale: locale,
-      url: `https://calculadorafacilonline.com${baseUrl}/mercados`,
+      url: `https://calcula-facil-app.vercel.app${baseUrl}/mercados`,
     },
     twitter: {
       card: "summary_large_image",

@@ -36,13 +36,13 @@ export async function generateMetadata({
     title: titles[locale],
     description: descriptions[locale],
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}/terminos`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/terminos`,
       languages: {
-        es: "https://calculadorafacilonline.com/terminos",
-        en: "https://calculadorafacilonline.com/en/terminos",
-        pt: "https://calculadorafacilonline.com/pt/terminos",
-        fr: "https://calculadorafacilonline.com/fr/terminos",
-        it: "https://calculadorafacilonline.com/it/terminos",
+        es: "https://calcula-facil-app.vercel.app/terminos",
+        en: "https://calcula-facil-app.vercel.app/en/terminos",
+        pt: "https://calcula-facil-app.vercel.app/pt/terminos",
+        fr: "https://calcula-facil-app.vercel.app/fr/terminos",
+        it: "https://calcula-facil-app.vercel.app/it/terminos",
       },
     },
   }

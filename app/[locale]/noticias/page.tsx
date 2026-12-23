@@ -26,13 +26,13 @@ export async function generateMetadata({
     title: dict.noticias.metadata.title,
     description: dict.noticias.metadata.description,
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}/noticias`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/noticias`,
       languages: {
-        es: "https://calculadorafacilonline.com/noticias",
-        en: "https://calculadorafacilonline.com/en/noticias",
-        pt: "https://calculadorafacilonline.com/pt/noticias",
-        fr: "https://calculadorafacilonline.com/fr/noticias",
-        it: "https://calculadorafacilonline.com/it/noticias",
+        es: "https://calcula-facil-app.vercel.app/noticias",
+        en: "https://calcula-facil-app.vercel.app/en/noticias",
+        pt: "https://calcula-facil-app.vercel.app/pt/noticias",
+        fr: "https://calcula-facil-app.vercel.app/fr/noticias",
+        it: "https://calcula-facil-app.vercel.app/it/noticias",
       },
     },
     openGraph: {
@@ -40,7 +40,7 @@ export async function generateMetadata({
       description: dict.noticias.metadata.description,
       type: "website",
       locale: locale,
-      url: `https://calculadorafacilonline.com${baseUrl}/noticias`,
+      url: `https://calcula-facil-app.vercel.app${baseUrl}/noticias`,
     },
     twitter: {
       card: "summary_large_image",

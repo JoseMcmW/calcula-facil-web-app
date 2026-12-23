@@ -134,13 +134,13 @@ export async function generateMetadata({
     title: dictionary.calculators.allCalculators,
     description: dictionary.calculators.allCalculatorsDescription,
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}/calculadoras`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras`,
       languages: {
-        es: `https://calculadorafacilonline.com/calculadoras`,
-        en: `https://calculadorafacilonline.com/en/calculadoras`,
-        pt: `https://calculadorafacilonline.com/pt/calculadoras`,
-        fr: `https://calculadorafacilonline.com/fr/calculadoras`,
-        it: `https://calculadorafacilonline.com/it/calculadoras`,
+        es: `https://calcula-facil-app.vercel.app/calculadoras`,
+        en: `https://calcula-facil-app.vercel.app/en/calculadoras`,
+        pt: `https://calcula-facil-app.vercel.app/pt/calculadoras`,
+        fr: `https://calcula-facil-app.vercel.app/fr/calculadoras`,
+        it: `https://calcula-facil-app.vercel.app/it/calculadoras`,
       },
     },
   }
@@ -158,7 +158,7 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
   const itemListItems = calculadoras.map((calc) => ({
     name: String(dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators]),
     description: String(dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators]),
-    url: `https://calculadorafacilonline.com${baseUrl}/calculadoras/${calc.id}`,
+    url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${calc.id}`,
   }))
 
   return (
@@ -166,8 +166,8 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
       {/* Structured Data for SEO */}
       <BreadcrumbSchema
         items={[
-          { name: "Inicio", url: `https://calculadorafacilonline.com${baseUrl}` },
-          { name: "Calculadoras", url: `https://calculadorafacilonline.com${baseUrl}/calculadoras` },
+          { name: "Inicio", url: `https://calcula-facil-app.vercel.app${baseUrl}` },
+          { name: "Calculadoras", url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
         ]}
       />
       <ItemListSchema
