@@ -5,20 +5,13 @@
 
 "use client"
 
-import { useEffect, useState } from "react"
+import { useMarketData } from "@/hooks/use-market-data"
 import type { Locale } from "@/config/i18n.config"
 import { DivisasWidget } from "@/components/mercados/divisas-widget"
 import { CryptoWidget } from "@/components/mercados/crypto-widget"
 import { IndicesWidget } from "@/components/mercados/indices-widget"
 import { IndicadoresWidget } from "@/components/mercados/indicadores-widget"
 import { CommoditiesWidget } from "@/components/mercados/commodities-widget"
-import type {
-  DivisasResponse,
-  CryptoResponse,
-  IndicesResponse,
-  IndicadoresResponse,
-  CommoditiesResponse,
-} from "@/lib/mercados/types"
 import type { Dictionary } from "@/types/dictionary"
 import { RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -26,14 +19,6 @@ import { Button } from "@/components/ui/button"
 interface MercadosClientProps {
   locale: Locale
   translations: Dictionary
-}
-
-interface MarketData {
-  divisas: DivisasResponse
-  crypto: CryptoResponse
-  indices: IndicesResponse
-  indicadores: IndicadoresResponse
-  commodities: CommoditiesResponse
 }
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -45,45 +30,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 }
 
 export function MercadosClient({ locale, translations }: MercadosClientProps) {
-  const [data, setData] = useState<MarketData | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [lastUpdate, setLastUpdate] = useState<Date | null>(null)
-  const [refreshing, setRefreshing] = useState(false)
-
-  const fetchData = async (showRefreshing = false) => {
-    if (showRefreshing) setRefreshing(true)
-    try {
-      const response = await fetch("/api/mercados")
-      if (!response.ok) throw new Error("Failed to fetch market data")
-
-      const marketData = await response.json()
-      setData(marketData)
-      setLastUpdate(new Date())
-      setError(null)
-    } catch (err) {
-      console.error("Error fetching market data:", err)
-      setError(err instanceof Error ? err.message : "Unknown error")
-    } finally {
-      setLoading(false)
-      if (showRefreshing) setRefreshing(false)
-    }
-  }
-
-  useEffect(() => {
-    fetchData()
-
-    // Auto-refresh cada 5 minutos
-    const interval = setInterval(() => {
-      fetchData()
-    }, 5 * 60 * 1000)
-
-    return () => clearInterval(interval)
-  }, [])
-
-  const handleRefresh = () => {
-    fetchData(true)
-  }
+  const { data, loading, error, lastUpdate, refreshing, refresh } = useMarketData()
 
   // Títulos por idioma
   const titles = {
@@ -158,7 +105,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
         <div className="container mx-auto px-4 py-16">
           <div className="text-center">
             <p className="text-destructive mb-4">{t.error}</p>
-            <Button onClick={handleRefresh}>
+            <Button onClick={refresh}>
               <RefreshCw className="mr-2 h-4 w-4" />
               {t.refresh}
             </Button>
@@ -221,7 +168,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleRefresh}
+                onClick={refresh}
                 disabled={refreshing}
                 className="hover:bg-primary hover:text-primary-foreground transition-colors"
               >
