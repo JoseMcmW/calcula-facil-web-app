@@ -7,6 +7,8 @@
 
 "use client"
 
+import type { Dictionary } from "@/types/dictionary"
+import type { CalculatorLink } from "@/lib/calculators"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Calculator } from "lucide-react"
@@ -18,9 +20,12 @@ import type { Locale } from "@/config/i18n.config"
 
 interface HeaderProps {
   locale?: Locale
+  labels: Dictionary["nav"]
+  themeLabels: Dictionary["theme"]
+  calculators: CalculatorLink[]
 }
 
-export function Header({ locale = "es" }: HeaderProps) {
+export function Header({ locale = "es", labels, themeLabels, calculators }: HeaderProps) {
   const pathname = usePathname()
 
   // Obtener el locale del pathname si no se proporciona
@@ -28,47 +33,6 @@ export function Header({ locale = "es" }: HeaderProps) {
 
   // Base URLs para navegación
   const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
-
-  // Textos por idioma
-  const navLabels: Record<Locale, { home: string; calculators: string; mercados: string; noticias: string; seeCalculators: string }> = {
-    es: {
-      home: "Inicio",
-      calculators: "Calculadoras",
-      mercados: "Mercados",
-      noticias: "Noticias",
-      seeCalculators: "Ver Calculadoras",
-    },
-    en: {
-      home: "Home",
-      calculators: "Calculators",
-      mercados: "Markets",
-      noticias: "News",
-      seeCalculators: "View Calculators",
-    },
-    pt: {
-      home: "Início",
-      calculators: "Calculadoras",
-      mercados: "Mercados",
-      noticias: "Notícias",
-      seeCalculators: "Ver Calculadoras",
-    },
-    fr: {
-      home: "Accueil",
-      calculators: "Calculatrices",
-      mercados: "Marchés",
-      noticias: "Actualités",
-      seeCalculators: "Voir les Calculatrices",
-    },
-    it: {
-      home: "Home",
-      calculators: "Calcolatrici",
-      mercados: "Mercati",
-      noticias: "Notizie",
-      seeCalculators: "Visualizza Calcolatrici",
-    },
-  }
-
-  const labels = navLabels[currentLocale]
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -84,7 +48,7 @@ export function Header({ locale = "es" }: HeaderProps) {
         </Link>
 
         {/* Navegación */}
-        <nav className="hidden items-center gap-6 lg:flex" role="navigation" aria-label={`${currentLocale === "es" ? "Navegación" : "Navigation"} principal`}>
+        <nav className="hidden items-center gap-6 lg:flex" role="navigation" aria-label={labels.navigation}>
           <Link
             href={baseUrl || "/"}
             className="text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
@@ -114,8 +78,8 @@ export function Header({ locale = "es" }: HeaderProps) {
         {/* Acciones */}
         <div className="flex items-center gap-2">
           <LanguageSwitcher currentLocale={currentLocale} />
-          <ThemeToggle />
-          <MobileNav locale={currentLocale} />
+          <ThemeToggle labels={themeLabels} />
+          <MobileNav locale={currentLocale} labels={labels} calculators={calculators} />
           <Button asChild variant="default" size="sm" className="hidden lg:inline-flex">
             <Link href={`${baseUrl}/calculadoras`}>{labels.seeCalculators}</Link>
           </Button>

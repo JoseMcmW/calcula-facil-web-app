@@ -1,3 +1,4 @@
+import { calculatorLinks } from "@/lib/calculators"
 import type React from "react"
 import Script from "next/script"
 import type { Metadata, Viewport } from "next"
@@ -162,6 +163,9 @@ export async function generateMetadata({
 }
 
 
+// Calculadoras enlazadas desde el pie
+const FOOTER_SLUGS = ["porcentaje", "imc", "interes-compuesto"]
+
 export default async function LocaleLayout({
   children,
   params,
@@ -177,6 +181,8 @@ export default async function LocaleLayout({
   }
 
   const locale = localeParam as Locale
+
+  const dictionary = await getDictionary(locale)
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -195,9 +201,18 @@ export default async function LocaleLayout({
       <body className={`${inter.className} antialiased`}>
         {/* ThemeProvider para modo claro/oscuro */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Header locale={locale} />
+          <Header
+            locale={locale}
+            labels={dictionary.nav}
+            themeLabels={dictionary.theme}
+            calculators={calculatorLinks(dictionary.calculators)}
+          />
           {children}
-          <Footer locale={locale} />
+          <Footer
+            locale={locale}
+            texts={dictionary.footer}
+            calculators={calculatorLinks(dictionary.calculators).filter(({ slug }) => FOOTER_SLUGS.includes(slug))}
+          />
           <Analytics />
         </ThemeProvider>
         {/* Google AdSense Script - Anuncios Automáticos */}

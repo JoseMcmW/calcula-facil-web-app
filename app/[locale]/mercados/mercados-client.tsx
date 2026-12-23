@@ -32,71 +32,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 export function MercadosClient({ locale, translations }: MercadosClientProps) {
   const { data, loading, error, lastUpdate, refreshing, refresh } = useMarketData()
 
-  // Títulos por idioma
-  const titles = {
-    es: {
-      main: "Mercados Financieros en Tiempo Real",
-      subtitle: "Datos actualizados automáticamente cada 5 minutos",
-      divisas: "Tasas de Cambio",
-      crypto: "Top 10 Criptomonedas",
-      indices: "Índices Bursátiles",
-      indicadores: "Indicadores Económicos",
-      commodities: "Materias Primas",
-      lastUpdate: "Última actualización",
-      refresh: "Actualizar",
-      error: "Error al cargar los datos. Por favor, intenta de nuevo.",
-    },
-    en: {
-      main: "Live Financial Markets",
-      subtitle: "Data automatically updated every 5 minutes",
-      divisas: "Exchange Rates",
-      crypto: "Top 10 Cryptocurrencies",
-      indices: "Stock Indices",
-      indicadores: "Economic Indicators",
-      commodities: "Commodities",
-      lastUpdate: "Last updated",
-      refresh: "Refresh",
-      error: "Error loading data. Please try again.",
-    },
-    pt: {
-      main: "Mercados Financeiros ao Vivo",
-      subtitle: "Dados atualizados automaticamente a cada 5 minutos",
-      divisas: "Taxas de Câmbio",
-      crypto: "Top 10 Criptomoedas",
-      indices: "Índices de Ações",
-      indicadores: "Indicadores Econômicos",
-      commodities: "Matérias Primas",
-      lastUpdate: "Última atualização",
-      refresh: "Atualizar",
-      error: "Erro ao carregar dados. Por favor, tente novamente.",
-    },
-    fr: {
-      main: "Marchés Financiers en Direct",
-      subtitle: "Données mises à jour automatiquement toutes les 5 minutes",
-      divisas: "Taux de Change",
-      crypto: "Top 10 Cryptomonnaies",
-      indices: "Indices Boursiers",
-      indicadores: "Indicateurs Économiques",
-      commodities: "Matières Premières",
-      lastUpdate: "Dernière mise à jour",
-      refresh: "Actualiser",
-      error: "Erreur lors du chargement des données. Veuillez réessayer.",
-    },
-    it: {
-      main: "Mercati Finanziari Live",
-      subtitle: "Dati aggiornati automaticamente ogni 5 minuti",
-      divisas: "Tassi di Cambio",
-      crypto: "Top 10 Criptovalute",
-      indices: "Indici Azionari",
-      indicadores: "Indicatori Economici",
-      commodities: "Materie Prime",
-      lastUpdate: "Ultimo aggiornamento",
-      refresh: "Aggiorna",
-      error: "Errore nel caricamento dei dati. Riprova.",
-    },
-  }
 
-  const t = titles[locale] || titles.es
+  const t = translations.marketsPage
   const { sources } = translations.mercados
 
   if (error && !data) {

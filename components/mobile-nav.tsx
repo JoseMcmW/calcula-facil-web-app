@@ -1,5 +1,7 @@
 "use client"
 
+import type { Dictionary } from "@/types/dictionary"
+import type { CalculatorLink } from "@/lib/calculators"
 import { useState } from "react"
 import Link from "next/link"
 import { Menu, Calculator, Home } from "lucide-react"
@@ -11,105 +13,15 @@ import { useMounted } from "@/hooks/use-mounted"
 
 interface MobileNavProps {
   locale?: Locale
+  labels: Dictionary["nav"]
+  calculators: CalculatorLink[]
 }
 
-// Lista de calculadoras para el menú móvil con soporte multiidioma
-const calculadorasEs = [
-  { id: "porcentaje", nombre: "Calculadora de Porcentaje" },
-  { id: "imc", nombre: "Calculadora de IMC" },
-  { id: "interes-compuesto", nombre: "Interés Compuesto" },
-  { id: "conversor-divisas", nombre: "Conversor de Divisas" },
-  { id: "cientifica", nombre: "Calculadora Científica" },
-  { id: "conversor-unidades", nombre: "Conversor de Unidades" },
-  { id: "edad", nombre: "Calculadora de Edad" },
-  { id: "calorias", nombre: "Calculadora de Calorías" },
-  { id: "propina", nombre: "Calculadora de Propina" },
-  { id: "velocidad", nombre: "Conversor de Velocidad" },
-  { id: "prestamo", nombre: "Calculadora de Préstamo" },
-]
-
-const calculadorasEn = [
-  { id: "porcentaje", nombre: "Percentage Calculator" },
-  { id: "imc", nombre: "BMI Calculator" },
-  { id: "interes-compuesto", nombre: "Compound Interest" },
-  { id: "conversor-divisas", nombre: "Currency Converter" },
-  { id: "cientifica", nombre: "Scientific Calculator" },
-  { id: "conversor-unidades", nombre: "Unit Converter" },
-  { id: "edad", nombre: "Age Calculator" },
-  { id: "calorias", nombre: "Calorie Calculator" },
-  { id: "propina", nombre: "Tip Calculator" },
-  { id: "velocidad", nombre: "Speed Converter" },
-  { id: "prestamo", nombre: "Loan Calculator" },
-]
-
-const calculadorasPt = [
-  { id: "porcentaje", nombre: "Calculadora de Porcentagem" },
-  { id: "imc", nombre: "Calculadora de IMC" },
-  { id: "interes-compuesto", nombre: "Juros Compostos" },
-  { id: "conversor-divisas", nombre: "Conversor de Moedas" },
-  { id: "cientifica", nombre: "Calculadora Científica" },
-  { id: "conversor-unidades", nombre: "Conversor de Unidades" },
-  { id: "edad", nombre: "Calculadora de Idade" },
-  { id: "calorias", nombre: "Calculadora de Calorias" },
-  { id: "propina", nombre: "Calculadora de Gorjeta" },
-  { id: "velocidad", nombre: "Conversor de Velocidade" },
-  { id: "prestamo", nombre: "Calculadora de Empréstimo" },
-]
-
-const calculadorasFr = [
-  { id: "porcentaje", nombre: "Calculatrice de Pourcentage" },
-  { id: "imc", nombre: "Calculatrice IMC" },
-  { id: "interes-compuesto", nombre: "Intérêt Composé" },
-  { id: "conversor-divisas", nombre: "Convertisseur de Devises" },
-  { id: "cientifica", nombre: "Calculatrice Scientifique" },
-  { id: "conversor-unidades", nombre: "Convertisseur d'Unités" },
-  { id: "edad", nombre: "Calculatrice d'Âge" },
-  { id: "calorias", nombre: "Calculatrice de Calories" },
-  { id: "propina", nombre: "Calculatrice de Pourboire" },
-  { id: "velocidad", nombre: "Convertisseur de Vitesse" },
-  { id: "prestamo", nombre: "Calculatrice de Prêt" },
-]
-
-const calculadorasIt = [
-  { id: "porcentaje", nombre: "Calcolatore di Percentuale" },
-  { id: "imc", nombre: "Calcolatore di IMC" },
-  { id: "interes-compuesto", nombre: "Interesse Composto" },
-  { id: "conversor-divisas", nombre: "Convertitore di Valute" },
-  { id: "cientifica", nombre: "Calcolatore Scientifico" },
-  { id: "conversor-unidades", nombre: "Convertitore di Unità" },
-  { id: "edad", nombre: "Calcolatore di Età" },
-  { id: "calorias", nombre: "Calcolatore di Calorie" },
-  { id: "propina", nombre: "Calcolatore di Mancia" },
-  { id: "velocidad", nombre: "Convertitore di Velocità" },
-  { id: "prestamo", nombre: "Calcolatore di Prestito" },
-]
-
-const calculadorasByLocale: Record<Locale, typeof calculadorasEs> = {
-  es: calculadorasEs,
-  en: calculadorasEn,
-  pt: calculadorasPt,
-  fr: calculadorasFr,
-  it: calculadorasIt,
-}
-
-const navLabelsByLocale: Record<
-  Locale,
-  { menu: string; navigation: string; allCalculators: string; calculators: string; mercados: string; noticias: string; home: string }
-> = {
-  es: { menu: "Abrir menú", navigation: "Navegación", allCalculators: "Todas las Calculadoras", calculators: "Calculadoras", mercados: "Mercados", noticias: "Noticias", home: "Inicio" },
-  en: { menu: "Open menu", navigation: "Navigation", allCalculators: "All Calculators", calculators: "Calculators", mercados: "Markets", noticias: "News", home: "Home" },
-  pt: { menu: "Abrir menu", navigation: "Navegação", allCalculators: "Todas as Calculadoras", calculators: "Calculadoras", mercados: "Mercados", noticias: "Notícias", home: "Início" },
-  fr: { menu: "Ouvrir le menu", navigation: "Navigation", allCalculators: "Toutes les Calculatrices", calculators: "Calculatrices", mercados: "Marchés", noticias: "Actualités", home: "Accueil" },
-  it: { menu: "Apri menu", navigation: "Navigazione", allCalculators: "Tutte le Calcolatrici", calculators: "Calcolatrici", mercados: "Mercati", noticias: "Notizie", home: "Home" },
-}
-
-export function MobileNav({ locale = "es" }: MobileNavProps) {
+export function MobileNav({ locale = "es", labels, calculators }: MobileNavProps) {
   const [open, setOpen] = useState(false)
   const mounted = useMounted()
   const currentLocale = locale
   const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
-  const calculadoras = calculadorasByLocale[currentLocale]
-  const labels = navLabelsByLocale[currentLocale]
 
   if (!mounted) {
     return (
@@ -185,14 +97,14 @@ export function MobileNav({ locale = "es" }: MobileNavProps) {
             {/* Lista de calculadoras */}
             <div className="flex flex-col gap-2">
               <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{labels.calculators}</h3>
-              {calculadoras.map((calc) => (
+              {calculators.map((calc) => (
                 <Link
-                  key={calc.id}
-                  href={`${baseUrl}/calculadoras/${calc.id}`}
+                  key={calc.slug}
+                  href={`${baseUrl}/calculadoras/${calc.slug}`}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
                 >
-                  {calc.nombre}
+                  {calc.name}
                 </Link>
               ))}
             </div>

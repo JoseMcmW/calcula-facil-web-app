@@ -1,8 +1,13 @@
 {
   "nav": {
-    "calculadoras": "Calcolatrici",
+    "home": "Home",
+    "calculators": "Calcolatrici",
     "mercados": "Mercati",
-    "faq": "Domande Frequenti"
+    "noticias": "Notizie",
+    "seeCalculators": "Visualizza Calcolatrici",
+    "menu": "Apri menu",
+    "navigation": "Navigazione",
+    "allCalculators": "Tutte le Calcolatrici"
   },
   "hero": {
     "title": "Calcolatrici",
@@ -107,11 +112,15 @@
     "text": "I risultati sono stime informative e non sostituiscono la valutazione di un professionista qualificato."
   },
   "footer": {
-    "about": "Chi Siamo",
-    "contact": "Contatti",
-    "terms": "Termini",
-    "privacy": "Privacy",
-    "copyright": "© 2024 CalculaFácil. Tutti i diritti riservati."
+    "description": "Strumenti di calcolo gratuiti per semplificare la tua vita quotidiana.",
+    "calculators": "Calcolatrici",
+    "resources": "Risorse",
+    "legal": "Legale",
+    "seeAll": "Visualizza tutto →",
+    "faq": "Domande Frequenti",
+    "privacy": "Informativa sulla Privacy",
+    "terms": "Termini di Utilizzo",
+    "copyright": "Tutti i diritti riservati."
   },
   "imc": {
     "title": "Calcolatore di IMC",
@@ -607,5 +616,66 @@
     "socialTitle": "CalculaFácil - Calcolatrici Online Gratuite",
     "socialDescription": "Calcolatrici online 100% gratuite per tutte le tue esigenze",
     "ogLocale": "it_IT"
+  },
+  "theme": {
+    "toggle": "Cambia tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema"
+  },
+  "marketsPage": {
+    "metaTitle": "Mercati Finanziari Live | Dashboard Valute, Crypto e Indici",
+    "metaDescription": "Dashboard finanziaria aggiornata in tempo reale. Controlla tassi di cambio, criptovalute, indici azionari, indicatori economici e prezzi delle materie prime.",
+    "main": "Mercati Finanziari Live",
+    "subtitle": "Dati aggiornati automaticamente ogni 5 minuti",
+    "divisas": "Tassi di Cambio",
+    "crypto": "Top 10 Criptovalute",
+    "indices": "Indici Azionari",
+    "indicadores": "Indicatori Economici",
+    "commodities": "Materie Prime",
+    "lastUpdate": "Ultimo aggiornamento",
+    "refresh": "Aggiorna",
+    "error": "Errore nel caricamento dei dati. Riprova."
+  },
+  "faqPage": {
+    "metaTitle": "Domande Frequenti (FAQ)",
+    "metaDescription": "Trova risposte alle domande più frequenti sulle nostre calcolatrici online. Impara come usare efficacemente ogni strumento.",
+    "title": "Domande Frequenti",
+    "subtitle": "Trova risposte alle domande più frequenti su CalculaFácil",
+    "noAnswerTitle": "Non trovi quello che stai cercando?",
+    "noAnswerDescription": "Esplora tutte le nostre calcolatrici disponibili per trovare lo strumento di cui hai bisogno."
+  },
+  "termsPage": {
+    "title": "Termini e Condizioni",
+    "metaDescription": "Termini e condizioni di utilizzo di CalculaFácil. Informazioni legali sulle limitazioni di responsabilità e la proprietà intellettuale.",
+    "lastUpdated": "Ultimo aggiornamento: ",
+    "intro": "Benvenuto a CalculaFácil. Accedendo e utilizzando questo sito Web, accetti di conformarti ai seguenti termini e condizioni. Se non sei d'accordo con uno qualsiasi di questi termini, ti consigliamo di non utilizzare i nostri servizi.",
+    "contact": "Se hai domande su questi termini, contattaci. Ci riserviamo il diritto di aggiornare questi termini in qualsiasi momento. Le modifiche diverranno effettive quando pubblicate su questa pagina.",
+    "sections": [
+      {
+        "title": "Accettazione dei Termini",
+        "content": "Accedendo e utilizzando CalculaFácil, accetti di conformarti a questi termini e condizioni. Se non sei d'accordo, non devi utilizzare i nostri servizi."
+      },
+      {
+        "title": "Descrizione del Servizio",
+        "content": "CalculaFácil fornisce strumenti di calcolo online gratuiti progettati per eseguire operazioni matematiche, finanziarie e di conversione. Il nostro obiettivo è fornire soluzioni precise e facilmente accessibili."
+      },
+      {
+        "title": "Limitazione di Responsabilità",
+        "content": "CalculaFácil è fornito 'così com'è'. Non garantiamo la precisione perfetta di tutti i calcoli in tutte le circostanze. Sebbene facciamo del nostro meglio, non siamo responsabili di errori, omissioni o danni derivanti dall'uso dei nostri strumenti."
+      },
+      {
+        "title": "Utilizzo Consentito",
+        "content": "Puoi utilizzare CalculaFácil per scopi personali, educativi e professionali. Non consentito: riprodurre, distribuire o vendere i nostri strumenti senza autorizzazione, utilizzare strumenti automatizzati per accedere al sito o tentare di interferire con il suo funzionamento."
+      },
+      {
+        "title": "Privacy",
+        "content": "Non raccogliamo dati personali attraverso le nostre calcolatrici. Tutti i calcoli vengono eseguiti localmente nel tuo browser. Non condividiamo informazioni con terze parti."
+      }
+    ]
+  },
+  "privacyPage": {
+    "metaTitle": "Informativa sulla Privacy | CalculaFácil",
+    "metaDescription": "Informativa sulla privacy di CalculaFácil. Informazioni su come raccogliamo, utilizziamo e proteggiamo i tuoi dati personali."
   }
 }

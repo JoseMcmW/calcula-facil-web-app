@@ -5,6 +5,8 @@
 
 "use client"
 
+import { DATE_LOCALES } from "@/config/date-locales"
+import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { EconomicIndicator } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
@@ -49,15 +51,7 @@ const getIndicatorColor = (name: string): string => {
 }
 
 export function IndicadoresWidget({ indicators, title = "Indicadores Económicos", loading = false, isLoading, locale = "es", translations }: IndicadoresWidgetProps) {
-  // Map locale to JavaScript locale string format
-  const localeMap: Record<string, string> = {
-    es: "es-ES",
-    en: "en-US",
-    pt: "pt-BR",
-    fr: "fr-FR",
-    it: "it-IT",
-  }
-  const jsLocale = localeMap[locale] || "es-ES"
+  const jsLocale = DATE_LOCALES[locale as Locale] ?? DATE_LOCALES.es
 
   // Helper function to get translated indicator name
   const getIndicatorName = (indicatorId: string): string => {

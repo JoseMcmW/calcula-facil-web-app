@@ -122,3 +122,13 @@ export type CalculatorSlug = (typeof CALCULATORS)[number]["slug"]
 export function findCalculator(slug: string) {
   return CALCULATORS.find((calculator) => calculator.slug === slug)
 }
+
+/** Enlace a una calculadora con su nombre ya traducido */
+export interface CalculatorLink {
+  slug: CalculatorSlug
+  name: string
+}
+
+export function calculatorLinks(names: Dictionary["calculators"]): CalculatorLink[] {
+  return CALCULATORS.map(({ slug, titleKey }) => ({ slug, name: names[titleKey] }))
+}
