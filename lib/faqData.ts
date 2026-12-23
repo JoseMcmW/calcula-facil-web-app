@@ -48,7 +48,7 @@ export const faqData = {
     {
       question: "¿Guardan mis datos las calculadoras?",
       answer:
-        "No tenemos cuentas ni guardamos tus cálculos, que se hacen en tu navegador. El conversor de divisas y el análisis de recibos sí envían datos a nuestro servidor, y el sitio usa estadísticas y publicidad de terceros. Los detalles están en la Política de Privacidad.",
+        "No tenemos cuentas ni guardamos tus cálculos, que se hacen en tu navegador. El conversor de divisas y el análisis de recibos sí envían datos a nuestro servidor, y las visitas se miden sin cookies. Los detalles están en la Política de Privacidad.",
     },
     {
       question: "¿Cómo calcular las calorías diarias que necesito?",
@@ -110,7 +110,7 @@ export const faqData = {
     {
       question: "Does the calculator save my data?",
       answer:
-        "There are no accounts and we do not store your calculations, which run in your browser. The currency converter and receipt analysis do send data to our server, and the site uses third-party statistics and advertising. See the Privacy Policy for details.",
+        "There are no accounts and we do not store your calculations, which run in your browser. The currency converter and receipt analysis do send data to our server, and visits are measured without cookies. See the Privacy Policy for details.",
     },
     {
       question: "How to calculate my daily calorie needs?",
@@ -172,7 +172,7 @@ export const faqData = {
     {
       question: "A calculadora salva meus dados?",
       answer:
-        "Não há contas nem guardamos os seus cálculos, que são feitos no seu navegador. O conversor de moedas e a análise de recibos enviam dados ao nosso servidor, e o site usa estatísticas e publicidade de terceiros. Veja os detalhes na Política de Privacidade.",
+        "Não há contas nem guardamos os seus cálculos, que são feitos no seu navegador. O conversor de moedas e a análise de recibos enviam dados ao nosso servidor, e as visitas são medidas sem cookies. Veja os detalhes na Política de Privacidade.",
     },
     {
       question: "Como calcular minhas necessidades calóricas diárias?",
@@ -234,7 +234,7 @@ export const faqData = {
     {
       question: "La calculatrice enregistre-t-elle mes données?",
       answer:
-        "Il n'y a pas de compte et nous ne conservons pas vos calculs, effectués dans votre navigateur. Le convertisseur de devises et l'analyse de reçus envoient toutefois des données à notre serveur, et le site utilise des statistiques et de la publicité tierces. Voir la Politique de Confidentialité.",
+        "Il n'y a pas de compte et nous ne conservons pas vos calculs, effectués dans votre navigateur. Le convertisseur de devises et l'analyse de reçus envoient toutefois des données à notre serveur, et les visites sont mesurées sans cookies. Voir la Politique de Confidentialité.",
     },
     {
       question: "Comment calculer mes besoins caloriques quotidiens?",
@@ -296,7 +296,7 @@ export const faqData = {
     {
       question: "La calcolatrice salva i miei dati?",
       answer:
-        "Non ci sono account e non salviamo i tuoi calcoli, eseguiti nel tuo browser. Il convertitore di valute e l'analisi degli scontrini inviano però dati al nostro server, e il sito usa statistiche e pubblicità di terzi. I dettagli sono nell'Informativa sulla Privacy.",
+        "Non ci sono account e non salviamo i tuoi calcoli, eseguiti nel tuo browser. Il convertitore di valute e l'analisi degli scontrini inviano però dati al nostro server, e le visite sono misurate senza cookie. I dettagli sono nell'Informativa sulla Privacy.",
     },
     {
       question: "Come calcolare il mio fabbisogno calorico giornaliero?",

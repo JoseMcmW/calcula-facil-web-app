@@ -670,7 +670,7 @@
       },
       {
         "title": "Privacy",
-        "content": "La maggior parte dei calcoli viene eseguita nel tuo browser. L'analisi degli scontrini, il convertitore di valute, le statistiche e la pubblicità coinvolgono terzi. L'Informativa sulla Privacy spiega quali dati vengono trattati."
+        "content": "La maggior parte dei calcoli viene eseguita nel tuo browser. L'analisi degli scontrini, il convertitore di valute e le statistiche di visita coinvolgono terzi. L'Informativa sulla Privacy spiega quali dati vengono trattati."
       }
     ]
   },
@@ -722,27 +722,14 @@
         ]
       },
       {
-        "title": "5. Statistiche e pubblicità",
+        "title": "5. Statistiche",
         "paragraphs": [
-          "Usiamo Vercel Web Analytics, che misura le visite senza cookie.",
-          "Usiamo anche Google Analytics e carichiamo Google AdSense. Questi servizi di Google possono salvare cookie o identificatori sul tuo dispositivo e ricevere indirizzo IP, dati del browser e pagine visitate, anche per mostrare annunci personalizzati. Puoi bloccare i cookie nel browser, installare il componente di disattivazione di Google Analytics o regolare le preferenze sugli annunci."
+          "Usiamo Vercel Web Analytics, che misura le visite senza cookie. Il sito non mostra pubblicità e non usa cookie di tracciamento."
         ],
         "links": [
           {
             "label": "Informativa sulla privacy di Vercel Analytics",
             "url": "https://vercel.com/docs/analytics/privacy-policy"
-          },
-          {
-            "label": "Come Google usa i dati sui siti partner",
-            "url": "https://policies.google.com/technologies/partner-sites"
-          },
-          {
-            "label": "Componente di disattivazione di Google Analytics",
-            "url": "https://tools.google.com/dlpage/gaoptout"
-          },
-          {
-            "label": "Preferenze sugli annunci",
-            "url": "https://myadcenter.google.com/"
           }
         ]
       },

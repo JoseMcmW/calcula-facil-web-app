@@ -1,11 +1,9 @@
 import { calculatorLinks } from "@/lib/calculators"
 import type React from "react"
-import Script from "next/script"
 import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { GoogleAnalytics } from "@/components/google-analytics"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -194,9 +192,6 @@ export default async function LocaleLayout({
         <link rel="alternate" hrefLang="fr" href="https://calcula-facil-app.vercel.app/fr" />
         <link rel="alternate" hrefLang="it" href="https://calcula-facil-app.vercel.app/it" />
         <link rel="alternate" hrefLang="x-default" href="https://calcula-facil-app.vercel.app/" />
-
-        {/* Google Analytics */}
-        <GoogleAnalytics />
       </head>
       <body className={`${inter.className} antialiased`}>
         {/* ThemeProvider para modo claro/oscuro */}
@@ -215,16 +210,6 @@ export default async function LocaleLayout({
           />
           <Analytics />
         </ThemeProvider>
-        {/* Google AdSense Script - Anuncios Automáticos */}
-        {process.env.NODE_ENV === 'production' && (
-          <Script
-            id="adsbygoogle-js"
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3030077595594237"
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
       </body>
     </html>
   )

@@ -670,7 +670,7 @@
       },
       {
         "title": "Privacidade",
-        "content": "A maioria dos cálculos é feita no seu navegador. A análise de recibos, o conversor de moedas, as estatísticas e a publicidade envolvem terceiros. A Política de Privacidade explica quais dados são tratados."
+        "content": "A maioria dos cálculos é feita no seu navegador. A análise de recibos, o conversor de moedas e as estatísticas de visitas envolvem terceiros. A Política de Privacidade explica quais dados são tratados."
       }
     ]
   },
@@ -722,27 +722,14 @@
         ]
       },
       {
-        "title": "5. Estatísticas e publicidade",
+        "title": "5. Estatísticas",
         "paragraphs": [
-          "Usamos o Vercel Web Analytics, que mede visitas sem cookies.",
-          "Também usamos o Google Analytics e carregamos o Google AdSense. Esses serviços do Google podem guardar cookies ou identificadores no seu dispositivo e receber seu endereço IP, dados do navegador e as páginas visitadas, inclusive para exibir anúncios personalizados. Você pode bloquear cookies no navegador, instalar o complemento de desativação do Google Analytics ou ajustar suas preferências de anúncios."
+          "Usamos o Vercel Web Analytics, que mede as visitas sem cookies. O site não exibe publicidade nem usa cookies de rastreamento."
         ],
         "links": [
           {
             "label": "Política de privacidade do Vercel Analytics",
             "url": "https://vercel.com/docs/analytics/privacy-policy"
-          },
-          {
-            "label": "Como o Google usa dados em sites parceiros",
-            "url": "https://policies.google.com/technologies/partner-sites"
-          },
-          {
-            "label": "Complemento de desativação do Google Analytics",
-            "url": "https://tools.google.com/dlpage/gaoptout"
-          },
-          {
-            "label": "Preferências de anúncios",
-            "url": "https://myadcenter.google.com/"
           }
         ]
       },

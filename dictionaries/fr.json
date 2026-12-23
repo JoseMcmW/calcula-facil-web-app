@@ -670,7 +670,7 @@
       },
       {
         "title": "Confidentialité",
-        "content": "La plupart des calculs sont effectués dans votre navigateur. L'analyse de reçus, le convertisseur de devises, les statistiques et la publicité font intervenir des tiers. La Politique de Confidentialité précise les données traitées."
+        "content": "La plupart des calculs sont effectués dans votre navigateur. L'analyse de reçus, le convertisseur de devises et les statistiques de visites font intervenir des tiers. La Politique de Confidentialité précise les données traitées."
       }
     ]
   },
@@ -722,27 +722,14 @@
         ]
       },
       {
-        "title": "5. Statistiques et publicité",
+        "title": "5. Statistiques",
         "paragraphs": [
-          "Nous utilisons Vercel Web Analytics, qui mesure les visites sans cookies.",
-          "Nous utilisons aussi Google Analytics et chargeons Google AdSense. Ces services de Google peuvent enregistrer des cookies ou des identifiants sur votre appareil et recevoir votre adresse IP, les données du navigateur et les pages consultées, y compris pour afficher des annonces personnalisées. Vous pouvez bloquer les cookies dans votre navigateur, installer le module de désactivation de Google Analytics ou régler vos préférences publicitaires."
+          "Nous utilisons Vercel Web Analytics, qui mesure les visites sans cookies. Le site n'affiche pas de publicité et n'utilise pas de cookies de suivi."
         ],
         "links": [
           {
             "label": "Politique de confidentialité de Vercel Analytics",
             "url": "https://vercel.com/docs/analytics/privacy-policy"
-          },
-          {
-            "label": "Comment Google utilise les données sur les sites partenaires",
-            "url": "https://policies.google.com/technologies/partner-sites"
-          },
-          {
-            "label": "Module de désactivation de Google Analytics",
-            "url": "https://tools.google.com/dlpage/gaoptout"
-          },
-          {
-            "label": "Préférences publicitaires",
-            "url": "https://myadcenter.google.com/"
           }
         ]
       },

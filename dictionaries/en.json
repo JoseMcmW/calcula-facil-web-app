@@ -670,7 +670,7 @@
       },
       {
         "title": "Privacy",
-        "content": "Most calculations run in your browser. Receipt analysis, the currency converter, statistics and advertising involve third parties. The Privacy Policy explains what data is processed."
+        "content": "Most calculations run in your browser. Receipt analysis, the currency converter and visit statistics involve third parties. The Privacy Policy explains what data is processed."
       }
     ]
   },
@@ -722,27 +722,14 @@
         ]
       },
       {
-        "title": "5. Statistics and advertising",
+        "title": "5. Statistics",
         "paragraphs": [
-          "We use Vercel Web Analytics, which measures visits without cookies.",
-          "We also use Google Analytics and load Google AdSense. These Google services may store cookies or identifiers on your device and receive your IP address, browser data and the pages you visit, including to show personalised ads. You can block cookies in your browser, install the Google Analytics opt-out add-on or adjust your ad preferences."
+          "We use Vercel Web Analytics, which measures visits without cookies. The site shows no advertising and uses no tracking cookies."
         ],
         "links": [
           {
             "label": "Vercel Analytics privacy policy",
             "url": "https://vercel.com/docs/analytics/privacy-policy"
-          },
-          {
-            "label": "How Google uses data on partner sites",
-            "url": "https://policies.google.com/technologies/partner-sites"
-          },
-          {
-            "label": "Google Analytics opt-out add-on",
-            "url": "https://tools.google.com/dlpage/gaoptout"
-          },
-          {
-            "label": "Ad preferences",
-            "url": "https://myadcenter.google.com/"
           }
         ]
       },
