@@ -712,7 +712,7 @@
       {
         "title": "4. Server e hosting",
         "paragraphs": [
-          "Il sito è ospitato su Vercel, che registra dati tecnici di ogni richiesta, come indirizzo IP, browser e pagina richiesta. Usiamo inoltre l'indirizzo IP temporaneamente, in memoria, per limitare il numero di richieste ed evitare abusi."
+          "Il sito è ospitato su Vercel, che registra dati tecnici di ogni richiesta, come indirizzo IP, browser e pagina richiesta. Usiamo inoltre l'indirizzo IP temporaneamente per limitare il numero di richieste ed evitare abusi."
         ],
         "links": [
           {

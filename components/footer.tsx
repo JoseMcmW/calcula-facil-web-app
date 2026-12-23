@@ -45,7 +45,7 @@ export function Footer({ locale = "es", texts, calculators }: FooterProps) {
 
           {/* Enlaces Calculadoras */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.calculators}</h3>
+            <h2 className="mb-4 text-sm font-semibold text-foreground">{texts.calculators}</h2>
             <ul className="space-y-2 text-sm">
               {calculators.map((calc) => (
                 <li key={calc.slug}>
@@ -70,7 +70,7 @@ export function Footer({ locale = "es", texts, calculators }: FooterProps) {
 
           {/* Enlaces Recursos */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.resources}</h3>
+            <h2 className="mb-4 text-sm font-semibold text-foreground">{texts.resources}</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
@@ -85,7 +85,7 @@ export function Footer({ locale = "es", texts, calculators }: FooterProps) {
 
           {/* Enlaces Legal */}
           <div>
-            <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.legal}</h3>
+            <h2 className="mb-4 text-sm font-semibold text-foreground">{texts.legal}</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link

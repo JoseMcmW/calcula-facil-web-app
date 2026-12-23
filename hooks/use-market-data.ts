@@ -9,7 +9,7 @@ import type {
   CommoditiesResponse,
 } from "@/lib/mercados/types"
 
-interface MarketData {
+export interface MarketData {
   divisas: DivisasResponse
   crypto: CryptoResponse
   indices: IndicesResponse
@@ -26,9 +26,9 @@ async function fetchMarketData(): Promise<MarketData> {
 }
 
 /** Datos de mercado, con refresco automático cada 5 minutos */
-export function useMarketData() {
-  const [data, setData] = useState<MarketData | null>(null)
-  const [loading, setLoading] = useState(true)
+export function useMarketData(initialData: MarketData) {
+  const [data, setData] = useState<MarketData | null>(initialData)
+  const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [lastUpdate, setLastUpdate] = useState<Date | null>(null)
   const [refreshing, setRefreshing] = useState(false)

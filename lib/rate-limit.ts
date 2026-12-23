@@ -4,6 +4,8 @@
  */
 
 interface RateLimitConfig {
+  /** Nombre del cupo: cada endpoint cuenta por separado */
+  name: string
   /** Maximum number of requests allowed */
   limit: number
   /** Time window in milliseconds (default: 1 hour) */
@@ -17,63 +19,76 @@ interface RateLimitEntry {
   resetTime: number
 }
 
-// Simple in-memory store for rate limiting
+// Contador en memoria: vale para una sola instancia y es el respaldo si no hay almacén compartido
 const rateLimitStore = new Map<string, RateLimitEntry>()
 
+function countInMemory(key: string, window: number): RateLimitEntry {
+  const now = Date.now()
+  let entry = rateLimitStore.get(key)
+
+  if (!entry || now > entry.resetTime) {
+    entry = { count: 0, resetTime: now + window }
+    rateLimitStore.set(key, entry)
+  }
+
+  entry.count++
+  return entry
+}
+
+/** Redis por HTTP (Upstash, o el almacén de Vercel Marketplace, que usa los nombres KV_) */
+function sharedStore() {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
+  return url && token ? { url, token } : null
+}
+
+async function countShared(store: { url: string; token: string }, key: string, window: number): Promise<RateLimitEntry> {
+  const response = await fetch(`${store.url}/pipeline`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${store.token}` },
+    // SET NX abre la ventana con su caducidad solo si no existía
+    body: JSON.stringify([
+      ["SET", key, "0", "PX", String(window), "NX"],
+      ["INCR", key],
+      ["PTTL", key],
+    ]),
+    cache: "no-store",
+    signal: AbortSignal.timeout(1000),
+  })
+  if (!response.ok) throw new Error(`Rate limit store: ${response.status}`)
+
+  const [, count, ttl] = (await response.json()) as { result: number }[]
+  if (typeof count?.result !== "number" || typeof ttl?.result !== "number") {
+    throw new Error("Rate limit store: respuesta inesperada")
+  }
+  return { count: count.result, resetTime: Date.now() + Math.max(0, ttl.result) }
+}
+
 /**
- * Simple rate limiter middleware for API routes
- * Uses IP address as the key for tracking requests
- *
- * @param request Next.js Request object
- * @param config Rate limit configuration
- * @returns { success: boolean, remaining: number, resetTime: number }
+ * Rate limiter para rutas de API, por IP.
+ * Con un almacén Redis configurado el límite es común a todas las instancias;
+ * sin él, o si falla, cuenta en memoria.
  *
  * @example
- * const { success } = rateLimit(request, { limit: 10, window: 3600000 })
- * if (!success) {
- *   return NextResponse.json({ error: 'Rate limit exceeded' }, { status: 429 })
- * }
+ * const { success } = await rateLimit(request, { name: "convert", limit: 10 })
  */
-export function rateLimit(request: Request, config: RateLimitConfig) {
-  const { limit, window = 3600000, keyGenerator } = config
+export async function rateLimit(request: Request, config: RateLimitConfig) {
+  const { name, limit, window = 3600000, keyGenerator } = config
+  const client = keyGenerator ? keyGenerator(request) : getClientIp(request) || "unknown"
+  const key = `ratelimit:${name}:${client}`
 
-  // Get the key for rate limiting (IP address or custom key)
-  const key = keyGenerator
-    ? keyGenerator(request)
-    : getClientIp(request) || "unknown"
-
-  const now = Date.now()
-  const entry = rateLimitStore.get(key)
-
-  // Reset if window has passed
-  if (!entry || now > entry.resetTime) {
-    rateLimitStore.set(key, {
-      count: 1,
-      resetTime: now + window,
-    })
-
-    return {
-      success: true,
-      remaining: limit - 1,
-      resetTime: now + window,
-    }
+  const store = sharedStore()
+  let entry: RateLimitEntry
+  try {
+    entry = store ? await countShared(store, key, window) : countInMemory(key, window)
+  } catch (error) {
+    console.error("Rate limit compartido no disponible:", error)
+    entry = countInMemory(key, window)
   }
-
-  // Check if limit exceeded
-  if (entry.count >= limit) {
-    return {
-      success: false,
-      remaining: 0,
-      resetTime: entry.resetTime,
-    }
-  }
-
-  // Increment count
-  entry.count++
 
   return {
-    success: true,
-    remaining: limit - entry.count,
+    success: entry.count <= limit,
+    remaining: Math.max(0, limit - entry.count),
     resetTime: entry.resetTime,
   }
 }

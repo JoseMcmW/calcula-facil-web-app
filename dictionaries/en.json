@@ -712,7 +712,7 @@
       {
         "title": "4. Server and hosting",
         "paragraphs": [
-          "The site is hosted on Vercel, which records technical data for each request, such as the IP address, browser and page requested. We also use the IP address temporarily, in memory, to limit the number of requests and prevent abuse."
+          "The site is hosted on Vercel, which records technical data for each request, such as the IP address, browser and page requested. We also use the IP address temporarily to limit the number of requests and prevent abuse."
         ],
         "links": [
           {

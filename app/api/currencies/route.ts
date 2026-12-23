@@ -7,13 +7,14 @@ const BASE_URL = "https://api.unirateapi.com/api/currencies"
 
 // Rate limit: 60 requests per hour per IP (less strict since this is cached)
 const RATE_LIMIT_CONFIG = {
+  name: "currencies",
   limit: 60,
   window: 3600000, // 1 hour in milliseconds
 }
 
 export async function GET(request: NextRequest) {
   // Check rate limit
-  const rateLimitResult = rateLimit(request, RATE_LIMIT_CONFIG)
+  const rateLimitResult = await rateLimit(request, RATE_LIMIT_CONFIG)
   if (!rateLimitResult.success) {
     return NextResponse.json(
       {

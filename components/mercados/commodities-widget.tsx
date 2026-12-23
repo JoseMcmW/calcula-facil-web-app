@@ -5,6 +5,8 @@
 
 "use client"
 
+import { useMounted } from "@/hooks/use-mounted"
+
 import { DATE_LOCALES } from "@/config/date-locales"
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -42,6 +44,7 @@ const commodityColors: Record<string, string> = {
 }
 
 export function CommoditiesWidget({ commodities, title = "Materias Primas", loading = false, isLoading, locale = "es", translations }: CommoditiesWidgetProps) {
+  const mounted = useMounted()
   const jsLocale = DATE_LOCALES[locale as Locale] ?? DATE_LOCALES.es
 
   // Helper function to get translated commodity name
@@ -157,12 +160,12 @@ export function CommoditiesWidget({ commodities, title = "Materias Primas", load
 
         {validCommodities.length > 0 && (
           <div className="mt-4 text-xs text-muted-foreground text-center">
-            {validCommodities[0]?.lastUpdate
+            {mounted && validCommodities[0]?.lastUpdate
               ? `${translations?.updated?.at || "Actualizado a las"} ${new Date(validCommodities[0].lastUpdate).toLocaleTimeString(jsLocale, {
                   hour: "2-digit",
                   minute: "2-digit",
                 })}`
-              : "N/A"}
+              : mounted ? "N/A" : "\u00a0"}
           </div>
         )}
       </CardContent>

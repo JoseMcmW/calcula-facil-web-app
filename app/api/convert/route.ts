@@ -8,6 +8,7 @@ const BASE_URL = "https://api.unirateapi.com/api/convert"
 
 // Rate limit: 30 requests per hour per IP
 const RATE_LIMIT_CONFIG = {
+  name: "convert",
   limit: 30,
   window: 3600000, // 1 hour in milliseconds
 }
@@ -34,7 +35,7 @@ const ConvertParamsSchema = z.object({
 
 export async function GET(request: NextRequest) {
   // Check rate limit
-  const rateLimitResult = rateLimit(request, RATE_LIMIT_CONFIG)
+  const rateLimitResult = await rateLimit(request, RATE_LIMIT_CONFIG)
   if (!rateLimitResult.success) {
     return NextResponse.json(
       {

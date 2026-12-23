@@ -712,7 +712,7 @@
       {
         "title": "4. Serveur et hébergement",
         "paragraphs": [
-          "Le site est hébergé par Vercel, qui enregistre des données techniques pour chaque requête, comme l'adresse IP, le navigateur et la page demandée. Nous utilisons aussi l'adresse IP temporairement, en mémoire, pour limiter le nombre de requêtes et éviter les abus."
+          "Le site est hébergé par Vercel, qui enregistre des données techniques pour chaque requête, comme l'adresse IP, le navigateur et la page demandée. Nous utilisons aussi l'adresse IP temporairement pour limiter le nombre de requêtes et éviter les abus."
         ],
         "links": [
           {

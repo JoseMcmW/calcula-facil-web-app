@@ -712,7 +712,7 @@
       {
         "title": "4. Servidor y alojamiento",
         "paragraphs": [
-          "El sitio está alojado en Vercel, que registra datos técnicos de cada petición, como la dirección IP, el navegador y la página solicitada. Además, usamos la dirección IP de forma temporal, en memoria, para limitar el número de peticiones y evitar abusos."
+          "El sitio está alojado en Vercel, que registra datos técnicos de cada petición, como la dirección IP, el navegador y la página solicitada. Además, usamos la dirección IP de forma temporal para limitar el número de peticiones y evitar abusos."
         ],
         "links": [
           {

@@ -104,14 +104,14 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
       <main className="flex-1">
         {/* Hero Section */}
         <section className="container mx-auto px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-3xl text-center animate-fade-in-up">
+          <div className="mx-auto max-w-3xl text-center">
             <h1 className="mb-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl">
               {dictionary.hero.title} <span className="text-primary">{dictionary.hero.titleHighlight}</span> {dictionary.hero.subtitle}
             </h1>
-            <p className="mb-8 text-lg text-muted-foreground text-pretty md:text-xl animate-fade-in-up animate-delay-100">
+            <p className="mb-8 text-lg text-muted-foreground text-pretty md:text-xl">
               {dictionary.hero.description}
             </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-in-up animate-delay-200">
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button asChild size="lg" className="w-full sm:w-auto transition-transform hover:scale-105">
                 <Link href={`${baseUrl}/calculadoras`}>
                   {dictionary.hero.buttonPrimary}

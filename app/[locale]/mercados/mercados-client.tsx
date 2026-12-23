@@ -5,7 +5,7 @@
 
 "use client"
 
-import { useMarketData } from "@/hooks/use-market-data"
+import { useMarketData, type MarketData } from "@/hooks/use-market-data"
 import type { Locale } from "@/config/i18n.config"
 import { DivisasWidget } from "@/components/mercados/divisas-widget"
 import { CryptoWidget } from "@/components/mercados/crypto-widget"
@@ -17,6 +17,7 @@ import { RefreshCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface MercadosClientProps {
+  initialData: MarketData
   locale: Locale
   translations: Dictionary
 }
@@ -29,8 +30,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   )
 }
 
-export function MercadosClient({ locale, translations }: MercadosClientProps) {
-  const { data, loading, error, lastUpdate, refreshing, refresh } = useMarketData()
+export function MercadosClient({ locale, translations, initialData }: MercadosClientProps) {
+  const { data, loading, error, lastUpdate, refreshing, refresh } = useMarketData(initialData)
 
 
   const t = translations.marketsPage
@@ -90,18 +91,16 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
 
             {/* Update info and refresh button centered */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              {lastUpdate && (
-                <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full border border-border/50">
+                <div className={`flex items-center gap-2 text-xs text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full border border-border/50 ${lastUpdate ? "" : "invisible"}`}>
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                   </span>
-                  {t.lastUpdate}: {lastUpdate.toLocaleTimeString(locale, {
+                  {t.lastUpdate}: {lastUpdate?.toLocaleTimeString(locale, {
                     hour: "2-digit",
                     minute: "2-digit",
                   })}
                 </div>
-              )}
               <Button
                 variant="outline"
                 size="sm"
