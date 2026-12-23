@@ -44,12 +44,8 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
       newPathname = pathname.slice(currentLocale.length + 1) || "/"
     }
 
-    // Agregar el nuevo locale si no es español (default)
-    if (newLocale === "es") {
-      router.push(newPathname === "/" ? "/" : newPathname)
-    } else {
-      router.push(`/${newLocale}${newPathname === "/" ? "" : newPathname}`)
-    }
+    // Siempre con prefijo: sin él, el proxy redirige según el idioma del navegador
+    router.push(`/${newLocale}${newPathname === "/" ? "" : newPathname}`)
   }
 
   const currentLanguage = languages.find((lang) => lang.code === currentLocale)

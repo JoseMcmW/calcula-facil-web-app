@@ -26,7 +26,8 @@ export async function generateMetadata({
   const baseUrl = locale === "es" ? "" : `/${locale}`
 
   return {
-    title: dictionary.hero.title,
+    // La plantilla del layout no se aplica a la página de su mismo segmento
+    title: { absolute: `${dictionary.hero.title} | CalculaFácil` },
     description: dictionary.hero.description,
     alternates: {
       canonical: `https://calcula-facil-app.vercel.app${baseUrl}`,
