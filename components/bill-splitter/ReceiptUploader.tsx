@@ -60,7 +60,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
 
   const startWebcam = async () => {
     try {
-      console.log('🎥 Solicitando acceso a la cámara...');
       const mediaStream = await navigator.mediaDevices.getUserMedia({
         video: { 
           facingMode: 'user', // 'user' para frontal, 'environment' para trasera
@@ -69,7 +68,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
         }
       });
       
-      console.log('✅ Cámara activada');
       setStream(mediaStream);
       setShowWebcam(true);
       
@@ -97,7 +95,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
   };
 
   const capturePhoto = () => {
-    console.log('📸 Intentando capturar foto...');
     
     if (!videoRef.current || !canvasRef.current) {
       console.error('❌ Refs no disponibles');
@@ -115,7 +112,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
       return;
     }
     
-    console.log(`📹 Capturando: ${video.videoWidth}x${video.videoHeight}`);
     
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
@@ -127,7 +123,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
       // Convertir canvas a blob
       canvas.toBlob((blob) => {
         if (blob) {
-          console.log('✅ Foto capturada, procesando...');
           const file = new File([blob], 'webcam-photo.jpg', { type: 'image/jpeg' });
           stopWebcam();
           handleFileSelect(file);
@@ -153,7 +148,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
       reader.onload = (e) => setPreview(e.target?.result as string);
       reader.readAsDataURL(file);
 
-      console.log('🤖 Iniciando análisis con Gemini AI...');
 
       // Convertir imagen a base64
       const imageBase64 = await fileToBase64(file);
@@ -182,7 +176,6 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
         throw new Error(data.error || 'Error al analizar la factura');
       }
 
-      console.log('✅ Análisis completado con IA:', data);
       setProgress(100);
       setLoadingMessage(dictionary?.billSplitter?.receiptUploader?.completed || '✅ ¡Completado!');
 

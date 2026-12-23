@@ -85,7 +85,6 @@ export default function BillSplitterCalculator({ dictionary }: BillSplitterCalcu
       try {
         // Decodificar datos compartidos (primero decodeURIComponent por la URL)
         const decoded = JSON.parse(atob(decodeURIComponent(shareData)));
-        console.log('📤 Cargando datos compartidos:', decoded);
         
         setState(prev => ({
           ...prev,

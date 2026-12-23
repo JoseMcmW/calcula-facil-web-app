@@ -4,7 +4,10 @@
  * Usa rutas dinámicas de Next.js: /[locale]/calculadoras/[slug]
  */
 
+import type { ComponentType } from "react"
 import { notFound } from "next/navigation"
+import { CALCULATORS, findCalculator, type CalculatorSlug } from "@/lib/calculators"
+import type { Dictionary } from "@/types/dictionary"
 import type { Locale } from "@/config/i18n.config"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { CalculadoraPorcentaje } from "@/components/calculadoras/calculadora-porcentaje"
@@ -31,68 +34,20 @@ import { ScrollToTop as ScrollToTopMount } from "@/components/scroll-to-top-moun
 import { Badge } from "@/components/ui/badge"
 import { Calculator, BookOpen, TrendingUp } from "lucide-react"
 
-// Definición de calculadoras disponibles
-const calculadoras = {
-  porcentaje: {
-    titleKey: "percentage",
-    descriptionKey: "percentageDescription",
-    componente: CalculadoraPorcentaje,
-  },
-  imc: {
-    titleKey: "bmi",
-    descriptionKey: "bmiDescription",
-    componente: CalculadoraIMC,
-  },
-  "interes-compuesto": {
-    titleKey: "compoundInterest",
-    descriptionKey: "compoundInterestDescription",
-    componente: CalculadoraInteresCompuesto,
-  },
-  "conversor-divisas": {
-    titleKey: "currencyConverter",
-    descriptionKey: "currencyConverterDescription",
-    componente: CalculadoraConversorDivisas,
-  },
-  cientifica: {
-    titleKey: "scientific",
-    descriptionKey: "scientificDescription",
-    componente: CalculadoraCientifica,
-  },
-  "conversor-unidades": {
-    titleKey: "unitConverter",
-    descriptionKey: "unitConverterDescription",
-    componente: CalculadoraConversorUnidades,
-  },
-  edad: {
-    titleKey: "age",
-    descriptionKey: "ageDescription",
-    componente: CalculadoraEdad,
-  },
-  calorias: {
-    titleKey: "calories",
-    descriptionKey: "caloriesDescription",
-    componente: CalculadoraCalorias,
-  },
-  propina: {
-    titleKey: "tip",
-    descriptionKey: "tipDescription",
-    componente: CalculadoraPropina,
-  },
-  velocidad: {
-    titleKey: "speed",
-    descriptionKey: "speedDescription",
-    componente: CalculadoraVelocidad,
-  },
-  prestamo: {
-    titleKey: "loan",
-    descriptionKey: "loanDescription",
-    componente: CalculadoraPrestamo,
-  },
-  "divisor-de-cuenta": {
-    titleKey: "billSplitter",
-    descriptionKey: "billSplitterDescription",
-    componente: CalculadoraDivisorCuenta,
-  },
+// Componente de cada calculadora; el resto de datos está en lib/calculators
+const COMPONENTS: Record<CalculatorSlug, ComponentType<{ dictionary: Dictionary }>> = {
+  "porcentaje": CalculadoraPorcentaje,
+  "imc": CalculadoraIMC,
+  "interes-compuesto": CalculadoraInteresCompuesto,
+  "conversor-divisas": CalculadoraConversorDivisas,
+  "cientifica": CalculadoraCientifica,
+  "conversor-unidades": CalculadoraConversorUnidades,
+  "edad": CalculadoraEdad,
+  "calorias": CalculadoraCalorias,
+  "propina": CalculadoraPropina,
+  "velocidad": CalculadoraVelocidad,
+  "prestamo": CalculadoraPrestamo,
+  "divisor-de-cuenta": CalculadoraDivisorCuenta,
 }
 
 type Props = {
@@ -102,7 +57,7 @@ type Props = {
 // Generación de metadata dinámica para SEO
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params
-  const calc = calculadoras[slug as keyof typeof calculadoras]
+  const calc = findCalculator(slug)
   const dictionary = await getDictionary(locale)
 
   if (!calc) {
@@ -142,7 +97,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  const slugs = Object.keys(calculadoras)
+  const slugs = CALCULATORS.map((calculator) => calculator.slug)
   const locales: Locale[] = ["es", "en", "pt", "fr", "it"]
 
   return slugs.flatMap((slug) => locales.map((locale) => ({ slug, locale })))
@@ -153,13 +108,13 @@ export default async function CalculadoraPage({ params }: Props) {
   const dictionary = await getDictionary(locale)
   const baseUrl = locale === "es" ? "" : `/${locale}`
 
-  const calc = calculadoras[slug as keyof typeof calculadoras]
+  const calc = findCalculator(slug)
 
   if (!calc) {
     notFound()
   }
 
-  const Component = calc.componente
+  const Component = COMPONENTS[calc.slug]
   const titulo = dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators] as string
   const descripcion = dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators] as string
 

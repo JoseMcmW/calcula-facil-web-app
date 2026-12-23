@@ -70,10 +70,8 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
   useEffect(() => {
     const fetchCurrencies = async () => {
       try {
-        console.log("Fetching currencies from /api/currencies...")
         const response = await fetch("/api/currencies")
 
-        console.log("Currencies response status:", response.status)
 
         if (!response.ok) {
           const errorText = await response.text()
@@ -82,7 +80,6 @@ export function CalculadoraConversorDivisas({ dictionary }: CalculadoraConversor
         }
 
         const data = await response.json()
-        console.log("Currencies data:", data)
 
         if (data.currencies && Array.isArray(data.currencies)) {
           // Filter to show only popular currencies for better UX

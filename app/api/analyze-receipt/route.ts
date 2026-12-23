@@ -60,7 +60,6 @@ async function retryWithBackoff<T>(
       
       // Calcular delay con exponential backoff: 2s, 4s, 8s
       const delay = baseDelay * Math.pow(2, attempt);
-      console.log(`⏳ Servicio sobrecargado. Reintentando en ${delay/1000}s... (Intento ${attempt + 2}/${maxRetries})`);
       
       await sleep(delay);
     }
@@ -97,7 +96,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.log('🤖 Iniciando análisis con Gemini AI...');
 
     // Inicializar Gemini con modelo 2.5 Flash (según documentación oficial)
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
@@ -136,7 +134,6 @@ Salida: 3 items separados de { "name": "Coca Cola", "price": 2.00, "quantity": 1
 Ahora analiza la factura:`;
 
     // Llamar a Gemini con la imagen (con retry automático)
-    console.log('📸 Enviando imagen a Gemini AI...');
     
     const result = await retryWithBackoff(async () => {
       return await model.generateContent([
@@ -153,7 +150,6 @@ Ahora analiza la factura:`;
     const response = await result.response;
     const text = response.text();
 
-    console.log('📄 Respuesta de Gemini:', text);
 
     // Parsear JSON de la respuesta
     // Gemini a veces devuelve con ```json ... ```, hay que limpiarlo
@@ -255,10 +251,6 @@ Ahora analiza la factura:`;
       confidence: 0.95, // Gemini es muy confiable
     };
 
-    console.log('✅ Factura procesada:', {
-      itemsDetected: processedItems.length,
-      total: receipt.totalAmount
-    });
 
     return NextResponse.json({
       success: true,
