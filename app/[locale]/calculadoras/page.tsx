@@ -4,7 +4,7 @@
  * Organizado por categorías
  */
 
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
 import type { Metadata } from "next"
@@ -26,16 +26,7 @@ export async function generateMetadata({
   return {
     title: dictionary.calculators.allCalculators,
     description: dictionary.calculators.allCalculatorsDescription,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras`,
-      languages: {
-        es: `https://calcula-facil-app.vercel.app/calculadoras`,
-        en: `https://calcula-facil-app.vercel.app/en/calculadoras`,
-        pt: `https://calcula-facil-app.vercel.app/pt/calculadoras`,
-        fr: `https://calcula-facil-app.vercel.app/fr/calculadoras`,
-        it: `https://calcula-facil-app.vercel.app/it/calculadoras`,
-      },
-    },
+    alternates: pageAlternates(locale, "/calculadoras"),
   }
 }
 

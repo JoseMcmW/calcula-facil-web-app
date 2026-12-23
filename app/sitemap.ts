@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
-import { i18n, type Locale } from '@/config/i18n.config'
+import { i18n } from '@/config/i18n.config'
 import { CALCULATORS } from '@/lib/calculators'
+import { localePrefix, pageAlternates } from '@/lib/locale-path'
 
 /**
  * Dynamic Sitemap Generator with hreflang alternates
@@ -19,28 +20,6 @@ const staticPages = [
   '/privacidad',   // Privacy policy
 ]
 
-// Helper para generar alternates hreflang
-function generateAlternates(path: string) {
-  const baseUrl = 'https://calcula-facil-app.vercel.app'
-  const alternates: { hreflang: string; href: string }[] = []
-  
-  for (const locale of i18n.locales) {
-    const localePrefix = locale === i18n.defaultLocale ? '' : `/${locale}`
-    alternates.push({
-      hreflang: locale,
-      href: `${baseUrl}${localePrefix}${path}`,
-    })
-  }
-  
-  // x-default apunta al idioma por defecto (español)
-  alternates.push({
-    hreflang: 'x-default',
-    href: `${baseUrl}${path}`,
-  })
-  
-  return alternates
-}
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://calcula-facil-app.vercel.app'
   const currentDate = new Date()
@@ -48,22 +27,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Generate URLs for each locale with alternates
   for (const locale of i18n.locales) {
-    const localePrefix = locale === i18n.defaultLocale ? '' : `/${locale}`
+    const prefix = localePrefix(locale)
 
     // Add static pages for this locale
     for (const page of staticPages) {
       urls.push({
-        url: `${baseUrl}${localePrefix}${page}`,
+        url: `${baseUrl}${prefix}${page}`,
         lastModified: currentDate,
         changeFrequency: page === '' ? 'daily' : 'weekly',
         priority: page === '' ? 1.0 : page === '/calculadoras' ? 0.9 : 0.7,
         alternates: {
-          languages: Object.fromEntries(
-            i18n.locales.map((loc) => [
-              loc,
-              `${baseUrl}${loc === i18n.defaultLocale ? '' : `/${loc}`}${page}`,
-            ])
-          ) as Record<Locale | 'x-default', string>,
+          languages: pageAlternates(locale, page).languages,
         },
       })
     }
@@ -72,17 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const { slug } of CALCULATORS) {
       const calcPath = `/calculadoras/${slug}`
       urls.push({
-        url: `${baseUrl}${localePrefix}${calcPath}`,
+        url: `${baseUrl}${prefix}${calcPath}`,
         lastModified: currentDate,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
         alternates: {
-          languages: Object.fromEntries(
-            i18n.locales.map((loc) => [
-              loc,
-              `${baseUrl}${loc === i18n.defaultLocale ? '' : `/${loc}`}${calcPath}`,
-            ])
-          ) as Record<Locale | 'x-default', string>,
+          languages: pageAlternates(locale, calcPath).languages,
         },
       })
     }

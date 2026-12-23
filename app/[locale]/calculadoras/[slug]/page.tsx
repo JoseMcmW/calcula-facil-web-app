@@ -4,25 +4,13 @@
  * Usa rutas dinámicas de Next.js: /[locale]/calculadoras/[slug]
  */
 
-import { localePrefix } from "@/lib/locale-path"
-import type { ComponentType } from "react"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import { notFound } from "next/navigation"
-import { CALCULATORS, findCalculator, type CalculatorSlug } from "@/lib/calculators"
+import { CALCULATORS, findCalculator } from "@/lib/calculators"
 import type { Dictionary } from "@/types/dictionary"
 import type { Locale } from "@/config/i18n.config"
+import { CalculatorView } from "@/components/calculator-view"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
-import { CalculadoraPorcentaje } from "@/components/calculadoras/calculadora-porcentaje"
-import { CalculadoraIMC } from "@/components/calculadoras/calculadora-imc"
-import { CalculadoraInteresCompuesto } from "@/components/calculadoras/calculadora-interes-compuesto"
-import { CalculadoraConversorDivisas } from "@/components/calculadoras/calculadora-conversor-divisas"
-import { CalculadoraCientifica } from "@/components/calculadoras/calculadora-cientifica"
-import { CalculadoraConversorUnidades } from "@/components/calculadoras/calculadora-conversor-unidades"
-import { CalculadoraEdad } from "@/components/calculadoras/calculadora-edad"
-import { CalculadoraCalorias } from "@/components/calculadoras/calculadora-calorias"
-import { CalculadoraPropina } from "@/components/calculadoras/calculadora-propina"
-import { CalculadoraVelocidad } from "@/components/calculadoras/calculadora-velocidad"
-import { CalculadoraPrestamo } from "@/components/calculadoras/calculadora-prestamo"
-import { CalculadoraDivisorCuenta } from "@/components/calculadoras/calculadora-divisor-cuenta"
 import { CalculatorSchema, BreadcrumbSchema } from "@/components/structured-data"
 import type { Metadata } from "next"
 import { getDictionary } from "@/lib/getDictionary"
@@ -34,22 +22,6 @@ import { ScrollToTop } from "@/components/ui/scroll-to-top"
 import { ScrollToTop as ScrollToTopMount } from "@/components/scroll-to-top-mount"
 import { Badge } from "@/components/ui/badge"
 import { Calculator, BookOpen, TrendingUp } from "lucide-react"
-
-// Componente de cada calculadora; el resto de datos está en lib/calculators
-const COMPONENTS: Record<CalculatorSlug, ComponentType<{ dictionary: Dictionary }>> = {
-  "porcentaje": CalculadoraPorcentaje,
-  "imc": CalculadoraIMC,
-  "interes-compuesto": CalculadoraInteresCompuesto,
-  "conversor-divisas": CalculadoraConversorDivisas,
-  "cientifica": CalculadoraCientifica,
-  "conversor-unidades": CalculadoraConversorUnidades,
-  "edad": CalculadoraEdad,
-  "calorias": CalculadoraCalorias,
-  "propina": CalculadoraPropina,
-  "velocidad": CalculadoraVelocidad,
-  "prestamo": CalculadoraPrestamo,
-  "divisor-de-cuenta": CalculadoraDivisorCuenta,
-}
 
 type Props = {
   params: Promise<{ slug: string; locale: Locale }>
@@ -78,16 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: titulo,
     description: descripcion,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        es: `https://calcula-facil-app.vercel.app/calculadoras/${slug}`,
-        en: `https://calcula-facil-app.vercel.app/en/calculadoras/${slug}`,
-        pt: `https://calcula-facil-app.vercel.app/pt/calculadoras/${slug}`,
-        fr: `https://calcula-facil-app.vercel.app/fr/calculadoras/${slug}`,
-        it: `https://calcula-facil-app.vercel.app/it/calculadoras/${slug}`,
-      },
-    },
+    alternates: pageAlternates(locale, `/calculadoras/${slug}`),
     openGraph: {
       title: titulo,
       description: descripcion,
@@ -114,8 +77,6 @@ export default async function CalculadoraPage({ params }: Props) {
   if (!calc) {
     notFound()
   }
-
-  const Component = COMPONENTS[calc.slug]
   const titulo = dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators] as string
   const descripcion = dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators] as string
 
@@ -219,7 +180,7 @@ export default async function CalculadoraPage({ params }: Props) {
         {/* Calculator Component - Appears FIRST after header */}
         <AnimatedSection delay={0} className="container mx-auto px-4 py-8">
           <div className="mx-auto max-w-4xl">
-            <Component dictionary={dictionary} />
+            <CalculatorView slug={calc.slug} dictionary={dictionary} />
           </div>
         </AnimatedSection>
 

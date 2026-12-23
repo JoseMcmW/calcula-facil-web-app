@@ -5,7 +5,7 @@
  */
 
 import { getDictionary } from "@/lib/getDictionary"
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import type { Locale } from "@/config/i18n.config"
 import { FAQSchema } from "@/components/structured-data"
 import {
@@ -30,16 +30,7 @@ export async function generateMetadata({
   return {
     title: faqPage.metaTitle,
     description: faqPage.metaDescription,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/faq`,
-      languages: {
-        es: "https://calcula-facil-app.vercel.app/faq",
-        en: "https://calcula-facil-app.vercel.app/en/faq",
-        pt: "https://calcula-facil-app.vercel.app/pt/faq",
-        fr: "https://calcula-facil-app.vercel.app/fr/faq",
-        it: "https://calcula-facil-app.vercel.app/it/faq",
-      },
-    },
+    alternates: pageAlternates(locale, "/faq"),
   }
 }
 
