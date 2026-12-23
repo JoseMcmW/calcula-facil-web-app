@@ -5,6 +5,8 @@
 
 "use client"
 
+import { useMounted } from "@/hooks/use-mounted"
+
 import { DATE_LOCALES } from "@/config/date-locales"
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -35,6 +37,7 @@ const countryFlags: Record<string, string> = {
 }
 
 export function IndicesWidget({ indices, title, loading, locale = "es", translations }: IndicesWidgetProps) {
+  const mounted = useMounted()
   const jsLocale = DATE_LOCALES[locale as Locale] ?? DATE_LOCALES.es
   if (loading) {
     return (
@@ -135,12 +138,12 @@ export function IndicesWidget({ indices, title, loading, locale = "es", translat
 
         {validIndices.length > 0 && (
           <div className="mt-4 text-xs text-muted-foreground text-center">
-            {validIndices[0]?.lastUpdate
+            {mounted && validIndices[0]?.lastUpdate
               ? `${translations?.updated?.at || "Actualizado a las"} ${new Date(validIndices[0].lastUpdate).toLocaleTimeString(jsLocale, {
                   hour: "2-digit",
                   minute: "2-digit",
                 })}`
-              : "N/A"}
+              : mounted ? "N/A" : "\u00a0"}
           </div>
         )}
       </CardContent>
