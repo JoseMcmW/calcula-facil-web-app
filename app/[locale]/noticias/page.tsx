@@ -3,6 +3,7 @@
  * Muestra las últimas noticias de todas las categorías
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import type { Dictionary } from "@/types/dictionary"
@@ -20,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const dict = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   return {
     title: dict.noticias.metadata.title,

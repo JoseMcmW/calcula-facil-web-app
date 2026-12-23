@@ -5,6 +5,8 @@
 
 "use client"
 
+import { DATE_LOCALES } from "@/config/date-locales"
+import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { ExchangeRate } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent } from "@/lib/mercados/types"
@@ -23,15 +25,7 @@ interface DivisasWidgetProps {
 }
 
 export function DivisasWidget({ rates, title = "Tasas de Cambio", loading = false, isLoading, locale = "es", translations }: DivisasWidgetProps) {
-  // Map locale to JavaScript locale string format
-  const localeMap: Record<string, string> = {
-    es: "es-ES",
-    en: "en-US",
-    pt: "pt-BR",
-    fr: "fr-FR",
-    it: "it-IT",
-  }
-  const jsLocale = localeMap[locale] || "es-ES"
+  const jsLocale = DATE_LOCALES[locale as Locale] ?? DATE_LOCALES.es
   const displayLoading = loading || isLoading
   if (displayLoading) {
     return (

@@ -8,6 +8,7 @@
  * - Aumentar/disminuir Y en X%
  */
 
+import { decreaseBy, increaseBy, percentageOfValue, percentOf } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -53,7 +54,7 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
     // Solo mostrar error si hay valores pero son inválidos
     if (calc1.x && calc1.y) {
       if (!isNaN(x) && !isNaN(y) && y !== 0) {
-        const resultado = ((x / y) * 100).toFixed(2)
+        const resultado = percentOf(x, y).toFixed(2)
         setCalc1({ ...calc1, resultado: `${resultado}%` })
       } else {
         setCalc1({ ...calc1, resultado: "Error" })
@@ -72,7 +73,7 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
     // Solo mostrar error si hay valores pero son inválidos
     if (calc2.porcentaje && calc2.de) {
       if (!isNaN(porcentaje) && !isNaN(de)) {
-        const resultado = ((porcentaje / 100) * de).toFixed(2)
+        const resultado = percentageOfValue(porcentaje, de).toFixed(2)
         setCalc2({ ...calc2, resultado })
       } else {
         setCalc2({ ...calc2, resultado: "Error" })
@@ -91,8 +92,8 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
     // Solo mostrar error si hay valores pero son inválidos
     if (calc3.valor && calc3.porcentaje) {
       if (!isNaN(valor) && !isNaN(porcentaje)) {
-        const aumento = (valor * (1 + porcentaje / 100)).toFixed(2)
-        const disminucion = (valor * (1 - porcentaje / 100)).toFixed(2)
+        const aumento = increaseBy(valor, porcentaje).toFixed(2)
+        const disminucion = decreaseBy(valor, porcentaje).toFixed(2)
         setCalc3({ ...calc3, aumento, disminucion })
       } else {
         setCalc3({ ...calc3, aumento: "Error", disminucion: "Error" })
@@ -111,10 +112,10 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="tipo1" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="tipo1">{t.tab1}</TabsTrigger>
-            <TabsTrigger value="tipo2">{t.tab2}</TabsTrigger>
-            <TabsTrigger value="tipo3">{t.tab3}</TabsTrigger>
+          <TabsList className="grid h-auto w-full grid-cols-3">
+            <TabsTrigger value="tipo1" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tab1}</TabsTrigger>
+            <TabsTrigger value="tipo2" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tab2}</TabsTrigger>
+            <TabsTrigger value="tipo3" className="min-w-0 whitespace-normal px-1 text-xs leading-tight wrap-anywhere sm:text-sm">{t.tab3}</TabsTrigger>
           </TabsList>
 
           {/* TAB 1: ¿Qué porcentaje es X de Y? */}
@@ -144,7 +145,7 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
             {calc1.resultado && (
               <div className="rounded-lg bg-primary/10 p-4 text-center">
                 <p className="text-sm text-muted-foreground">{t.result}</p>
-                <p className="text-3xl font-bold text-primary">{calc1.resultado}</p>
+                <p className="text-2xl sm:text-3xl break-all font-bold text-primary">{calc1.resultado}</p>
               </div>
             )}
           </TabsContent>
@@ -176,7 +177,7 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
             {calc2.resultado && (
               <div className="rounded-lg bg-primary/10 p-4 text-center">
                 <p className="text-sm text-muted-foreground">{t.result}</p>
-                <p className="text-3xl font-bold text-primary">{calc2.resultado}</p>
+                <p className="text-2xl sm:text-3xl break-all font-bold text-primary">{calc2.resultado}</p>
               </div>
             )}
           </TabsContent>
@@ -209,11 +210,11 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
               <div className="space-y-3">
                 <div className="rounded-lg bg-green-500/10 p-4">
                   <p className="text-sm text-muted-foreground">{t.increase}</p>
-                  <p className="text-2xl font-bold text-green-600 dark:text-green-400">{calc3.aumento}</p>
+                  <p className="text-xl sm:text-2xl break-all font-bold text-green-600 dark:text-green-400">{calc3.aumento}</p>
                 </div>
                 <div className="rounded-lg bg-red-500/10 p-4">
                   <p className="text-sm text-muted-foreground">{t.decrease}</p>
-                  <p className="text-2xl font-bold text-red-600 dark:text-red-400">{calc3.disminucion}</p>
+                  <p className="text-xl sm:text-2xl break-all font-bold text-red-600 dark:text-red-400">{calc3.disminucion}</p>
                 </div>
               </div>
             )}

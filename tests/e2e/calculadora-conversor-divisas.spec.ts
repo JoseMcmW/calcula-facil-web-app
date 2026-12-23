@@ -33,7 +33,7 @@ test.describe("Conversor de Divisas", () => {
     await page.getByRole("button", { name: /Convertir/i }).click()
 
     // Verificar que se muestra un resultado
-    await expect(page.getByText("Resultado:", { exact: true })).toBeVisible()
+    await expect(page.getByRole('paragraph').filter({ hasText: /^Resultado:$/ })).toBeVisible()
   })
 
   test("debe intercambiar monedas con el botón de intercambio", async ({ page }) => {

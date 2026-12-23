@@ -5,6 +5,8 @@
 
 "use client"
 
+import type { Dictionary } from "@/types/dictionary"
+import type { CalculatorLink } from "@/lib/calculators"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Calculator } from "lucide-react"
@@ -12,119 +14,17 @@ import type { Locale } from "@/config/i18n.config"
 
 interface FooterProps {
   locale?: Locale
+  texts: Dictionary["footer"]
+  calculators: CalculatorLink[]
 }
 
-export function Footer({ locale = "es" }: FooterProps) {
+export function Footer({ locale = "es", texts, calculators }: FooterProps) {
   const pathname = usePathname()
   const currentYear = new Date().getFullYear()
 
   // Obtener el locale del pathname si no se proporciona
   const currentLocale = locale || (pathname?.split("/")[1] as Locale) || "es"
   const baseUrl = currentLocale === "es" ? "" : `/${currentLocale}`
-
-  // Textos por idioma
-  const footerTexts: Record<
-    Locale,
-    {
-      description: string
-      calculators: string
-      resources: string
-      legal: string
-      seeAll: string
-      guides: string
-      faq: string
-      privacy: string
-      terms: string
-      copyright: string
-      adsSpace: string
-      percent: string
-      bmi: string
-      interest: string
-    }
-  > = {
-    es: {
-      description: "Herramientas de cálculo gratuitas para simplificar tu vida diaria.",
-      calculators: "Calculadoras",
-      resources: "Recursos",
-      legal: "Legal",
-      seeAll: "Ver todas →",
-      guides: "Guías",
-      faq: "Preguntas Frecuentes",
-      privacy: "Política de Privacidad",
-      terms: "Términos de Uso",
-      copyright: "Todos los derechos reservados.",
-      adsSpace: "Espacio para Google AdSense (728x90)",
-      percent: "Calculadora de Porcentaje",
-      bmi: "Calculadora de IMC",
-      interest: "Interés Compuesto",
-    },
-    en: {
-      description: "Free calculation tools to simplify your daily life.",
-      calculators: "Calculators",
-      resources: "Resources",
-      legal: "Legal",
-      seeAll: "View all →",
-      guides: "Guides",
-      faq: "Frequently Asked Questions",
-      privacy: "Privacy Policy",
-      terms: "Terms of Use",
-      copyright: "All rights reserved.",
-      adsSpace: "Space for Google AdSense (728x90)",
-      percent: "Percentage Calculator",
-      bmi: "BMI Calculator",
-      interest: "Compound Interest",
-    },
-    pt: {
-      description: "Ferramentas de cálculo gratuitas para simplificar sua vida diária.",
-      calculators: "Calculadoras",
-      resources: "Recursos",
-      legal: "Legal",
-      seeAll: "Ver todas →",
-      guides: "Guias",
-      faq: "Perguntas Frequentes",
-      privacy: "Política de Privacidade",
-      terms: "Termos de Uso",
-      copyright: "Todos os direitos reservados.",
-      adsSpace: "Espaço para Google AdSense (728x90)",
-      percent: "Calculadora de Porcentagem",
-      bmi: "Calculadora de IMC",
-      interest: "Juros Compostos",
-    },
-    fr: {
-      description: "Outils de calcul gratuits pour simplifier votre vie quotidienne.",
-      calculators: "Calculatrices",
-      resources: "Ressources",
-      legal: "Légal",
-      seeAll: "Voir tout →",
-      guides: "Guides",
-      faq: "Questions Fréquemment Posées",
-      privacy: "Politique de Confidentialité",
-      terms: "Conditions d'Utilisation",
-      copyright: "Tous droits réservés.",
-      adsSpace: "Espace pour Google AdSense (728x90)",
-      percent: "Calculatrice de Pourcentage",
-      bmi: "Calculatrice IMC",
-      interest: "Intérêt Composé",
-    },
-    it: {
-      description: "Strumenti di calcolo gratuiti per semplificare la tua vita quotidiana.",
-      calculators: "Calcolatrici",
-      resources: "Risorse",
-      legal: "Legale",
-      seeAll: "Visualizza tutto →",
-      guides: "Guide",
-      faq: "Domande Frequenti",
-      privacy: "Informativa sulla Privacy",
-      terms: "Termini di Utilizzo",
-      copyright: "Tutti i diritti riservati.",
-      adsSpace: "Spazio per Google AdSense (728x90)",
-      percent: "Calcolatore di Percentuale",
-      bmi: "Calcolatore di IMC",
-      interest: "Interesse Composto",
-    },
-  }
-
-  const texts = footerTexts[currentLocale]
 
   return (
     <footer className="border-t border-border bg-card">
@@ -147,30 +47,16 @@ export function Footer({ locale = "es" }: FooterProps) {
           <div>
             <h3 className="mb-4 text-sm font-semibold text-foreground">{texts.calculators}</h3>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href={`${baseUrl}/calculadoras/porcentaje`}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {texts.percent}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`${baseUrl}/calculadoras/imc`}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {texts.bmi}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`${baseUrl}/calculadoras/interes-compuesto`}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {texts.interest}
-                </Link>
-              </li>
+              {calculators.map((calc) => (
+                <li key={calc.slug}>
+                  <Link
+                    href={`${baseUrl}/calculadoras/${calc.slug}`}
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {calc.name}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href={`${baseUrl}/calculadoras`}

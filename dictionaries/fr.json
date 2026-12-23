@@ -1,8 +1,13 @@
 {
   "nav": {
-    "calculadoras": "Calculatrices",
+    "home": "Accueil",
+    "calculators": "Calculatrices",
     "mercados": "Marchés",
-    "faq": "FAQ"
+    "noticias": "Actualités",
+    "seeCalculators": "Voir les Calculatrices",
+    "menu": "Ouvrir le menu",
+    "navigation": "Navigation",
+    "allCalculators": "Toutes les Calculatrices"
   },
   "hero": {
     "title": "Calculatrices",
@@ -52,7 +57,13 @@
       "finance": "Finance",
       "conversions": "Conversions",
       "utilities": "Utilitaires"
-    }
+    },
+    "notFoundTitle": "Calculatrice introuvable",
+    "related": "Calculatrices associées",
+    "allTitle": "Toutes les calculatrices",
+    "allSubtitle": "Catalogue complet d’outils gratuits",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbCalculators": "Calculatrices"
   },
   "features": {
     "title": "Pourquoi Choisir CalculaFácil?",
@@ -101,11 +112,15 @@
     "text": "Les résultats sont des estimations informatives et ne remplacent pas l'évaluation d'un professionnel qualifié."
   },
   "footer": {
-    "about": "À Propos",
-    "contact": "Contact",
-    "terms": "Conditions",
-    "privacy": "Confidentialité",
-    "copyright": "© 2024 CalculaFácil. Tous droits réservés."
+    "description": "Outils de calcul gratuits pour simplifier votre vie quotidienne.",
+    "calculators": "Calculatrices",
+    "resources": "Ressources",
+    "legal": "Légal",
+    "seeAll": "Voir tout →",
+    "faq": "Questions Fréquemment Posées",
+    "privacy": "Politique de Confidentialité",
+    "terms": "Conditions d'Utilisation",
+    "copyright": "Tous droits réservés."
   },
   "imc": {
     "title": "Calculatrice IMC",
@@ -421,7 +436,7 @@
     "volume": "Volume",
     "value": "Valeur",
     "comingSoon": "Bientôt disponible",
-    "autoUpdate": "Les données sont mises à jour automatiquement toutes les 5 minutes. Les données sur les devises et les cryptomonnaies sont actives. Indices boursiers et matières premières bientôt disponibles.",
+    "autoUpdate": "Toutes les données sont mises à jour automatiquement toutes les 5 minutes. Les devises, cryptos, indices boursiers, indicateurs économiques et matières premières sont actifs.",
     "commodityNames": {
       "GOLD": "Or",
       "SILVER": "Argent",
@@ -448,6 +463,15 @@
       "FPCPITOTLZGESP": "Inflation Espagne",
       "FPCPITOTLZGFRA": "Inflation France",
       "FPCPITOTLZGITA": "Inflation Italie"
+    },
+    "sources": {
+      "title": "Sources de Données :",
+      "economic": "Indicateurs économiques : données fournies par",
+      "accept": "En utilisant cette application, vous acceptez les",
+      "fredTerms": "conditions d’utilisation de l’API FRED",
+      "crypto": "Cryptomonnaies : CoinGecko API (gratuit)",
+      "currencies": "Taux de Change : Frankfurter API (gratuit)",
+      "indices": "Indices boursiers et matières premières : données fournies par"
     }
   },
   "noticias": {
@@ -578,5 +602,80 @@
       "takesTime": "⏱️ Cela peut prendre 5-10 secondes...",
       "analyzing": "Analyse avec l'IA..."
     }
+  },
+  "meta": {
+    "title": "CalculaFácil - Calculatrices en Ligne Gratuites | 12 Outils Précis",
+    "description": "🔢 Calculatrices en ligne 100 % gratuites : IMC, pourcentage, prêts, devises et plus. ⚡ Résultats précis instantanés, sans inscription ni installation.",
+    "keywords": [
+      "calculatrice en ligne gratuite",
+      "calculatrice de pourcentage",
+      "calculatrice IMC",
+      "calculatrice scientifique en ligne",
+      "convertisseur de devises"
+    ],
+    "socialTitle": "CalculaFácil - Calculatrices en Ligne Gratuites",
+    "socialDescription": "Des calculatrices en ligne 100 % gratuites pour tous vos besoins",
+    "ogLocale": "fr_FR"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "marketsPage": {
+    "metaTitle": "Marchés Financiers en Direct | Tableau de Bord Devises, Crypto & Indices",
+    "metaDescription": "Tableau de bord financier mis à jour en temps réel. Consultez les taux de change, cryptomonnaies, indices boursiers, indicateurs économiques et prix des matières premières.",
+    "main": "Marchés Financiers en Direct",
+    "subtitle": "Données mises à jour automatiquement toutes les 5 minutes",
+    "divisas": "Taux de Change",
+    "crypto": "Top 10 Cryptomonnaies",
+    "indices": "Indices Boursiers",
+    "indicadores": "Indicateurs Économiques",
+    "commodities": "Matières Premières",
+    "lastUpdate": "Dernière mise à jour",
+    "refresh": "Actualiser",
+    "error": "Erreur lors du chargement des données. Veuillez réessayer."
+  },
+  "faqPage": {
+    "metaTitle": "Questions Fréquemment Posées (FAQ)",
+    "metaDescription": "Trouvez des réponses aux questions les plus fréquemment posées sur nos calculatrices en ligne. Apprenez à utiliser efficacement chaque outil.",
+    "title": "Questions Fréquemment Posées",
+    "subtitle": "Trouvez des réponses aux questions les plus fréquemment posées sur CalculaFácil",
+    "noAnswerTitle": "Vous ne trouvez pas ce que vous cherchez?",
+    "noAnswerDescription": "Explorez toutes nos calculatrices disponibles pour trouver l'outil dont vous avez besoin."
+  },
+  "termsPage": {
+    "title": "Conditions d'Utilisation",
+    "metaDescription": "Conditions d'utilisation de CalculaFácil. Informations juridiques sur les limitations de responsabilité et la propriété intellectuelle.",
+    "lastUpdated": "Dernière mise à jour : ",
+    "intro": "Bienvenue sur CalculaFácil. En accédant et en utilisant ce site Web, vous acceptez de respecter les conditions générales suivantes. Si vous n'êtes pas d'accord avec l'une de ces conditions, nous vous recommandons de ne pas utiliser nos services.",
+    "contact": "Si vous avez des questions sur ces conditions, contactez-nous. Nous nous réservons le droit de mettre à jour ces conditions à tout moment. Les modifications prendront effet lorsqu'elles seront publiées sur cette page.",
+    "sections": [
+      {
+        "title": "Acceptation des Conditions",
+        "content": "En accédant à et en utilisant CalculaFácil, vous acceptez de respecter ces conditions générales. Si vous n'acceptez pas, vous ne devriez pas utiliser nos services."
+      },
+      {
+        "title": "Description du Service",
+        "content": "CalculaFácil fournit des outils de calcul en ligne gratuits conçus pour effectuer des opérations mathématiques, financières et de conversion. Notre objectif est de fournir des solutions précises et facilement accessibles."
+      },
+      {
+        "title": "Limitation de Responsabilité",
+        "content": "CalculaFácil est fourni 'tel quel'. Nous ne garantissons pas la précision parfaite de tous les calculs dans toutes les circonstances. Bien que nous fassions de notre mieux, nous ne sommes pas responsables des erreurs, omissions ou dommages résultant de l'utilisation de nos outils."
+      },
+      {
+        "title": "Utilisation Autorisée",
+        "content": "Vous pouvez utiliser CalculaFácil à des fins personnelles, éducatives et professionnelles. Non autorisé : reproduire, distribuer ou vendre nos outils sans autorisation, utiliser des outils automatisés pour accéder au site, ou tenter d'interférer avec son fonctionnement."
+      },
+      {
+        "title": "Confidentialité",
+        "content": "Nous ne collectons pas de données personnelles via nos calculatrices. Tous les calculs sont effectués localement dans votre navigateur. Nous ne partageons pas d'informations avec des tiers."
+      }
+    ]
+  },
+  "privacyPage": {
+    "metaTitle": "Politique de Confidentialité | CalculaFácil",
+    "metaDescription": "Politique de confidentialité de CalculaFácil. Informations sur la façon dont nous collectons, utilisons et protégeons vos données personnelles."
   }
 }

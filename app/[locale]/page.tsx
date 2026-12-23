@@ -4,17 +4,39 @@
  * Incluye hero, calculadoras destacadas y secciones informativas
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
 import type { Metadata } from "next"
-import { ArrowRight, Calculator, TrendingUp, Heart, DollarSign, Percent, Scale } from "lucide-react"
+import { ArrowRight, Calculator, TrendingUp, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { LegalDisclaimer } from "@/components/legal-disclaimer"
 import { OrganizationSchema, WebSiteSchema } from "@/components/structured-data"
 import { getDictionary } from "@/lib/getDictionary"
-import type { CalculatorConfig } from "@/types/calculator"
+import { CALCULATORS, findCalculator, type CalculatorSlug } from "@/lib/calculators"
+
+// Calculadoras destacadas en la portada, en orden de aparición
+const POPULAR_SLUGS: CalculatorSlug[] = [
+  "divisor-de-cuenta",
+  "porcentaje",
+  "imc",
+  "interes-compuesto",
+  "conversor-divisas",
+  "cientifica",
+  "conversor-unidades",
+]
+// Clases completas para que Tailwind las detecte
+const POPULAR_DELAYS = [
+  "animate-delay-100",
+  "animate-delay-100",
+  "animate-delay-200",
+  "animate-delay-300",
+  "animate-delay-400",
+  "animate-delay-500",
+  "animate-delay-600",
+]
 
 export async function generateMetadata({
   params,
@@ -23,7 +45,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   return {
     // La plantilla del layout no se aplica a la página de su mismo segmento
@@ -47,69 +69,10 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
   const dictionary = await getDictionary(locale)
 
   // Base URL based on locale (Spanish has no prefix, others have /{locale})
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
-  const calculators: CalculatorConfig[] = [
-    {
-      icon: DollarSign,
-      titleKey: "billSplitter",
-      descriptionKey: "billSplitterDescription",
-      slug: "divisor-de-cuenta",
-      delay: "animate-delay-100",
-      isAIPowered: true,
-    },
-    {
-      icon: Percent,
-      titleKey: "percentage",
-      descriptionKey: "percentageDescription",
-      slug: "porcentaje",
-      delay: "animate-delay-100",
-      isAIPowered: false,
-    },
-    {
-      icon: Heart,
-      titleKey: "bmi",
-      descriptionKey: "bmiDescription",
-      slug: "imc",
-      delay: "animate-delay-200",
-      isAIPowered: false,
-    },
-    {
-      icon: TrendingUp,
-      titleKey: "compoundInterest",
-      descriptionKey: "compoundInterestDescription",
-      slug: "interes-compuesto",
-      delay: "animate-delay-300",
-      isAIPowered: false,
-    },
-    {
-      icon: DollarSign,
-      titleKey: "currencyConverter",
-      descriptionKey: "currencyConverterDescription",
-      slug: "conversor-divisas",
-      delay: "animate-delay-400",
-      isAIPowered: false,
-    },
-    {
-      icon: Calculator,
-      titleKey: "scientific",
-      descriptionKey: "scientificDescription",
-      slug: "cientifica",
-      delay: "animate-delay-500",
-      isAIPowered: false,
-    },
-    {
-      icon: Scale,
-      titleKey: "unitConverter",
-      descriptionKey: "unitConverterDescription",
-      slug: "conversor-unidades",
-      delay: "animate-delay-600",
-      isAIPowered: false,
-    },
-  ]
-
-  // Filter AI-powered calculators
-  const aiCalculators = calculators.filter((calc) => calc.isAIPowered === true)
+  const aiCalculators = CALCULATORS.filter((calc) => "isAIPowered" in calc)
+  const popularCalculators = POPULAR_SLUGS.flatMap((slug) => findCalculator(slug) ?? [])
 
   const features = [
     {
@@ -182,7 +145,7 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
                   <Card
                     key={calc.slug}
                     role="listitem"
-                    className={`group relative transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in-up ${calc.delay}`}
+                    className={`group relative transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in-up animate-delay-100`}
                   >
                     <Badge className="absolute top-4 right-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white border-0">
                       {dictionary.calculators.aiPoweredBadge}
@@ -225,12 +188,12 @@ export default async function LocaleHomePage({ params }: { params: Promise<{ loc
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {calculators.map((calc) => {
+            {popularCalculators.map((calc, index) => {
               const IconComponent = calc.icon
               return (
                 <Card
                   key={calc.slug}
-                  className={`group transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in-up ${calc.delay}`}
+                  className={`group transition-all duration-300 hover:shadow-xl hover:-translate-y-1 animate-fade-in-up ${POPULAR_DELAYS[index]}`}
                 >
                   <CardHeader>
                     <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20">

@@ -1,3 +1,4 @@
+import { calculatorLinks } from "@/lib/calculators"
 import type React from "react"
 import Script from "next/script"
 import type { Metadata, Viewport } from "next"
@@ -10,6 +11,8 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { i18n } from "@/config/i18n.config"
 import type { Locale } from "@/config/i18n.config"
+import { getDictionary } from "@/lib/getDictionary"
+import { localePrefix, SITE_URL } from "@/lib/locale-path"
 import "../globals.css"
 
 // Configuración de fuentes optimizadas
@@ -134,59 +137,34 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
 
-  const isSpanish = locale === "es"
-  const baseUrl = "https://calcula-facil-app.vercel.app"
-  const siteUrl = isSpanish ? baseUrl : `${baseUrl}/en`
+  const { meta } = await getDictionary(locale)
+  const siteUrl = `${SITE_URL}${localePrefix(locale)}`
 
   return {
     ...baseMetadata,
-    metadataBase: new URL(baseUrl),
     title: {
-      default: isSpanish
-        ? "CalculaFácil - Calculadoras Online Gratuitas | 12 Herramientas Precisas"
-        : "CalculaFácil - Free Online Calculators | 12 Precise Tools",
-      template: `%s | CalculaFácil${isSpanish ? "" : ` - ${locale.toUpperCase()}`}`,
+      default: meta.title,
+      template: `%s | CalculaFácil${locale === i18n.defaultLocale ? "" : ` - ${locale.toUpperCase()}`}`,
     },
-    description: isSpanish
-      ? "🔢 Calculadoras online 100% gratuitas: IMC, Porcentaje, Préstamos, Divisas y más. ⚡ Resultados precisos al instante. Sin registro ni instalación. ¡Pruébala ahora!"
-      : "🔢 100% free online calculators: BMI, Percentage, Loans, Currencies and more. ⚡ Accurate results instantly. No registration or installation needed. Try it now!",
-    keywords: isSpanish
-      ? [
-          "calculadora online gratis",
-          "calculadora de porcentaje",
-          "calculadora IMC",
-          "calculadora cientifica online",
-          "conversor de divisas",
-        ]
-      : [
-          "free online calculator",
-          "percentage calculator",
-          "BMI calculator",
-          "scientific calculator online",
-          "currency converter",
-        ],
+    description: meta.description,
+    keywords: meta.keywords,
     alternates: {
       canonical: siteUrl,
-      languages: {
-        es: `${baseUrl}/es`,
-        en: `${baseUrl}/en`,
-      },
+      languages: Object.fromEntries(i18n.locales.map((l) => [l, `${SITE_URL}/${l}`])),
     },
     openGraph: {
-      type: "website",
-      locale: isSpanish ? "es_ES" : "en_US",
+      ...baseMetadata.openGraph,
+      locale: meta.ogLocale,
       url: siteUrl,
-      siteName: "CalculaFácil",
-      title: isSpanish
-        ? "CalculaFácil - Calculadoras Online Gratuitas"
-        : "CalculaFácil - Free Online Calculators",
-      description: isSpanish
-        ? "Calculadoras online 100% gratuitas para todas tus necesidades"
-        : "100% free online calculators for all your needs",
+      title: meta.socialTitle,
+      description: meta.socialDescription,
     },
   }
 }
 
+
+// Calculadoras enlazadas desde el pie
+const FOOTER_SLUGS = ["porcentaje", "imc", "interes-compuesto"]
 
 export default async function LocaleLayout({
   children,
@@ -203,6 +181,8 @@ export default async function LocaleLayout({
   }
 
   const locale = localeParam as Locale
+
+  const dictionary = await getDictionary(locale)
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -221,9 +201,18 @@ export default async function LocaleLayout({
       <body className={`${inter.className} antialiased`}>
         {/* ThemeProvider para modo claro/oscuro */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Header locale={locale} />
+          <Header
+            locale={locale}
+            labels={dictionary.nav}
+            themeLabels={dictionary.theme}
+            calculators={calculatorLinks(dictionary.calculators)}
+          />
           {children}
-          <Footer locale={locale} />
+          <Footer
+            locale={locale}
+            texts={dictionary.footer}
+            calculators={calculatorLinks(dictionary.calculators).filter(({ slug }) => FOOTER_SLUGS.includes(slug))}
+          />
           <Analytics />
         </ThemeProvider>
         {/* Google AdSense Script - Anuncios Automáticos */}

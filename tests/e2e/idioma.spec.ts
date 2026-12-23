@@ -19,3 +19,11 @@ test.describe("Idioma", () => {
     await context.close()
   })
 })
+
+test("cabecera, pie y botón de tema salen en el idioma de la página", async ({ page }) => {
+  await page.goto("/fr/faq")
+  await expect(page.getByRole("heading", { level: 1, name: "Questions Fréquemment Posées" })).toBeVisible()
+  await expect(page.getByRole("banner").getByRole("link", { name: "Actualités" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Changer de thème" })).toBeVisible()
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Calculatrice IMC" })).toBeVisible()
+})

@@ -53,15 +53,8 @@ export function useScrollAnimation({
  */
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0)
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!mounted) return
-
     const handleScroll = () => {
       const windowHeight = window.innerHeight
       const documentHeight = document.documentElement.scrollHeight
@@ -77,7 +70,7 @@ export function useScrollProgress() {
     handleScroll() // Initial calculation
 
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [mounted])
+  }, [])
 
   return progress
 }
@@ -87,15 +80,8 @@ export function useScrollProgress() {
  */
 export function useScrollToTop(threshold = 500) {
   const [showButton, setShowButton] = useState(false)
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!mounted) return
-
     const handleScroll = () => {
       setShowButton(window.scrollY > threshold)
     }
@@ -104,7 +90,7 @@ export function useScrollToTop(threshold = 500) {
     handleScroll() // Initial check
 
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [threshold, mounted])
+  }, [threshold])
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })

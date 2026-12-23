@@ -4,122 +4,15 @@
  * Organizado por categorías
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
 import type { Metadata } from "next"
-import {
-  Calculator,
-  Percent,
-  Heart,
-  TrendingUp,
-  DollarSign,
-  Scale,
-  Clock,
-  Thermometer,
-  Zap,
-  PieChart,
-} from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { getDictionary } from "@/lib/getDictionary"
 import { ItemListSchema, BreadcrumbSchema } from "@/components/structured-data"
-
-// Tipo para definir calculadoras
-type Calculadora = {
-  id: string
-  titleKey: string
-  descriptionKey: string
-  icon: typeof Calculator
-  categoryKey: string
-}
-
-// Lista de todas las calculadoras disponibles
-const calculadoras: Calculadora[] = [
-  {
-    id: "porcentaje",
-    titleKey: "percentage",
-    descriptionKey: "percentageDescription",
-    icon: Percent,
-    categoryKey: "mathematics",
-  },
-  {
-    id: "imc",
-    titleKey: "bmi",
-    descriptionKey: "bmiDescription",
-    icon: Heart,
-    categoryKey: "health",
-  },
-  {
-    id: "interes-compuesto",
-    titleKey: "compoundInterest",
-    descriptionKey: "compoundInterestDescription",
-    icon: TrendingUp,
-    categoryKey: "finance",
-  },
-  {
-    id: "conversor-divisas",
-    titleKey: "currencyConverter",
-    descriptionKey: "currencyConverterDescription",
-    icon: DollarSign,
-    categoryKey: "finance",
-  },
-  {
-    id: "cientifica",
-    titleKey: "scientific",
-    descriptionKey: "scientificDescription",
-    icon: Calculator,
-    categoryKey: "mathematics",
-  },
-  {
-    id: "conversor-unidades",
-    titleKey: "unitConverter",
-    descriptionKey: "unitConverterDescription",
-    icon: Scale,
-    categoryKey: "conversions",
-  },
-  {
-    id: "edad",
-    titleKey: "age",
-    descriptionKey: "ageDescription",
-    icon: Clock,
-    categoryKey: "utilities",
-  },
-  {
-    id: "calorias",
-    titleKey: "calories",
-    descriptionKey: "caloriesDescription",
-    icon: Thermometer,
-    categoryKey: "health",
-  },
-  {
-    id: "propina",
-    titleKey: "tip",
-    descriptionKey: "tipDescription",
-    icon: DollarSign,
-    categoryKey: "utilities",
-  },
-  {
-    id: "velocidad",
-    titleKey: "speed",
-    descriptionKey: "speedDescription",
-    icon: Zap,
-    categoryKey: "conversions",
-  },
-  {
-    id: "prestamo",
-    titleKey: "loan",
-    descriptionKey: "loanDescription",
-    icon: PieChart,
-    categoryKey: "finance",
-  },
-  {
-    id: "divisor-de-cuenta",
-    titleKey: "billSplitter",
-    descriptionKey: "billSplitterDescription",
-    icon: DollarSign,
-    categoryKey: "utilities",
-  },
-]
+import { CALCULATORS } from "@/lib/calculators"
 
 export async function generateMetadata({
   params,
@@ -128,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   return {
     title: dictionary.calculators.allCalculators,
@@ -149,16 +42,16 @@ export async function generateMetadata({
 export default async function CalculadorasPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params
   const dictionary = await getDictionary(locale)
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   // Agrupar calculadoras por categoría
-  const categorias = Array.from(new Set(calculadoras.map((c) => c.categoryKey)))
+  const categorias = Array.from(new Set(CALCULATORS.map((c) => c.category)))
 
   // Preparar items para el schema de ItemList
-  const itemListItems = calculadoras.map((calc) => ({
+  const itemListItems = CALCULATORS.map((calc) => ({
     name: String(dictionary.calculators[calc.titleKey as keyof typeof dictionary.calculators]),
     description: String(dictionary.calculators[calc.descriptionKey as keyof typeof dictionary.calculators]),
-    url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${calc.id}`,
+    url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${calc.slug}`,
   }))
 
   return (
@@ -166,8 +59,8 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
       {/* Structured Data for SEO */}
       <BreadcrumbSchema
         items={[
-          { name: "Inicio", url: `https://calcula-facil-app.vercel.app${baseUrl}` },
-          { name: "Calculadoras", url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
+          { name: dictionary.calculators.breadcrumbHome, url: `https://calcula-facil-app.vercel.app${baseUrl}` },
+          { name: dictionary.calculators.breadcrumbCalculators, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
         ]}
       />
       <ItemListSchema
@@ -203,12 +96,12 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
 
               {/* Title */}
               <h1 className="mb-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Todas las Calculadoras
+                {dictionary.calculators.allTitle}
               </h1>
 
               {/* Subtitle */}
               <p className="mx-auto max-w-2xl text-base text-muted-foreground">
-                Catálogo completo de herramientas gratuitas
+                {dictionary.calculators.allSubtitle}
               </p>
             </div>
           </div>
@@ -216,7 +109,7 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
 
         {/* Calculadoras por categoría */}
         {categorias.map((categoria) => {
-          const calcPorCategoria = calculadoras.filter((c) => c.categoryKey === categoria)
+          const calcPorCategoria = CALCULATORS.filter((c) => c.category === categoria)
           const categoryName =
             dictionary.calculators.categories[categoria as keyof typeof dictionary.calculators.categories]
 
@@ -229,7 +122,7 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
                   const IconComponent = calc.icon
                   return (
                     <Card
-                      key={calc.id}
+                      key={calc.slug}
                       className="group transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
                     >
                       <CardHeader>
@@ -245,7 +138,7 @@ export default async function CalculadorasPage({ params }: { params: Promise<{ l
                       </CardHeader>
                       <CardContent>
                         <Button asChild variant="ghost" className="w-full justify-start group-hover:text-primary">
-                          <Link href={`${baseUrl}/calculadoras/${calc.id}`}>
+                          <Link href={`${baseUrl}/calculadoras/${calc.slug}`}>
                             {dictionary.calculators.useCalculator}
                           </Link>
                         </Button>

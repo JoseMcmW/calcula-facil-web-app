@@ -3,6 +3,7 @@
  * /noticias/business, /noticias/health, etc.
  */
 
+import { localePrefix } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import type { Dictionary } from "@/types/dictionary"
@@ -42,7 +43,7 @@ export async function generateMetadata({
   }
 
   const cat = CATEGORIAS[categoria as NoticiaCategoria]
-  const baseUrl = locale === "es" ? "" : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   const title = `${cat.nombre[locale]} | Noticias | CalculaFácil`
   const description = cat.descripcion[locale]

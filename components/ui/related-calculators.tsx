@@ -1,3 +1,4 @@
+import { localePrefix } from "@/lib/locale-path"
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Calculator, ArrowRight } from 'lucide-react'
@@ -19,7 +20,7 @@ interface RelatedCalculatorsProps {
  * Grid of related calculator links
  */
 export function RelatedCalculators({ calculators, locale }: RelatedCalculatorsProps) {
-  const baseUrl = locale === 'es' ? '' : `/${locale}`
+  const baseUrl = localePrefix(locale)
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

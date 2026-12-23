@@ -5,6 +5,7 @@
 
 "use client"
 
+import { useNow } from "@/hooks/use-now"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { CryptoAsset } from "@/lib/mercados/types"
 import { formatCurrency, formatPercent, formatLargeNumber } from "@/lib/mercados/types"
@@ -23,6 +24,7 @@ interface CryptoWidgetProps {
 }
 
 export function CryptoWidget({ assets, title = "Criptomonedas", loading = false, isLoading, locale = "es", translations }: CryptoWidgetProps) {
+  const now = useNow()
   const displayLoading = loading || isLoading
   if (displayLoading) {
     return (
@@ -132,8 +134,9 @@ export function CryptoWidget({ assets, title = "Criptomonedas", loading = false,
         <div className="mt-4 text-xs text-muted-foreground text-center">
           {assets[0]?.lastUpdate
             ? (() => {
-                const minutes = Math.floor(
-                  (Date.now() - new Date(assets[0].lastUpdate).getTime()) / 60000
+                const minutes = Math.max(
+                  0,
+                  Math.floor((now - new Date(assets[0].lastUpdate).getTime()) / 60000)
                 )
                 if (minutes === 0) {
                   return translations?.updated?.now || "Actualizado ahora"
