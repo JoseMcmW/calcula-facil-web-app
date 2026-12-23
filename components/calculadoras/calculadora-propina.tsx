@@ -5,6 +5,7 @@
  * Calcula propina y división de cuenta entre personas
  */
 
+import { tip } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -65,12 +66,13 @@ export function CalculadoraPropina({ dictionary }: Props) {
 
     if (isNaN(cuentaNum) || isNaN(propinaNum) || isNaN(personasNum) || personasNum <= 0) return
 
-    const propina = (cuentaNum * propinaNum) / 100
-    const total = cuentaNum + propina
-    const porPersona = total / personasNum
-    const propinaPersona = propina / personasNum
-
-    setResultado({ propina, total, porPersona, propinaPersona })
+    const result = tip(cuentaNum, propinaNum, personasNum)
+    setResultado({
+      propina: result.tip,
+      total: result.total,
+      porPersona: result.perPerson,
+      propinaPersona: result.tipPerPerson,
+    })
   }
 
   // Propinas predefinidas

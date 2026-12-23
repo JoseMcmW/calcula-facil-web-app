@@ -6,6 +6,7 @@
  * Muestra gráfico de crecimiento a lo largo del tiempo
  */
 
+import { compoundInterest } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -53,21 +54,16 @@ export function CalculadoraInteresCompuesto({ dictionary }: Props) {
   // Calcular interés compuesto: M = C * (1 + r)^t
   const calcular = () => {
     const capitalNum = Number.parseFloat(capital)
-    const tasaNum = Number.parseFloat(tasa) / 100 // Convertir porcentaje a decimal
+    const tasaNum = Number.parseFloat(tasa)
     const tiempoNum = Number.parseInt(tiempo)
 
     if (!isNaN(capitalNum) && !isNaN(tasaNum) && !isNaN(tiempoNum) && tiempoNum > 0) {
-      const montoFinal = capitalNum * Math.pow(1 + tasaNum, tiempoNum)
-      const ganancia = montoFinal - capitalNum
-
-      // Crear desglose año por año
-      const desglose = []
-      for (let i = 0; i <= tiempoNum; i++) {
-        const monto = capitalNum * Math.pow(1 + tasaNum, i)
-        desglose.push({ año: i, monto })
-      }
-
-      setResultado({ montoFinal, ganancia, desglose })
+      const { total, gain, breakdown } = compoundInterest(capitalNum, tasaNum, tiempoNum)
+      setResultado({
+        montoFinal: total,
+        ganancia: gain,
+        desglose: breakdown.map(({ year, amount }) => ({ año: year, monto: amount })),
+      })
     } else {
       setResultado(null)
     }

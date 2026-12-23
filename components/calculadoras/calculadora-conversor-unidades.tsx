@@ -5,6 +5,7 @@
  * Convierte entre diferentes unidades de medida
  */
 
+import { convertByFactor, convertTemperature, type TemperatureUnit } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -163,44 +164,15 @@ export function CalculadoraConversorUnidades({ dictionary }: Props) {
       convertirTemperatura(valorNum)
     } else {
       const categoria = conversionesBase[categoriaActual] as Record<string, { factor: number }>
-      const valorBase = valorNum / categoria[unidadOrigen].factor
-      const valorConvertido = valorBase * categoria[unidadDestino].factor
+      const valorConvertido = convertByFactor(valorNum, categoria[unidadOrigen].factor, categoria[unidadDestino].factor)
       setResultado(valorConvertido.toFixed(4))
     }
   }
 
   // Convertir temperatura (fórmulas especiales)
   const convertirTemperatura = (valorNum: number) => {
-    let celsius = 0
-
-    // Convertir a Celsius primero
-    switch (unidadOrigen) {
-      case "celsius":
-        celsius = valorNum
-        break
-      case "fahrenheit":
-        celsius = ((valorNum - 32) * 5) / 9
-        break
-      case "kelvin":
-        celsius = valorNum - 273.15
-        break
-    }
-
-    // Convertir de Celsius a unidad destino
-    let resultado = 0
-    switch (unidadDestino) {
-      case "celsius":
-        resultado = celsius
-        break
-      case "fahrenheit":
-        resultado = (celsius * 9) / 5 + 32
-        break
-      case "kelvin":
-        resultado = celsius + 273.15
-        break
-    }
-
-    setResultado(resultado.toFixed(2))
+    const convertido = convertTemperature(valorNum, unidadOrigen as TemperatureUnit, unidadDestino as TemperatureUnit)
+    setResultado(convertido.toFixed(2))
   }
 
   // Actualizar unidades al cambiar categoría

@@ -5,6 +5,7 @@
  * Convierte entre diferentes unidades de velocidad
  */
 
+import { convertSpeed, SPEED_IN_MS, type SpeedUnit } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -16,15 +17,7 @@ interface Props {
   dictionary?: Dictionary
 }
 
-// Conversiones a m/s (metros por segundo) como base
-const unidadesVelocidadBase: Record<string, { factor: number }> = {
-  "m/s": { factor: 1 },
-  "km/h": { factor: 0.277778 },
-  mph: { factor: 0.44704 },
-  "ft/s": { factor: 0.3048 },
-  nudos: { factor: 0.514444 },
-  mach: { factor: 343 },
-}
+const UNIDADES = Object.keys(SPEED_IN_MS) as SpeedUnit[]
 
 export function CalculadoraVelocidad({ dictionary }: Props) {
   const [valor, setValor] = useState("")
@@ -78,17 +71,12 @@ export function CalculadoraVelocidad({ dictionary }: Props) {
       return
     }
 
-    // Convertir a m/s primero
-    const valorEnMS = valorNum * unidadesVelocidadBase[unidadOrigen].factor
-
-    // Convertir a todas las unidades
     const resultados: Record<string, string> = {}
-    Object.entries(unidadesVelocidadBase).forEach(([unidad, info]) => {
+    for (const unidad of UNIDADES) {
       if (unidad !== unidadOrigen) {
-        const valorConvertido = valorEnMS / info.factor
-        resultados[unidad] = valorConvertido.toFixed(2)
+        resultados[unidad] = convertSpeed(valorNum, unidadOrigen as SpeedUnit, unidad).toFixed(2)
       }
-    })
+    }
 
     setConversiones(resultados)
   }
@@ -129,7 +117,7 @@ export function CalculadoraVelocidad({ dictionary }: Props) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {Object.keys(unidadesVelocidadBase).map((unidad) => (
+                {UNIDADES.map((unidad) => (
                   <SelectItem key={unidad} value={unidad}>
                     {obtenerNombreUnidad(unidad)}
                   </SelectItem>

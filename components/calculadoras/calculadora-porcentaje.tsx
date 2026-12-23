@@ -8,6 +8,7 @@
  * - Aumentar/disminuir Y en X%
  */
 
+import { decreaseBy, increaseBy, percentageOfValue, percentOf } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -53,7 +54,7 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
     // Solo mostrar error si hay valores pero son inválidos
     if (calc1.x && calc1.y) {
       if (!isNaN(x) && !isNaN(y) && y !== 0) {
-        const resultado = ((x / y) * 100).toFixed(2)
+        const resultado = percentOf(x, y).toFixed(2)
         setCalc1({ ...calc1, resultado: `${resultado}%` })
       } else {
         setCalc1({ ...calc1, resultado: "Error" })
@@ -72,7 +73,7 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
     // Solo mostrar error si hay valores pero son inválidos
     if (calc2.porcentaje && calc2.de) {
       if (!isNaN(porcentaje) && !isNaN(de)) {
-        const resultado = ((porcentaje / 100) * de).toFixed(2)
+        const resultado = percentageOfValue(porcentaje, de).toFixed(2)
         setCalc2({ ...calc2, resultado })
       } else {
         setCalc2({ ...calc2, resultado: "Error" })
@@ -91,8 +92,8 @@ export function CalculadoraPorcentaje({ dictionary }: CalculadoraPorcentajeProps
     // Solo mostrar error si hay valores pero son inválidos
     if (calc3.valor && calc3.porcentaje) {
       if (!isNaN(valor) && !isNaN(porcentaje)) {
-        const aumento = (valor * (1 + porcentaje / 100)).toFixed(2)
-        const disminucion = (valor * (1 - porcentaje / 100)).toFixed(2)
+        const aumento = increaseBy(valor, porcentaje).toFixed(2)
+        const disminucion = decreaseBy(valor, porcentaje).toFixed(2)
         setCalc3({ ...calc3, aumento, disminucion })
       } else {
         setCalc3({ ...calc3, aumento: "Error", disminucion: "Error" })

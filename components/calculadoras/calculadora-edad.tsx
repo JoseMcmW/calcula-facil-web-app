@@ -5,6 +5,7 @@
  * Calcula la edad exacta en años, meses, días y más detalles
  */
 
+import { age } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -56,48 +57,15 @@ export function CalculadoraEdad({ dictionary }: Props) {
   const calcularEdad = () => {
     if (!fechaNacimiento) return
 
-    const nacimiento = new Date(fechaNacimiento)
-    const hoy = new Date()
-
-    // Calcular años
-    let años = hoy.getFullYear() - nacimiento.getFullYear()
-    let meses = hoy.getMonth() - nacimiento.getMonth()
-    let dias = hoy.getDate() - nacimiento.getDate()
-
-    // Ajustar si los días son negativos
-    if (dias < 0) {
-      meses--
-      const ultimoDiaMesAnterior = new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate()
-      dias += ultimoDiaMesAnterior
-    }
-
-    // Ajustar si los meses son negativos
-    if (meses < 0) {
-      años--
-      meses += 12
-    }
-
-    // Calcular totales
-    const diffTiempo = hoy.getTime() - nacimiento.getTime()
-    const totalDias = Math.floor(diffTiempo / (1000 * 60 * 60 * 24))
-    const totalHoras = Math.floor(diffTiempo / (1000 * 60 * 60))
-    const totalMinutos = Math.floor(diffTiempo / (1000 * 60))
-
-    // Calcular próximo cumpleaños
-    let proximoCumple = new Date(hoy.getFullYear(), nacimiento.getMonth(), nacimiento.getDate())
-    if (proximoCumple < hoy) {
-      proximoCumple = new Date(hoy.getFullYear() + 1, nacimiento.getMonth(), nacimiento.getDate())
-    }
-    const proximoCumpleaños = Math.ceil((proximoCumple.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24))
-
+    const result = age(fechaNacimiento)
     setResultado({
-      años,
-      meses,
-      dias,
-      totalDias,
-      totalHoras,
-      totalMinutos,
-      proximoCumpleaños,
+      años: result.years,
+      meses: result.months,
+      dias: result.days,
+      totalDias: result.totalDays,
+      totalHoras: result.totalHours,
+      totalMinutos: result.totalMinutes,
+      proximoCumpleaños: result.daysToBirthday,
     })
   }
 

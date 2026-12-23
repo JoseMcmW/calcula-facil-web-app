@@ -5,6 +5,7 @@
  * Calcula cuotas mensuales y tabla de amortización
  */
 
+import { loan } from "@/lib/calculations"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -78,39 +79,18 @@ export function CalculadoraPrestamo({ dictionary }: Props) {
 
     if (isNaN(montoNum) || isNaN(tasaNum) || isNaN(plazoNum) || plazoNum <= 0) return
 
-    // Tasa mensual
-    const tasaMensual = tasaNum / 100 / 12
-
-    // Cuota mensual usando fórmula de préstamo
-    const cuotaMensual =
-      (montoNum * (tasaMensual * Math.pow(1 + tasaMensual, plazoNum))) / (Math.pow(1 + tasaMensual, plazoNum) - 1)
-
-    // Generar tabla de amortización
-    const tabla: Cuota[] = []
-    let saldoPendiente = montoNum
-
-    for (let mes = 1; mes <= plazoNum; mes++) {
-      const interesMes = saldoPendiente * tasaMensual
-      const capitalMes = cuotaMensual - interesMes
-      saldoPendiente -= capitalMes
-
-      tabla.push({
-        mes,
-        cuota: cuotaMensual,
-        interes: interesMes,
-        capital: capitalMes,
-        saldo: Math.max(0, saldoPendiente), // Evitar negativos por redondeo
-      })
-    }
-
-    const totalPagado = cuotaMensual * plazoNum
-    const totalInteres = totalPagado - montoNum
-
+    const { payment, totalPaid, totalInterest, schedule } = loan(montoNum, tasaNum, plazoNum)
     setResultado({
-      cuotaMensual,
-      totalPagado,
-      totalInteres,
-      tablaMortizacion: tabla,
+      cuotaMensual: payment,
+      totalPagado: totalPaid,
+      totalInteres: totalInterest,
+      tablaMortizacion: schedule.map((row) => ({
+        mes: row.month,
+        cuota: row.payment,
+        interes: row.interest,
+        capital: row.principal,
+        saldo: row.balance,
+      })),
     })
   }
 
