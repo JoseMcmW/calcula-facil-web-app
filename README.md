@@ -1,14 +1,12 @@
 # CalculaFácil - Calculadoras Online Gratuitas
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://calculadorafacilonline.com)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com)
 [![Built with Next.js](https://img.shields.io/badge/Built%20with-Next.js%2016-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.1+-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
 
 ## 🎯 Descripción
 
 **CalculaFácil** es una plataforma web multilingüe de calculadoras online gratuitas con 12 herramientas de cálculo precisas y fáciles de usar. Optimizada para SEO con arquitectura moderna en Next.js 16, TypeScript y Tailwind CSS.
-
-**URL:** https://calculadorafacilonline.com
 
 ### 🌍 Idiomas Soportados
 
@@ -39,7 +37,7 @@
 
 ### 📝 Contenido Educativo
 
-- ✅ **800-1500 palabras** de contenido original por calculadora
+- ✅ **Contenido original** (cientos de palabras) por calculadora
 - ✅ **Formato MDX** - Contenido estructurado con ejemplos prácticos
 - ✅ **Multilingüe** - Contenido traducido a 5 idiomas
 - ✅ **SEO optimizado** - Headings, FAQs, ejemplos contextuales
@@ -52,8 +50,7 @@
 - ✅ **Google Analytics 4** - Rastreo de usuarios y comportamiento
 - ✅ **Google AdSense Ready** - Espacios optimizados para monetización
 - ✅ **Responsive Design** - Mobile-first, optimizado para todos los dispositivos
-- ✅ **Performance** - Lighthouse Score 90+, optimizado con Turbopack
-- ✅ **Accesibilidad** - WCAG 2.1 AA compliant
+- ✅ **Accesibilidad** - Sin errores en las comprobaciones automáticas WCAG 2.1 A/AA de axe (ver [Calidad medida](#-calidad-medida))
 - ✅ **Tema Oscuro/Claro** - Soporte automático para modo oscuro
 
 ---
@@ -64,7 +61,7 @@
 
 - **Next.js 16** - React framework con App Router, SSR/SSG
 - **React 19** - Componentes UI modernas
-- **TypeScript 5.1+** - Type safety completo
+- **TypeScript 5.9** - Type safety completo
 - **Tailwind CSS 4** - Estilos utilitarios
 - **shadcn/ui** - Componentes reutilizables y accesibles
 - **MDX** - Contenido educativo con componentes interactivos
@@ -87,14 +84,14 @@
 
 ### Requisitos
 
-- Node.js 18.17+ (recomendado 20+)
-- pnpm (recomendado) o npm
+- Node.js 20.9+
+- pnpm
 
 ### Pasos
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/tu-usuario/calcula-facil-web-app.git
+git clone https://github.com/JoseMcmW/calcula-facil-web-app.git
 cd calcula-facil-web-app
 
 # Instalar dependencias
@@ -130,6 +127,12 @@ UNIRATE_API_KEY=your_api_key
 
 # Gemini AI (para OCR del Bill Splitter)
 GEMINI_API_KEY=your_gemini_api_key
+
+# Noticias y mercados (opcionales)
+NEWSDATA_API_KEY=your_api_key
+ALPHA_VANTAGE_API_KEY=your_api_key
+FRED_API_KEY=your_api_key
+EXCHANGE_RATE_API_KEY=your_api_key
 
 # Google Site Verification
 GOOGLE_SITE_VERIFICATION=your_verification_code
@@ -216,6 +219,9 @@ pnpm test:debug
 - ✅ Calculadora de Porcentaje
 - ✅ Conversor de Divisas
 - ✅ Homepage
+- ✅ Validaciones y límite de peticiones de `/api/analyze-receipt`
+
+La API de análisis de facturas admite JPG, PNG, WebP o HEIC de hasta 3 MB y 10 peticiones por hora por IP. El contador vive en memoria de cada instancia, así que en serverless es un freno básico, no un límite global.
 
 ---
 
@@ -237,11 +243,9 @@ pnpm test:debug
 ### Verificación:
 
 ```bash
-# Sitemap
-curl https://calculadorafacilonline.com/sitemap.xml
-
-# Robots.txt
-curl https://calculadorafacilonline.com/robots.txt
+# Con `pnpm build && pnpm start` en marcha
+curl http://localhost:3000/sitemap.xml
+curl http://localhost:3000/robots.txt
 ```
 
 **Herramientas:**
@@ -268,16 +272,18 @@ Este proyecto está bajo licencia MIT.
 
 ---
 
-## 📈 Estadísticas
+## 📈 Calidad medida
 
-| Métrica | Valor |
-|---------|-------|
-| Calculadoras | 12 |
-| Idiomas | 5 (es, en, pt, fr, it) |
-| URLs en Sitemap | 95+ |
-| Lighthouse Performance | 90+ |
-| Lighthouse SEO | 100 |
-| Lighthouse Accessibility | 100 |
+Medido el 23-12-2026 con Lighthouse 13 sobre un build de producción local, en 7 páginas (inicio, listado, IMC, conversor, divisor de cuenta, mercados y noticias). Las cifras varían entre ejecuciones y con el entorno.
+
+| Lighthouse | Móvil | Escritorio |
+|---------|-------|-------|
+| Performance | 46–82 | 65–100 |
+| Accesibilidad | 98–100 | 98–100 |
+| SEO | 100 | 100 |
+| Buenas prácticas | 73 | 73 |
+
+Accesibilidad: axe (reglas WCAG 2.1 A y AA) no reporta errores en 12 páginas en español, en tema claro y oscuro. Las pruebas automáticas cubren solo parte de WCAG y no se ha hecho auditoría manual.
 
 ---
 

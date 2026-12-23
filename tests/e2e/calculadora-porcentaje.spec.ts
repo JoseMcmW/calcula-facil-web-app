@@ -10,7 +10,7 @@ test.describe("Calculadora de Porcentaje", () => {
   })
 
   test("debe cargar la calculadora de porcentaje", async ({ page }) => {
-    await expect(page.getByRole("heading", { name: /Calculadora de Porcentaje/i })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /Calculadora de Porcentaje/i, level: 1 })).toBeVisible()
   })
 
   test("debe tener tres tabs disponibles", async ({ page }) => {
@@ -63,16 +63,16 @@ test.describe("Calculadora de Porcentaje", () => {
     await page.getByLabel(/Porcentaje/i).fill("10")
     await page.getByLabel(/Porcentaje/i).blur()
 
-    await expect(page.getByText(/Aumento:/i)).toBeVisible()
+    await expect(page.getByText("Aumento:", { exact: true })).toBeVisible()
     await expect(page.locator("text=/110/").first()).toBeVisible()
-    await expect(page.getByText(/Disminución:/i)).toBeVisible()
+    await expect(page.getByText("Disminución:", { exact: true })).toBeVisible()
     // Use first() to avoid multiple matches
     await expect(page.locator("text=/90/").first()).toBeVisible()
   })
 
   test("debe ser responsive en tablet", async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 })
-    await expect(page.getByRole("heading", { name: /Calculadora de Porcentaje/i })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /Calculadora de Porcentaje/i, level: 1 })).toBeVisible()
     await expect(page.getByRole("tab", { name: /X de Y/i })).toBeVisible()
   })
 })

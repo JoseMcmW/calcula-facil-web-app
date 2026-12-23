@@ -300,7 +300,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://fred.stlouisfed.org"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     FRED (Federal Reserve Economic Data)
                   </a>
@@ -313,7 +313,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://fred.stlouisfed.org"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     FRED (Federal Reserve Economic Data)
                   </a>
@@ -322,7 +322,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://fred.stlouisfed.org/docs/api/terms_of_use.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     FRED API Terms of Use
                   </a>
@@ -336,7 +336,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://fred.stlouisfed.org"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     FRED (Federal Reserve Economic Data)
                   </a>
@@ -345,7 +345,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://fred.stlouisfed.org/docs/api/terms_of_use.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     FRED API Terms of Use
                   </a>
@@ -375,7 +375,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://www.alphavantage.co"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     Alpha Vantage API
                   </a>
@@ -389,7 +389,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://www.alphavantage.co"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     Alpha Vantage API
                   </a>
@@ -403,7 +403,7 @@ export function MercadosClient({ locale, translations }: MercadosClientProps) {
                     href="https://www.alphavantage.co"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:underline"
+                    className="text-blue-600 dark:text-blue-400 underline"
                   >
                     Alpha Vantage API
                   </a>

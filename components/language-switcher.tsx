@@ -53,10 +53,12 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   }
 
   const currentLanguage = languages.find((lang) => lang.code === currentLocale)
+  // En móvil el botón solo muestra un icono, así que necesita nombre accesible
+  const ariaLabel = `Idioma / Language: ${currentLanguage?.name}`
 
   if (!mounted) {
     return (
-      <Button variant="ghost" size="sm" className="gap-2" disabled>
+      <Button variant="ghost" size="sm" className="gap-2" aria-label={ariaLabel} disabled>
         <Globe className="h-4 w-4" />
         <span className="hidden sm:inline text-xs font-medium">{currentLanguage?.flag}</span>
       </Button>
@@ -66,7 +68,7 @@ export function LanguageSwitcher({ currentLocale }: LanguageSwitcherProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="gap-2">
+        <Button variant="ghost" size="sm" className="gap-2" aria-label={ariaLabel}>
           <Globe className="h-4 w-4" />
           <span className="hidden sm:inline text-xs font-medium">{currentLanguage?.flag}</span>
         </Button>

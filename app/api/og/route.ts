@@ -185,7 +185,7 @@ export async function GET(request: Request) {
                   fontWeight: "600",
                 },
               },
-              "calculafacil.com"
+              "CalculaFácil"
             )
           )
         )

@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         error: "Parámetros inválidos",
-        details: validationResult.error.errors.map((err) => ({
+        details: validationResult.error.issues.map((err) => ({
           field: err.path.join("."),
           message: err.message,
         })),
