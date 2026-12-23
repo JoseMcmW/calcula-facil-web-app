@@ -17,7 +17,7 @@ test.describe("Navegación del Sitio", () => {
 
     // Volver al inicio
     await page.getByRole("link", { name: /Inicio/i }).click()
-    await expect(page).toHaveURL("/")
+    await expect(page).toHaveURL(/\/es$/)
   })
 
   test("debe navegar a calculadora específica desde home", async ({ page }) => {

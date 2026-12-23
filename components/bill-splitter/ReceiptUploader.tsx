@@ -5,6 +5,7 @@ import { Upload, Loader2, Camera, Sparkles, Smartphone, X, Video } from 'lucide-
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import type { Receipt } from '@/types/bill-splitter';
+import { MAX_RECEIPT_BYTES } from '@/lib/receipt-limits';
 import type { Dictionary } from '@/types/dictionary';
 
 // Tipo para el resultado del escaneo OCR
@@ -223,6 +224,11 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
   const handleFileSelect = (file: File) => {
     if (!file.type.startsWith('image/')) {
       alert(dictionary?.billSplitter?.receiptUploader?.pleaseSelectImage || 'Por favor selecciona una imagen');
+      return;
+    }
+
+    if (file.size > MAX_RECEIPT_BYTES) {
+      alert(dictionary?.billSplitter?.receiptUploader?.imageTooLarge || 'La imagen supera el máximo de 3 MB');
       return;
     }
 
@@ -448,7 +454,7 @@ export default function ReceiptUploader({ onScan, isScanning, mode, dictionary }
                         {dictionary?.billSplitter?.receiptUploader?.dragOrClick || 'Arrastra una imagen o haz click para seleccionar'}
                       </p>
                       <p className="text-sm text-muted-foreground mt-1">
-                        {dictionary?.billSplitter?.receiptUploader?.fileTypes || 'PNG, JPG hasta 10MB'}
+                        {dictionary?.billSplitter?.receiptUploader?.fileTypes || 'PNG, JPG hasta 3MB'}
                       </p>
                     </div>
                   </>

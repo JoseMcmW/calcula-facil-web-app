@@ -28,8 +28,8 @@ export function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "CalculaFácil",
-    "url": "https://calculadorafacilonline.com",
-    "logo": "https://calculadorafacilonline.com/icon.svg",
+    "url": "https://calcula-facil-app.vercel.app",
+    "logo": "https://calcula-facil-app.vercel.app/icon.svg",
     "description": "Herramientas de cálculo gratuitas para matemáticas, finanzas, conversiones y más.",
     "sameAs": [
       // Add social media profiles when available
@@ -50,12 +50,12 @@ export function WebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "CalculaFácil",
-    "url": "https://calculadorafacilonline.com",
+    "url": "https://calcula-facil-app.vercel.app",
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "https://calculadorafacilonline.com/calculadoras?q={search_term_string}",
+        "urlTemplate": "https://calcula-facil-app.vercel.app/calculadoras?q={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },

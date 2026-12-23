@@ -74,6 +74,6 @@ export const config = {
      * - favicon.ico (archivo favicon)
      * - archivos de la carpeta public (png, jpg, svg, txt, etc)
      */
-    "/((?!_next/static|_next/image|api|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg|.*\\.txt).*)",
+    "/((?!_next/static|_next/image|api|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg|.*\\.txt|.*\\.xml).*)",
   ],
 }

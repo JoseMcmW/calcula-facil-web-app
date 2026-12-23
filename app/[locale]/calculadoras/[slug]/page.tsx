@@ -117,7 +117,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ] as string
 
   const baseUrl = locale === "es" ? "" : `/${locale}`
-  const canonicalUrl = `https://calculadorafacilonline.com${baseUrl}/calculadoras/${slug}`
+  const canonicalUrl = `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}`
 
   return {
     title: titulo,
@@ -125,11 +125,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        es: `https://calculadorafacilonline.com/calculadoras/${slug}`,
-        en: `https://calculadorafacilonline.com/en/calculadoras/${slug}`,
-        pt: `https://calculadorafacilonline.com/pt/calculadoras/${slug}`,
-        fr: `https://calculadorafacilonline.com/fr/calculadoras/${slug}`,
-        it: `https://calculadorafacilonline.com/it/calculadoras/${slug}`,
+        es: `https://calcula-facil-app.vercel.app/calculadoras/${slug}`,
+        en: `https://calcula-facil-app.vercel.app/en/calculadoras/${slug}`,
+        pt: `https://calcula-facil-app.vercel.app/pt/calculadoras/${slug}`,
+        fr: `https://calcula-facil-app.vercel.app/fr/calculadoras/${slug}`,
+        it: `https://calcula-facil-app.vercel.app/it/calculadoras/${slug}`,
       },
     },
     openGraph: {
@@ -196,13 +196,13 @@ export default async function CalculadoraPage({ params }: Props) {
       <CalculatorSchema
         name={titulo}
         description={descripcion}
-        url={`https://calculadorafacilonline.com${baseUrl}/calculadoras/${slug}`}
+        url={`https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}`}
       />
       <BreadcrumbSchema
         items={[
-          { name: "Inicio", url: `https://calculadorafacilonline.com${baseUrl}` },
-          { name: "Calculadoras", url: `https://calculadorafacilonline.com${baseUrl}/calculadoras` },
-          { name: titulo, url: `https://calculadorafacilonline.com${baseUrl}/calculadoras/${slug}` },
+          { name: "Inicio", url: `https://calcula-facil-app.vercel.app${baseUrl}` },
+          { name: "Calculadoras", url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras` },
+          { name: titulo, url: `https://calcula-facil-app.vercel.app${baseUrl}/calculadoras/${slug}` },
         ]}
       />
 

@@ -29,13 +29,13 @@ export async function generateMetadata({
     title: dictionary.hero.title,
     description: dictionary.hero.description,
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}`,
       languages: {
-        es: `https://calculadorafacilonline.com`,
-        en: `https://calculadorafacilonline.com/en`,
-        pt: `https://calculadorafacilonline.com/pt`,
-        fr: `https://calculadorafacilonline.com/fr`,
-        it: `https://calculadorafacilonline.com/it`,
+        es: `https://calcula-facil-app.vercel.app`,
+        en: `https://calcula-facil-app.vercel.app/en`,
+        pt: `https://calcula-facil-app.vercel.app/pt`,
+        fr: `https://calcula-facil-app.vercel.app/fr`,
+        it: `https://calcula-facil-app.vercel.app/it`,
       },
     },
   }

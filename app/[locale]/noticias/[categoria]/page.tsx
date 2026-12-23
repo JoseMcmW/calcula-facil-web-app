@@ -51,13 +51,13 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `https://calculadorafacilonline.com${baseUrl}/noticias/${categoria}`,
+      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/noticias/${categoria}`,
       languages: {
-        es: `https://calculadorafacilonline.com/noticias/${categoria}`,
-        en: `https://calculadorafacilonline.com/en/noticias/${categoria}`,
-        pt: `https://calculadorafacilonline.com/pt/noticias/${categoria}`,
-        fr: `https://calculadorafacilonline.com/fr/noticias/${categoria}`,
-        it: `https://calculadorafacilonline.com/it/noticias/${categoria}`,
+        es: `https://calcula-facil-app.vercel.app/noticias/${categoria}`,
+        en: `https://calcula-facil-app.vercel.app/en/noticias/${categoria}`,
+        pt: `https://calcula-facil-app.vercel.app/pt/noticias/${categoria}`,
+        fr: `https://calcula-facil-app.vercel.app/fr/noticias/${categoria}`,
+        it: `https://calcula-facil-app.vercel.app/it/noticias/${categoria}`,
       },
     },
     openGraph: {
@@ -65,7 +65,7 @@ export async function generateMetadata({
       description,
       type: "website",
       locale: locale,
-      url: `https://calculadorafacilonline.com${baseUrl}/noticias/${categoria}`,
+      url: `https://calcula-facil-app.vercel.app${baseUrl}/noticias/${categoria}`,
     },
   }
 }

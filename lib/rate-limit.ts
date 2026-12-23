@@ -82,7 +82,7 @@ export function rateLimit(request: Request, config: RateLimitConfig) {
  * Get client IP address from request headers
  * Works with Vercel and other proxies
  */
-function getClientIp(request: Request): string | null {
+export function getClientIp(request: Request): string | null {
   const forwardedFor = request.headers.get("x-forwarded-for")
   if (forwardedFor) {
     // Take the first IP if there are multiple

@@ -10,7 +10,7 @@ test.describe("Calculadora de IMC", () => {
   })
 
   test("debe cargar la calculadora de IMC", async ({ page }) => {
-    await expect(page.getByRole("heading", { name: /Calculadora de IMC/i })).toBeVisible()
+    await expect(page.getByRole("heading", { name: /Calculadora de IMC/i, level: 1 })).toBeVisible()
     await expect(page.getByLabel(/Peso \(kg\)/i)).toBeVisible()
     await expect(page.getByLabel(/Altura \(cm\)/i)).toBeVisible()
   })
@@ -43,7 +43,7 @@ test.describe("Calculadora de IMC", () => {
     await page.getByRole("button", { name: /Calcular IMC/i }).click()
 
     await expect(page.getByText(/Tabla de referencia:/i)).toBeVisible()
-    await expect(page.getByText(/Bajo peso/i)).toBeVisible()
+    await expect(page.getByRole("cell", { name: "Bajo peso" })).toBeVisible()
   })
 
   test("debe limpiar los campos correctamente", async ({ page }) => {

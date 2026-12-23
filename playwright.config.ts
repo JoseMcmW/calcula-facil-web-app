@@ -15,6 +15,8 @@ export default defineConfig({
   reporter: process.env.CI ? "html" : "list",
   use: {
     baseURL: "http://localhost:3000",
+    // La app redirige según el idioma del navegador y los tests están en español
+    locale: "es-ES",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -22,12 +24,12 @@ export default defineConfig({
   projects: process.env.CI
     ? [
         // CI: Chromium + Mobile Chrome (más usado)
-        { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-        { name: "Mobile Chrome", use: { ...devices["Pixel 5"] } },
+        { name: "chromium", use: { ...devices["Desktop Chrome"], locale: "es-ES" } },
+        { name: "Mobile Chrome", use: { ...devices["Pixel 5"], locale: "es-ES" } },
       ]
     : [
         // Local: Solo Chromium para velocidad
-        { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+        { name: "chromium", use: { ...devices["Desktop Chrome"], locale: "es-ES" } },
       ],
 
   webServer: {

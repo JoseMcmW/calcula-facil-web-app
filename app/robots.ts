@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/admin/', '/_next/'],
       },
     ],
-    sitemap: 'https://calculadorafacilonline.com/sitemap.xml',
+    sitemap: 'https://calcula-facil-app.vercel.app/sitemap.xml',
   }
 }
 
