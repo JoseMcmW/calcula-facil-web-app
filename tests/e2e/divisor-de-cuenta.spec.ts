@@ -18,6 +18,7 @@ async function dragItemToPerson(page: Page) {
   const item = page.getByText("Pizza", { exact: true })
   const target = page.getByText("Arrastra items aquí")
   await item.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400) // termina la animación de entrada
   const from = (await item.boundingBox())!
   await page.mouse.move(from.x + 5, from.y + 5)
   await page.mouse.down()
@@ -39,7 +40,7 @@ test.describe("Divisor de cuenta", () => {
     await expect(page.getByText("$12,50").or(page.getByText("$12.50")).first()).toBeVisible()
 
     await page.reload()
-    await expect(page.getByRole("heading", { name: "Ana" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Ana", exact: true })).toBeVisible()
   })
 
   test("el enlace compartido abre directamente el resumen", async ({ page }) => {
@@ -51,7 +52,7 @@ test.describe("Divisor de cuenta", () => {
     const share = encodeURIComponent(Buffer.from(JSON.stringify(data)).toString("base64"))
     await page.goto(`/es/calculadoras/divisor-de-cuenta?share=${share}`)
     await expect(page.getByText("Tabla de Deudas")).toBeVisible()
-    await expect(page.getByRole("heading", { name: "Luis" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Luis", exact: true })).toBeVisible()
   })
 
   test("limpiar todo vuelve a la pantalla inicial", async ({ page }) => {
