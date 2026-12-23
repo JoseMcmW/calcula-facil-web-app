@@ -167,7 +167,6 @@ Ahora analiza la factura:`;
       parsedData = JSON.parse(jsonText);
     } catch (parseError) {
       console.error('❌ Error parseando JSON:', parseError);
-      console.error('Texto recibido:', jsonText);
       
       return NextResponse.json(
         { 
