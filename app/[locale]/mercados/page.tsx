@@ -10,7 +10,7 @@
  * - Commodities (oro, petróleo, etc.)
  */
 
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import { getDictionary } from "@/lib/getDictionary"
@@ -34,16 +34,7 @@ export async function generateMetadata({
   return {
     title: metadata.title,
     description: metadata.description,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/mercados`,
-      languages: {
-        es: "https://calcula-facil-app.vercel.app/mercados",
-        en: "https://calcula-facil-app.vercel.app/en/mercados",
-        pt: "https://calcula-facil-app.vercel.app/pt/mercados",
-        fr: "https://calcula-facil-app.vercel.app/fr/mercados",
-        it: "https://calcula-facil-app.vercel.app/it/mercados",
-      },
-    },
+    alternates: pageAlternates(locale, "/mercados"),
     openGraph: {
       title: metadata.title,
       description: metadata.description,

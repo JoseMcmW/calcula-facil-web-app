@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getDictionary } from "@/lib/getDictionary"
+import { pageAlternates } from "@/lib/locale-path"
 import type { Locale } from "@/config/i18n.config"
 import { DATE_LOCALES } from "@/config/date-locales"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return {
     title: privacyPage.metaTitle,
     description: privacyPage.metaDescription,
+    alternates: pageAlternates(locale, "/privacidad"),
   }
 }
 

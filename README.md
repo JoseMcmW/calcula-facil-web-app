@@ -269,11 +269,11 @@ Este proyecto está bajo licencia MIT.
 
 ## 📈 Calidad medida
 
-Medido el 23-12-2026 con Lighthouse 13 sobre un build de producción local, en 7 páginas (inicio, listado, IMC, conversor, divisor de cuenta, mercados y noticias). Las cifras varían entre ejecuciones y con el entorno. La puntuación más baja en móvil es la del divisor de cuenta; Buenas prácticas pierde puntos en local porque el script de Vercel Analytics solo existe en el despliegue.
+Medido el 23-12-2026 con Lighthouse 13 sobre un build de producción local, en 7 páginas (inicio, listado, IMC, conversor, divisor de cuenta, mercados y noticias). Las cifras varían entre ejecuciones y con el entorno. La puntuación más baja en móvil es la del divisor de cuenta (las demás páginas están entre 93 y 99); Buenas prácticas marca 96 en local porque el script de Vercel Analytics solo existe en el despliegue, donde marca 100.
 
 | Lighthouse | Móvil | Escritorio |
 |---------|-------|-------|
-| Performance | 75–99 | 97–100 |
+| Performance | 79–99 | 100 |
 | Accesibilidad | 100 | 100 |
 | SEO | 100 | 100 |
 | Buenas prácticas | 96 | 96 |

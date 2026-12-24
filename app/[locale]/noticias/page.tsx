@@ -3,7 +3,7 @@
  * Muestra las últimas noticias de todas las categorías
  */
 
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import type { Dictionary } from "@/types/dictionary"
@@ -26,16 +26,7 @@ export async function generateMetadata({
   return {
     title: dict.noticias.metadata.title,
     description: dict.noticias.metadata.description,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/noticias`,
-      languages: {
-        es: "https://calcula-facil-app.vercel.app/noticias",
-        en: "https://calcula-facil-app.vercel.app/en/noticias",
-        pt: "https://calcula-facil-app.vercel.app/pt/noticias",
-        fr: "https://calcula-facil-app.vercel.app/fr/noticias",
-        it: "https://calcula-facil-app.vercel.app/it/noticias",
-      },
-    },
+    alternates: pageAlternates(locale, "/noticias"),
     openGraph: {
       title: dict.noticias.metadata.title,
       description: dict.noticias.metadata.description,

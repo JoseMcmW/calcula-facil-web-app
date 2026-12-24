@@ -4,7 +4,7 @@
  * Incluye hero, calculadoras destacadas y secciones informativas
  */
 
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import Link from "next/link"
 import type { Locale } from "@/config/i18n.config"
 import type { Metadata } from "next"
@@ -51,16 +51,7 @@ export async function generateMetadata({
     // La plantilla del layout no se aplica a la página de su mismo segmento
     title: { absolute: `${dictionary.hero.title} | CalculaFácil` },
     description: dictionary.hero.description,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}`,
-      languages: {
-        es: `https://calcula-facil-app.vercel.app`,
-        en: `https://calcula-facil-app.vercel.app/en`,
-        pt: `https://calcula-facil-app.vercel.app/pt`,
-        fr: `https://calcula-facil-app.vercel.app/fr`,
-        it: `https://calcula-facil-app.vercel.app/it`,
-      },
-    },
+    alternates: pageAlternates(locale, ""),
   }
 }
 
