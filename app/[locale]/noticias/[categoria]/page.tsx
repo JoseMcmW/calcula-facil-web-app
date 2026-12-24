@@ -3,7 +3,7 @@
  * /noticias/business, /noticias/health, etc.
  */
 
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import type { Metadata } from "next"
 import type { Locale } from "@/config/i18n.config"
 import type { Dictionary } from "@/types/dictionary"
@@ -51,16 +51,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/noticias/${categoria}`,
-      languages: {
-        es: `https://calcula-facil-app.vercel.app/noticias/${categoria}`,
-        en: `https://calcula-facil-app.vercel.app/en/noticias/${categoria}`,
-        pt: `https://calcula-facil-app.vercel.app/pt/noticias/${categoria}`,
-        fr: `https://calcula-facil-app.vercel.app/fr/noticias/${categoria}`,
-        it: `https://calcula-facil-app.vercel.app/it/noticias/${categoria}`,
-      },
-    },
+    alternates: pageAlternates(locale, `/noticias/${categoria}`),
     openGraph: {
       title,
       description,

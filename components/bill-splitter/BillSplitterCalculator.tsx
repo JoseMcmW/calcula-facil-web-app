@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import {
   DndContext,
   DragOverlay,
@@ -14,10 +15,12 @@ import { Button } from '@/components/ui/button';
 import { useBillSplitter } from '@/hooks/use-bill-splitter';
 import { formatCurrency } from '@/lib/bill-splitter/formatNumber';
 import type { Dictionary } from '@/types/dictionary';
-import ReceiptUploader from './ReceiptUploader';
 import StartModeSelector from './StartModeSelector';
-import AssignmentBoard from './AssignmentBoard';
-import SummaryView from './SummaryView';
+
+// Solo aparecen tras una acción del usuario: no entran en la carga inicial
+const ReceiptUploader = dynamic(() => import('./ReceiptUploader'));
+const AssignmentBoard = dynamic(() => import('./AssignmentBoard'));
+const SummaryView = dynamic(() => import('./SummaryView'));
 
 interface BillSplitterCalculatorProps {
   dictionary?: Dictionary;

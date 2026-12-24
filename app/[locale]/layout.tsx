@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer"
 import { i18n } from "@/config/i18n.config"
 import type { Locale } from "@/config/i18n.config"
 import { getDictionary } from "@/lib/getDictionary"
-import { localePrefix, SITE_URL } from "@/lib/locale-path"
+import { localePrefix, pageAlternates, SITE_URL } from "@/lib/locale-path"
 import "../globals.css"
 
 // Configuración de fuentes optimizadas
@@ -61,9 +61,6 @@ const baseMetadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: "https://calcula-facil-app.vercel.app",
   },
   openGraph: {
     type: "website",
@@ -146,10 +143,7 @@ export async function generateMetadata({
     },
     description: meta.description,
     keywords: meta.keywords,
-    alternates: {
-      canonical: siteUrl,
-      languages: Object.fromEntries(i18n.locales.map((l) => [l, `${SITE_URL}/${l}`])),
-    },
+    alternates: pageAlternates(locale, ""),
     openGraph: {
       ...baseMetadata.openGraph,
       locale: meta.ogLocale,
@@ -184,15 +178,6 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <head>
-        {/* hreflang tags para SEO multiidioma */}
-        <link rel="alternate" hrefLang="es" href="https://calcula-facil-app.vercel.app/" />
-        <link rel="alternate" hrefLang="en" href="https://calcula-facil-app.vercel.app/en" />
-        <link rel="alternate" hrefLang="pt" href="https://calcula-facil-app.vercel.app/pt" />
-        <link rel="alternate" hrefLang="fr" href="https://calcula-facil-app.vercel.app/fr" />
-        <link rel="alternate" hrefLang="it" href="https://calcula-facil-app.vercel.app/it" />
-        <link rel="alternate" hrefLang="x-default" href="https://calcula-facil-app.vercel.app/" />
-      </head>
       <body className={`${inter.className} antialiased`}>
         {/* ThemeProvider para modo claro/oscuro */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

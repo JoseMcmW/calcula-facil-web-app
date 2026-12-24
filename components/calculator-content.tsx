@@ -78,7 +78,13 @@ export function CalculatorContentRenderer({
         }
 
         return (
-          <AnimatedSection key={index} delay={index * 100} animation="fade-in-up">
+          <AnimatedSection
+            key={index}
+            delay={index * 100}
+            animation="fade-in-up"
+            // Las tarjetas lejos de la pantalla no se maquetan hasta que se acerca el usuario
+            className={index > 1 ? "[content-visibility:auto] [contain-intrinsic-size:auto_500px]" : undefined}
+          >
             <SectionCard title={title} icon={Icon} id={`section-${index}`}>
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}

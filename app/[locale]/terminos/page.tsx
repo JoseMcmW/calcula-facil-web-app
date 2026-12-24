@@ -5,7 +5,7 @@
 
 import { getDictionary } from "@/lib/getDictionary"
 import { DATE_LOCALES } from "@/config/date-locales"
-import { localePrefix } from "@/lib/locale-path"
+import { localePrefix, pageAlternates } from "@/lib/locale-path"
 import type { Locale } from "@/config/i18n.config"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { AlertCircle, Scale } from "lucide-react"
@@ -24,16 +24,7 @@ export async function generateMetadata({
   return {
     title: termsPage.title,
     description: termsPage.metaDescription,
-    alternates: {
-      canonical: `https://calcula-facil-app.vercel.app${baseUrl}/terminos`,
-      languages: {
-        es: "https://calcula-facil-app.vercel.app/terminos",
-        en: "https://calcula-facil-app.vercel.app/en/terminos",
-        pt: "https://calcula-facil-app.vercel.app/pt/terminos",
-        fr: "https://calcula-facil-app.vercel.app/fr/terminos",
-        it: "https://calcula-facil-app.vercel.app/it/terminos",
-      },
-    },
+    alternates: pageAlternates(locale, "/terminos"),
   }
 }
 
