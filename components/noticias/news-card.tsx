@@ -77,7 +77,7 @@ export function NewsCard({ article, locale, dict }: NewsCardProps) {
         )}
 
         {/* Título */}
-        <h3 className="text-lg font-bold mb-3 line-clamp-2 hover:text-primary transition-colors">
+        <h2 className="text-lg font-bold mb-3 line-clamp-2 hover:text-primary transition-colors">
           <a
             href={article.link}
             target="_blank"
@@ -86,7 +86,7 @@ export function NewsCard({ article, locale, dict }: NewsCardProps) {
           >
             {article.title}
           </a>
-        </h3>
+        </h2>
 
         {/* Descripción */}
         {article.description && (
